@@ -1,6 +1,6 @@
 {
     "name": "@ptrn/styles",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "license": "MIT",
     "description": "ptrn design tokens: the DTCG token source exported from the USWDS Design Kit in Figma, the stylesheets built from it, the reset shared by @ptrn/react and @ptrn/web, and USWDS prose styles.",
     "files": [
