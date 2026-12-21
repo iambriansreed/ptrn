@@ -2,11 +2,11 @@ import { isValid } from 'date-fns';
 import { isValidElement, ReactNode, useMemo, useState } from 'react';
 import { sendAriaLiveMessage } from '-/utils/sendAriaLiveMessage';
 
+/** A cell value as milliseconds: a Date, or a string or number that Date can read. Anything else is 0. */
 const parseDateTime = (val: TableCellValue) => {
-    let dateValue = val;
-    if (typeof val === 'string' || typeof val === 'number') dateValue = new Date(val).getTime();
+    const date = typeof val === 'string' || typeof val === 'number' ? new Date(val) : val;
 
-    return dateValue instanceof Date && isValid(dateValue) ? dateValue.getTime() : 0;
+    return date instanceof Date && isValid(date) ? date.getTime() : 0;
 };
 
 export type BuiltInColumnSorters = 'boolean' | 'date' | 'number' | 'string';
@@ -157,26 +157,17 @@ export function useTable<R extends TableRow>({
     return {
         rows: filteredData,
         sorting,
+        // One column sorts at a time: a click on another column replaces the sort, so only one header carries
+        // aria-sort and the rows always follow the header that shows the arrow.
         toggleSorting: (key: string) => {
             setSorting((prev) => {
-                let nextArr: SortState = [];
-
-                const exists = prev.find((sort) => sort.key === key);
-                const order: SortOrder | undefined = getNextOrder(exists?.order);
-
-                // update to nextOrder
-                if (order && exists) nextArr = prev.map((sort) => (sort.key === key ? { ...sort, order } : sort));
-
-                // add nextOrder
-                if (order && !exists) nextArr = [...prev, { key, order }];
-
-                // remove sorting
-                if (!order && exists) nextArr = prev.filter((sort) => sort.key !== key);
+                const current = prev.find((sort) => sort.key === key);
+                const order: SortOrder | undefined = getNextOrder(current?.order);
 
                 const columnLabel = columns?.find((col) => col.key === key)?.label || key;
                 sendAriaLiveMessage(`${order ? `Sorted ${order}ending` : 'Removed sorting'} by ${columnLabel}`);
 
-                return nextArr;
+                return order ? [{ key, order }] : [];
             });
         },
         totalColumns: columns?.length || 0,

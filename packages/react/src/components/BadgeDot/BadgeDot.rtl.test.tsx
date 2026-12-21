@@ -52,6 +52,8 @@ describeBehaviors(spec, {
         render(<BadgeDot color="secondary" />);
 
         expect(dot()).toHaveAttribute('data-color', 'secondary');
+        render(<BadgeDot color="success" />);
+        expect(document.querySelectorAll('[data-color="success"]')).toHaveLength(1);
     },
     'axe-clean': hasNoBasicA11yIssues(
         <BadgeDot outline size={10}>

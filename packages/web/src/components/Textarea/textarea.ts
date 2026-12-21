@@ -135,7 +135,6 @@ export class PtrnTextarea extends FieldControl {
                     maxlength=${this._countLimit ? nothing : (this.maxLength ?? nothing)}
                     name=${this.name || nothing}
                     placeholder=${this.placeholder || nothing}
-                    wrap="hard"
                     .value=${live(value)}
                     ?disabled=${disabled}
                     ?readonly=${this.readOnly}

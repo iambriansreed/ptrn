@@ -360,6 +360,27 @@
             }
         }
 
+        // Crowded: when the basic bar's items, secondary links and search do not fit on one row, the navigation takes
+        // a row of its own, as in the extended variant, instead of wrapping its last item under the others.
+        &[data-crowded]:not([data-variant='extended']) {
+            [data-layout] {
+                grid-template-areas:
+                    'identity secondary'
+                    'nav nav';
+                grid-template-columns: 1fr auto;
+            }
+
+            nav {
+                justify-self: stretch;
+                padding-inline: calc(var(--navigation-top-margin) - var(--usa-spacing-2));
+                border-top: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+            }
+
+            [data-primary] {
+                justify-content: flex-start;
+            }
+        }
+
         // Extended: a taller identity row with the secondary links and search, and the navigation on its own row.
         &[data-variant='extended'] {
             [data-layout] {

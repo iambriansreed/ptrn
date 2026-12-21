@@ -53,9 +53,10 @@ function group(sections: Section[]): Group[] {
  * - `items` becomes `ptrn-navigation-in-page-item` children, each with `label`, `href` and `level`
  * - `contentSelector` and `headingSelector` become `content-selector` and `heading-selector`
  * - `title` becomes the `heading` attribute (`title` is the native tooltip), "On this page" by default
- * - `titleLevel` becomes `heading-level` (`h2` to `h6`)
+ * - `headingLevel` (and the older `titleLevel`) becomes `heading-level`: `3` as the other components take it, or `h3`
  * - `scrollOffset` becomes `scroll-offset`
  * - `sticky` (on by default) becomes the `static` attribute, which turns it off
+ * - `updateHash={false}` becomes the `keep-url` attribute
  *
  * @element ptrn-navigation-in-page
  * @slot - Optional `ptrn-navigation-in-page-item` elements, to list sections by hand instead of reading headings.
@@ -68,6 +69,7 @@ export class PtrnNavigationInPage extends LitElement {
         headingLevel: { type: String, attribute: 'heading-level' },
         scrollOffset: { type: Number, attribute: 'scroll-offset' },
         notSticky: { type: Boolean, attribute: 'static', reflect: true },
+        keepUrl: { type: Boolean, attribute: 'keep-url' },
         _sections: { state: true },
         _active: { state: true },
     };
@@ -86,6 +88,11 @@ export class PtrnNavigationInPage extends LitElement {
     declare scrollOffset: number;
     /** Lets the navigation scroll away with the page instead of staying in view. */
     declare notSticky: boolean;
+    /**
+     * Leaves the address alone when a section is chosen. Without it the section's `#id` is written into the address,
+     * unless the hash is a route (it starts with `#/`, as in a hash-routed app), where that would throw the route away.
+     */
+    declare keepUrl: boolean;
     declare _sections: Section[];
     declare _active: string | null;
 
@@ -102,6 +109,7 @@ export class PtrnNavigationInPage extends LitElement {
         this.headingLevel = 'h2';
         this.scrollOffset = 0;
         this.notSticky = false;
+        this.keepUrl = false;
         this._sections = [];
         this._active = null;
     }
@@ -124,6 +132,12 @@ export class PtrnNavigationInPage extends LitElement {
     }
 
     protected updated(changed: Map<string, unknown>) {
+        // The navigation sticks below anything fixed above the content.
+        if (changed.has('scrollOffset')) {
+            const offset = Number(this.scrollOffset) || 0;
+            if (offset) this.style.setProperty('--navigation-in-page-offset', `${offset}px`);
+            else this.style.removeProperty('--navigation-in-page-offset');
+        }
         if (changed.has('contentSelector') || changed.has('headingSelector')) this._read();
     }
 
@@ -193,7 +207,7 @@ export class PtrnNavigationInPage extends LitElement {
         const offset = Number(this.scrollOffset) || 0;
         if (offset) target.style.scrollMarginTop = `${offset}px`;
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        history.replaceState(history.state, '', section.href);
+        if (!this.keepUrl && !location.hash.startsWith('#/')) history.replaceState(history.state, '', section.href);
         this._active = section.href;
         this._lockUntil = Date.now() + (reduce ? 0 : 800);
         // A keyboard press moves focus to the section, so the next Tab continues from there.
@@ -214,7 +228,9 @@ export class PtrnNavigationInPage extends LitElement {
 
     render() {
         if (!this._sections.length) return nothing;
-        const tag = unsafeStatic(LEVELS.includes(this.headingLevel) ? this.headingLevel : 'h2');
+        // A number, as every other component takes it, or the older tag name.
+        const level = /^[2-6]$/.test(String(this.headingLevel)) ? `h${this.headingLevel}` : String(this.headingLevel);
+        const tag = unsafeStatic(LEVELS.includes(level) ? level : 'h2');
         return html`<nav aria-labelledby=${this._titleId} data-ptrn="navigation-in-page">
             ${staticHtml`<${tag} data-title id=${this._titleId}>${this.heading || 'On this page'}</${tag}>`}
             <ul>

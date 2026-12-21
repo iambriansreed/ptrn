@@ -207,12 +207,35 @@ describeBehaviors(spec, {
         expect(column('population')).toEqual(['7919', '32756', '198525']);
         unmount();
 
-        render(<Subject columns={[COLUMNS[0], { key: 'capital', label: 'Capital', sort: reverse }, COLUMNS[2]]} />);
+        const { unmount: unmount2 } = render(
+            <Subject columns={[COLUMNS[0], { key: 'capital', label: 'Capital', sort: reverse }, COLUMNS[2]]} />,
+        );
         await user.click(sortButton('Capital'));
         expect(reverse).toHaveBeenCalledWith(expect.any(String), expect.any(String));
         expect(column('capital')).toEqual(['Montpelier', 'Montgomery', 'Juneau']);
+        unmount2();
+
+        // Date strings sorted as 0 and never moved: the sorter turned them into numbers, then asked for a Date.
+        render(
+            <Table
+                columns={[
+                    { key: 'event', label: 'Event' },
+                    { key: 'date', label: 'Date', sort: 'date', formatter: () => null },
+                ]}
+                data={[
+                    { id: '1', event: 'June', date: '06/14/2027' },
+                    { id: '2', event: 'May', date: '05/22/2027' },
+                    { id: '3', event: 'August', date: new Date(2027, 7, 9) },
+                    { id: '4', event: 'January', date: '2027-01-03T12:00:00' },
+                ]}
+            />,
+        );
+        await user.click(sortButton('Date'));
+        expect(column('event')).toEqual(['January', 'May', 'June', 'August']);
+        await user.click(sortButton('Date'));
+        expect(column('event')).toEqual(['August', 'June', 'May', 'January']);
     },
-    'multi-sort': async () => {
+    'single-sort': async () => {
         const user = userEvent.setup();
         render(
             <Table
@@ -232,14 +255,19 @@ describeBehaviors(spec, {
         await user.click(sortButton('Region'));
         expect(column('state')).toEqual(['Texas', 'Georgia', 'Washington', 'Oregon']);
 
+        // The demo found the second column marked ascending while the rows stayed in Region order.
         await user.click(sortButton('State'));
-        expect(header('Region')).toHaveAttribute('aria-sort', 'ascending');
+        expect(header('Region')).toHaveAttribute('aria-sort', 'none');
         expect(header('State')).toHaveAttribute('aria-sort', 'ascending');
-        expect(column('state')).toEqual(['Georgia', 'Texas', 'Oregon', 'Washington']);
+        expect(column('state')).toEqual(['Georgia', 'Oregon', 'Texas', 'Washington']);
 
         await user.click(sortButton('State'));
         expect(header('State')).toHaveAttribute('aria-sort', 'descending');
-        expect(column('state')).toEqual(['Texas', 'Georgia', 'Washington', 'Oregon']);
+        expect(column('state')).toEqual(['Washington', 'Texas', 'Oregon', 'Georgia']);
+
+        await user.click(sortButton('Region'));
+        expect(header('State')).toHaveAttribute('aria-sort', 'none');
+        expect(header('Region')).toHaveAttribute('aria-sort', 'ascending');
     },
     'announces-sort': async () => {
         const user = userEvent.setup();

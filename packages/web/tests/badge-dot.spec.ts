@@ -84,6 +84,11 @@ describeBehaviors(spec, {
         await mount(page, '<ptrn-badge-dot color="secondary"></ptrn-badge-dot>');
         await expect(dot(page)).toHaveAttribute('data-color', 'secondary');
         expect((await box(page)).color).toBe(await tokenColor(page, '--theme-color-secondary-dark'));
+
+        await mount(page, '<ptrn-badge-dot color="success"></ptrn-badge-dot>');
+        expect((await box(page)).color).toBe(await tokenColor(page, '--theme-color-success-dark'));
+        await mount(page, '<ptrn-badge-dot color="error"></ptrn-badge-dot>');
+        expect((await box(page)).color).toBe(await tokenColor(page, '--theme-color-error-dark'));
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {

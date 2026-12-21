@@ -24,4 +24,7 @@
 
     // The same, for a fixed ptrn-bottom-navigation.
     --z-index-navbar: initial;
+
+    // Set on the page by a fixed ptrn-bottom-navigation: its height, which a page ptrn-fab at the bottom sits above.
+    --bottom-navigation-height: initial;
 }

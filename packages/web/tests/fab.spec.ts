@@ -109,6 +109,20 @@ describeBehaviors(spec, {
         await expect(fab).toHaveCSS('position', 'fixed');
         const position = await page.getByRole('button', { name: 'Compose' }).boundingBox();
         expect([position!.x, position!.y]).toEqual([16, 16]);
+
+        // At the bottom of the page it clears a fixed bottom navigation instead of covering it.
+        await mount(
+            page,
+            `<ptrn-fab container="page" label="Compose"></ptrn-fab><ptrn-bottom-navigation label="Main" mode="fixed">${[
+                'Home',
+                'Help',
+            ]
+                .map((label) => `<ptrn-bottom-navigation-item label="${label}"></ptrn-bottom-navigation-item>`)
+                .join('')}</ptrn-bottom-navigation>`,
+        );
+        const fabBox = await page.getByRole('button', { name: 'Compose' }).boundingBox();
+        const barBox = await page.getByRole('tablist', { name: 'Main' }).boundingBox();
+        expect(fabBox!.y + fabBox!.height).toBeLessThanOrEqual(barBox!.y);
     },
     'as-element': async ({ page }) => {
         await mount(page, box('<ptrn-fab href="#compose" label="Compose"></ptrn-fab>'));

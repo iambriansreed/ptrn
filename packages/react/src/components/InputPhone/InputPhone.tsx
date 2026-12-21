@@ -1,10 +1,10 @@
 import './input-phone.scss';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
-import { ReactNode, useMemo, useRef, useState } from 'react';
+import { KeyboardEvent, lazy, ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '-/components/Button';
 import { useFieldLabelId } from '-/components/Field/context';
-import { Flag, FlagCode } from '-/components/Flag';
+import { FlagCode } from '-/components/Flag';
 import { CODES } from '-/components/Flag/codes';
 import { Input, InputProps } from '-/components/Input';
 import { InputMaskDefinition } from '-/components/InputMask';
@@ -23,14 +23,20 @@ import { scrollListItemsStyle, ScrollListItemsStyleProps } from '-/utils/scrollL
 import { sendAriaLiveMessage } from '-/utils/sendAriaLiveMessage';
 import { useIds } from '-/utils/useIds';
 
-const SELECT_OPTIONS = countryCodes.map((code) => {
-    const countryCodeDetails = countryCodeData[code];
-    return {
-        value: code,
-        label: `${countryCodeDetails?.name}`,
-        countryCallingCode: getCountryCallingCode(code),
-    };
-});
+// By name, as people look a country up: in code order the list read "Andorra, United Arab Emirates, Afghanistan".
+const SELECT_OPTIONS = countryCodes
+    .map((code) => {
+        const countryCodeDetails = countryCodeData[code];
+        return {
+            value: code,
+            label: `${countryCodeDetails?.name}`,
+            countryCallingCode: getCountryCallingCode(code),
+        };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+/** How long typed letters keep adding to one search, as in a native select. */
+const TYPE_AHEAD_MS = 500;
 
 /** The size of the built-in flags, the size of the icons in the button and the list. */
 const FLAG_SIZE = 24;
@@ -46,16 +52,30 @@ function numberCountry(text: string, fallback: SupportedCountryCode): SupportedC
 }
 
 /**
+ * The flag sprite is about 136 KB, and only an `international` field shows a flag, so Flag loads on first use rather
+ * than with InputPhone: an app whose phone fields show no flags never downloads it.
+ */
+const LazyFlag = lazy(() => import('-/components/Flag').then(({ Flag }) => ({ default: Flag })));
+
+/** An empty space the size of a flag. */
+function flagSpace(): ReactNode {
+    return <span style={{ display: 'inline-block', width: FLAG_SIZE, height: FLAG_SIZE, flexShrink: 0 }} />;
+}
+
+/**
  * The flag renderFlag draws when it is `true`: the Flag for the country. The few countries the flag sprite has no flag
  * for (Christmas Island, the Falklands and a handful more) get an empty space of the same size, so the country names in
  * the list stay lined up.
  */
 function renderPtrnFlag(countryCode: SupportedCountryCode): ReactNode {
     const code = countryCode.toLowerCase();
-    if (!FLAG_CODES.has(code)) {
-        return <span style={{ display: 'inline-block', width: FLAG_SIZE, height: FLAG_SIZE, flexShrink: 0 }} />;
-    }
-    return <Flag code={code as FlagCode} size={FLAG_SIZE} />;
+    if (!FLAG_CODES.has(code)) return flagSpace();
+    // The space holds the flag's place while the sprite loads, so nothing shifts when it arrives.
+    return (
+        <Suspense fallback={flagSpace()}>
+            <LazyFlag code={code as FlagCode} size={FLAG_SIZE} />
+        </Suspense>
+    );
 }
 
 export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCode>, 'onChange'> &
@@ -192,6 +212,36 @@ export function InputPhone({
     const closeMenu = () => setActiveElementId(null);
     const open = Boolean(activeElementId);
 
+    // The list opens on the chosen country rather than the first one.
+    const selectedItemId = items.find((item) => item.value === countryCode)?.id ?? items[0]?.id ?? null;
+
+    // The active option is scrolled into view once the list has rendered it, so the list opens at the chosen country.
+    useEffect(() => {
+        if (open) getElementById(activeElementId)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        // Only when the list opens; moving through it scrolls as it goes.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
+
+    // Typing letters on the button moves to the first country whose name starts with them, as a native select does.
+    const typed = useRef({ text: '', at: 0 });
+    const typeAhead = (key: string) => {
+        const now = Date.now();
+        typed.current = {
+            text: now - typed.current.at < TYPE_AHEAD_MS ? typed.current.text + key.toLowerCase() : key.toLowerCase(),
+            at: now,
+        };
+        // The same letter pressed again steps through the countries it starts, as in a native select.
+        const text = /^(.)\1+$/u.test(typed.current.text) ? typed.current.text[0] : typed.current.text;
+        const start = Math.max(
+            0,
+            items.findIndex((item) => item.id === (activeElementId ?? selectedItemId)),
+        );
+        // A new first letter looks past the current option, so pressing it again steps through its countries.
+        const order = [...items.slice(start + (text.length === 1 ? 1 : 0)), ...items.slice(0, start + 1)];
+        const match = order.find((item) => item.label.toLowerCase().startsWith(text));
+        if (match) setActiveElementId(match.id);
+    };
+
     const { elements, floatingStyles } = useFloating({
         hide: !open,
         offsetOptions: 4,
@@ -207,7 +257,7 @@ export function InputPhone({
     const spaceEnter = () => {
         if (!open) {
             // The floating reference is the Input container, not this button, so open the list directly.
-            setActiveElementId(items[0]?.id || null);
+            setActiveElementId(selectedItemId);
             return;
         }
         if (activeElementId) getElementById(activeElementId)?.click();
@@ -232,6 +282,25 @@ export function InputPhone({
     const numberCountryOf = (text: string | undefined) =>
         international && text?.trim().startsWith('+') ? numberCountry(text, countryCode) : undefined;
 
+    const countryButtonKeys = handleKeyDown(
+        {
+            ...arrowKeyCallbacks,
+            // On a closed list ArrowDown opens it on the chosen country, as a native select does.
+            ArrowDown: (event) => {
+                if (!open) {
+                    spaceEnter();
+                    return;
+                }
+                arrowKeyCallbacks.ArrowDown?.(event);
+            },
+            Space: spaceEnter,
+            Enter: spaceEnter,
+            Escape: closeMenu,
+            'Ctrl+Option+Space': spaceEnter,
+        },
+        { preventDefault: true, stopPropagation: true },
+    );
+
     const countryButton = (
         <Button
             aria-activedescendant={open ? activeElementId || undefined : undefined}
@@ -239,7 +308,8 @@ export function InputPhone({
             aria-disabled={disabled || undefined}
             aria-expanded={open}
             aria-haspopup="listbox"
-            aria-label="select country code"
+            // The name says which country is chosen; the button shows only its flag and calling code.
+            aria-label={`Country code, ${countryCodeData[countryCode]?.name} +${callingCode}`}
             aria-owns={menuId}
             aria-readonly={readOnly || undefined}
             disabled={disabled || readOnly}
@@ -248,26 +318,21 @@ export function InputPhone({
             onClick={(event) => {
                 const nextOpen = !open;
                 if (nextOpen) {
-                    setActiveElementId(items[0]?.id || null);
+                    setActiveElementId(selectedItemId);
                 } else {
                     setActiveElementId(null);
                 }
                 event.preventDefault();
             }}
-            onKeyDown={handleKeyDown(
-                {
-                    ...arrowKeyCallbacks,
-                    ArrowDown: (event) => {
-                        if (!open) spaceEnter();
-                        arrowKeyCallbacks.ArrowDown?.(event);
-                    },
-                    Space: spaceEnter,
-                    Enter: spaceEnter,
-                    Escape: closeMenu,
-                    'Ctrl+Option+Space': spaceEnter,
-                },
-                { preventDefault: true, stopPropagation: true },
-            )}
+            onKeyDown={(event: KeyboardEvent<HTMLButtonElement>) => {
+                if (event.key.length === 1 && /\p{L}/u.test(event.key) && !event.ctrlKey && !event.metaKey) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    typeAhead(event.key);
+                    return;
+                }
+                countryButtonKeys(event);
+            }}
             role="combobox"
             variant="tertiary"
         >

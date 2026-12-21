@@ -381,6 +381,11 @@ describeBehaviors(spec, {
         expect(await itemNames(page)).toEqual(['done.pdf', 'photo.png']);
         await expect(page.getByRole('progressbar', { name: '100%' })).toHaveCount(2);
         expect(await first!.evaluate((el) => el.isConnected)).toBe(true);
+
+        // A file the app takes out of files leaves the list; it used to stay, shown as complete.
+        await setFiles(page, [COMPLETE]);
+        await expect(items(page)).toHaveCount(1);
+        expect(await itemNames(page)).toEqual(['done.pdf']);
     },
     'axe-clean': async ({ page }) => {
         const cases: [string, Entry[]][] = [

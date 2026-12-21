@@ -55,6 +55,25 @@ export class PtrnBottomNavigation extends PtrnTabListBase {
         return 'ptrn-bottom-navigation-item';
     }
 
+    /** Whether every destination has an href, which makes the bar a navigation landmark of links. */
+    private get _links() {
+        const items = this.items;
+        return items.length > 0 && items.every((item) => item.hasAttribute('href'));
+    }
+
+    protected get roving() {
+        return !this._links;
+    }
+
+    protected renderList() {
+        if (!this._links) return super.renderList();
+        return html`<nav aria-label=${this.label}>
+            <div data-size=${this.size} data-width=${this.width} role="list">
+                <slot @slotchange=${() => this.requestUpdate()}></slot>
+            </div>
+        </nav>`;
+    }
+
     disconnectedCallback() {
         super.disconnectedCallback();
         this._padPage(false);
@@ -73,6 +92,9 @@ export class PtrnBottomNavigation extends PtrnTabListBase {
     private _padPage(pad: boolean) {
         if (pad === this._paddedPage) return;
         document.documentElement.style.scrollPaddingBottom = pad ? BAR_HEIGHT : '';
+        // A page ptrn-fab at the bottom reads this to sit above the bar.
+        if (pad) document.documentElement.style.setProperty('--bottom-navigation-height', BAR_HEIGHT);
+        else document.documentElement.style.removeProperty('--bottom-navigation-height');
         this._paddedPage = pad;
     }
 

@@ -162,3 +162,12 @@ button {
         }
     }
 }
+
+// The label, read before the month title.
+[data-sr-only] {
+    height: 1px;
+    overflow: hidden;
+    position: absolute !important;
+    width: 1px;
+    clip: rect(1px, 1px, 1px, 1px);
+}

@@ -7,7 +7,8 @@ import { html as staticHtml, unsafeStatic } from 'lit/static-html.js';
 import { define } from '../../utils/define';
 import styles from './site-alert.scss';
 
-export type SiteAlertVariant = 'emergency' | 'informational';
+/** 'info' is the same as 'informational'. */
+export type SiteAlertVariant = 'emergency' | 'info' | 'informational';
 
 /**
  * A full-width strip at the very top of the page, above the header, for news that applies to the whole site. It is the
@@ -88,7 +89,7 @@ export class PtrnSiteAlert extends LitElement {
             data-no-icon=${ifDefined(this.noIcon ? '' : undefined)}
             data-ptrn="site-alert"
             data-slim=${ifDefined(this.slim ? '' : undefined)}
-            data-variant=${this.variant}
+            data-variant=${this.variant === 'info' ? 'informational' : this.variant}
             role=${ifDefined(role)}
         >
             <div data-container>

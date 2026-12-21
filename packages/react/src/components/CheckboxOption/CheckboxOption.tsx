@@ -1,11 +1,12 @@
 import { CheckboxProps, Checkbox } from '-/components/Checkbox';
 import { ListItem } from '-/components/ListItem';
+import { useId } from '-/hooks/useId';
 import { CommonProps } from '-/types/common';
 
 export type CheckboxOptionProps = CheckboxProps &
     CommonProps<'style'> & {
         /**
-         * The label of the option. Also used as the aria-label of the control.
+         * The label of the option. Also used as the aria-label of the control; the description describes it.
          *
          * @example
          *     Subscribe to the newsletter
@@ -60,13 +61,25 @@ export function CheckboxOption({
     style,
     ...checkboxProps
 }: CheckboxOptionProps) {
-    const ariaLabel = description ? `${labelProp} - ${description}` : labelProp;
+    // The label names the control and the description describes it, so a screen reader reads the name alone and the
+    // description after it, as it does for any field's help text.
+    const itemId = useId();
+    const describedBy =
+        [checkboxProps['aria-describedby'], description && `${itemId}-sub-text`].filter(Boolean).join(' ') || undefined;
     return (
         <ListItem
             aria-disabled={disabled || undefined}
             as="label"
+            id={itemId}
             label={labelProp}
-            leading={<Checkbox {...checkboxProps} aria-label={ariaLabel} disabled={disabled} />}
+            leading={
+                <Checkbox
+                    {...checkboxProps}
+                    aria-describedby={describedBy}
+                    aria-label={labelProp}
+                    disabled={disabled}
+                />
+            }
             owner="checkbox-option"
             style={style}
             subText={description}

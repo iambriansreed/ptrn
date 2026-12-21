@@ -21,3 +21,33 @@ export function useFieldLabelId(id: string | undefined): string | undefined {
     const controlId = useContext(FieldControlIdContext);
     return id && controlId === id ? labelledById(id) : undefined;
 }
+
+/** What the Field around a control says about it: the ids of its helper text and its error, when it shows them. */
+export type FieldAria = { describedBy?: string; errorMessage?: string };
+
+/** The helper text and error ids of the Field around a control. Field provides them with FieldControlIdContext. */
+export const FieldAriaContext = createContext<FieldAria>({});
+
+/**
+ * A control's aria-describedby, aria-errormessage and invalid state, with the Field's helper text and error added when
+ * the control sits in a Field whose controlId is its id. The *Field components pass these themselves; this is what
+ * links them for a control placed in a bare Field. An id given both ways is listed once.
+ */
+export function useFieldAria(
+    id: string | undefined,
+    own: { describedBy?: string; errorMessage?: string; invalid?: boolean },
+): { describedBy?: string; errorMessage?: string; invalid?: boolean } {
+    const controlId = useContext(FieldControlIdContext);
+    const field = useContext(FieldAriaContext);
+    if (!id || controlId !== id) return own;
+    const describedBy = [
+        ...new Set([...(own.describedBy?.split(' ') ?? []), ...(field.describedBy?.split(' ') ?? [])]),
+    ]
+        .filter(Boolean)
+        .join(' ');
+    return {
+        describedBy: describedBy || undefined,
+        errorMessage: own.errorMessage || field.errorMessage,
+        invalid: own.invalid || !!field.errorMessage,
+    };
+}

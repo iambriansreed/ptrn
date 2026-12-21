@@ -57,6 +57,15 @@ export const spec: ComponentSpec = {
             description: 'ArrowRight and ArrowLeft move the active destination, skipping disabled ones.',
         },
         { id: 'enter-space-select', description: 'Enter or Space selects the active destination.' },
+        {
+            id: 'links',
+            description:
+                'When every option has an href the bar is a navigation landmark of links: each destination is a link, the current one has aria-current="page", every link is a Tab stop, and a click calls onChange and follows the link.',
+        },
+        {
+            id: 'badge-on-icon',
+            description: 'Below 640px the badge sits on the icon\'s corner, inside the bar, rather than under the label.',
+        },
         { id: 'needs-two', description: 'With fewer than two options nothing renders.' },
         {
             id: 'fixed',

@@ -35,8 +35,7 @@ describeBehaviors(spec, {
         expect(inputs).toHaveLength(4);
         inputs.forEach((input, index) => {
             expect(input).toHaveAccessibleName(`OTP input digit ${index + 1}`);
-            expect(input).toHaveAttribute('maxlength', '1');
-            expect(input).toHaveAttribute('autocomplete', 'off');
+            expect(input).toHaveAttribute('autocomplete', index === 0 ? 'one-time-code' : 'off');
         });
         expect(values()).toEqual(['1', '2', '', '']);
         unmount();
@@ -175,6 +174,32 @@ describeBehaviors(spec, {
         expect(cell(1)).toHaveFocus();
         await user.keyboard('{ArrowDown}');
         expect(cell(2)).toHaveFocus();
+    },
+    'one-time-code': () => {
+        const onChange = jest.fn();
+        render(<Subject onChange={onChange} />);
+
+        expect(cell(1)).toHaveAttribute('autocomplete', 'one-time-code');
+        fireEvent.change(cell(1), { target: { value: '482 913' } });
+        expect(values()).toEqual(['4', '8', '2', '9', '1', '3']);
+        expect(onChange).toHaveBeenCalledWith('482913');
+
+        fireEvent.change(cell(2), { target: { value: '85' } });
+        expect(values()).toEqual(['4', '5', '2', '9', '1', '3']);
+        expect(cell(3)).toHaveFocus();
+    },
+    'controlled-value': async () => {
+        const user = userEvent.setup();
+        const { rerender } = render(<Subject value="" />);
+
+        await user.click(cell(1));
+        await user.keyboard('12');
+        expect(values()).toEqual(['1', '2', '', '', '', '']);
+
+        rerender(<Subject value="123456" />);
+        expect(values()).toEqual(['1', '2', '3', '4', '5', '6']);
+        rerender(<Subject value="" />);
+        expect(values()).toEqual(['', '', '', '', '', '']);
     },
     paste: async () => {
         const user = userEvent.setup();

@@ -34,7 +34,8 @@ export const spec: ComponentSpec = {
     behaviors: [
         {
             id: 'legend-names-group',
-            description: 'The fieldset is a group named by the label, holding the three parts.',
+            description:
+                'The fieldset is a group named by the label, holding the three parts; the date group inside it takes the same name, never the "Date" default.',
         },
         { id: 'helper-text', description: 'helperText renders and describes each of the three parts.' },
         {

@@ -75,6 +75,29 @@ test.describe('ptrn-carousel', () => {
 });
 
 describeBehaviors(spec, {
+    'follows-scroll': async ({ page }) => {
+        await mount(page, `<div style="width: 400px">${carousel(5)}</div>`);
+        const scroller = page.locator('ptrn-carousel [data-items-container]');
+
+        // A trackpad scroll to the end makes the last slide active.
+        await scroller.hover();
+        await page.mouse.wheel(4000, 0);
+        await expect(live(page)).toHaveText('Slide 5 of 5');
+        await expect(next(page)).toBeDisabled();
+        await expect(previous(page)).toBeEnabled();
+
+        // Scrolled back to the middle, Next goes on from the slide in view instead of jumping back to slide 2.
+        await scroller.evaluate((el) => (el.scrollLeft = 0));
+        await expect(live(page)).toHaveText('Slide 1 of 5');
+        await scroller.evaluate((el) => {
+            const third = el.querySelectorAll<HTMLElement>('[data-item-wrapper]')[2];
+            el.scrollLeft = third.offsetLeft + third.offsetWidth / 2 - el.clientWidth / 2;
+        });
+        await expect(live(page)).toHaveText('Slide 3 of 5');
+        await next(page).click();
+        await expect(live(page)).toHaveText('Slide 4 of 5');
+        await expect(slide(page, 4, 5)).toBeFocused();
+    },
     'renders-slides': async ({ page }) => {
         await mount(page, carousel());
 

@@ -23,7 +23,11 @@ export const spec: ComponentSpec = {
         targetSize: 44,
     },
     behaviors: [
-        { id: 'renders', description: 'The label and description are visible and name the checkbox.' },
+        {
+            id: 'renders',
+            description:
+                'The label and description are visible; the label alone names the checkbox and the description describes it.',
+        },
         { id: 'toggle', description: 'Clicking the row or pressing Space calls onChange with the next state.' },
         { id: 'disabled', description: 'Disabled, the checkbox is disabled and the row is marked.' },
         { id: 'axe-clean', description: 'A checked option with a description passes axe-core.' },

@@ -36,6 +36,17 @@
         --background: var(--theme-color-secondary-dark);
     }
 
+    // Status colors, dark enough for white text.
+    &[data-color='success'] {
+        --foreground: var(--usa-color-white);
+        --background: var(--theme-color-success-darker);
+    }
+
+    &[data-color='error'] {
+        --foreground: var(--usa-color-white);
+        --background: var(--theme-color-error-dark);
+    }
+
     &[data-size='x-small'] {
         --size: var(--usa-spacing-205);
 

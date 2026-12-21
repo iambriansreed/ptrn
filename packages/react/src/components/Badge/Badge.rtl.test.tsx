@@ -63,6 +63,10 @@ describeBehaviors(spec, {
         expect(badge()).toHaveAttribute('data-size', 'x-small');
         expect(badge()).toHaveAttribute('data-color', 'secondary');
         expect(badge()).toHaveAttribute('data-surface-border');
+
+        // The status colors.
+        rerender(<Badge color="error" count={5} />);
+        expect(badge()).toHaveAttribute('data-color', 'error');
     },
     'axe-clean': hasNoBasicA11yIssues(
         <Badge count={5}>

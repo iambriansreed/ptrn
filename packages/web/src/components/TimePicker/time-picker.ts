@@ -13,12 +13,14 @@ import {
     MINUTE_OPTIONS,
     PLACEHOLDER,
     bound,
+    parseTimeText,
     partsToValue,
     segmentText,
     valueToParts,
     type Meridiem,
     type Segment,
 } from './time';
+import { keyCombo, keyName } from '../../utils/keys';
 import styles from './time-picker.scss';
 
 export type TimePickerChangeDetail = { value: string };
@@ -30,9 +32,6 @@ const OPTIONS: Record<Segment, string[]> = { hours: HOUR_OPTIONS, minutes: MINUT
 /** The gap between the field and the popup, as React's `useFloating` offset. */
 const POPUP_OFFSET = 4;
 
-/** The key as the React handlers name it: the code, with "Shift+" in front while Shift is held. */
-const keyCode = (event: KeyboardEvent) =>
-    event.shiftKey && !event.code.startsWith('Shift') ? `Shift+${event.code}` : event.code;
 
 /**
  * Selects a segment's text a tick later, so the next digit replaces it. Only while the segment still has focus:
@@ -335,7 +334,7 @@ export class PtrnTimePicker extends LitElement {
 
     private _onSegmentKeyDown(event: KeyboardEvent, kind: Segment) {
         const element = event.currentTarget as HTMLElement;
-        switch (keyCode(event)) {
+        switch (keyCombo(event)) {
             case 'ArrowRight':
                 this._neighbor(element, 1)?.focus();
                 event.preventDefault();
@@ -369,22 +368,30 @@ export class PtrnTimePicker extends LitElement {
                 return;
         }
 
+        // A shortcut (paste is Ctrl+V or Cmd+V) and a key the browser has not identified yet (what an on-screen keyboard
+        // or an input method sends) go on to the browser, which sends their text as a beforeinput event.
+        if (event.ctrlKey || event.metaKey || event.key === 'Unidentified' || event.key === 'Process') return;
+
         // Every other key is handled here, not by the editable text.
         event.preventDefault();
+        this._typeKey(element, kind, event.key);
+    }
 
+    /** One character typed into a segment: a digit for the hours and minutes, A or P for the meridiem. */
+    private _typeKey(element: HTMLElement, kind: Segment, key: string) {
         if (kind === 'meridiem') {
-            const key = event.key.toUpperCase();
-            if (key === 'A' || key === 'P') {
-                this._change('meridiem', `${key}M`);
+            const letter = key.toUpperCase();
+            if (letter === 'A' || letter === 'P') {
+                this._change('meridiem', `${letter}M`);
                 this._neighbor(element, 1)?.focus();
                 selectAll(element);
             }
             return;
         }
 
-        if (!/^\d$/.test(event.key)) return;
+        if (!/^\d$/.test(key)) return;
 
-        let number = Number(event.key);
+        let number = Number(key);
         const current = element.textContent;
         // A 1 may begin 10, 11 or 12, and a minute below 6 may take a second digit.
         const addToExisting =
@@ -405,6 +412,36 @@ export class PtrnTimePicker extends LitElement {
         } else {
             selectAll(element);
         }
+    }
+
+    /**
+     * Text that arrives without a key press for each character: paste, dictation, and some on-screen keyboards. A whole
+     * time sets the field; anything else is typed into the segment one character at a time.
+     */
+    private _insertText(element: HTMLElement, kind: Segment, text: string) {
+        const time = parseTimeText(text);
+        if (time) {
+            this.value = time;
+            emit<TimePickerChangeDetail>(this, 'ptrn-change', { value: time });
+            return;
+        }
+        for (const char of text) this._typeKey(element, kind, char);
+    }
+
+    /** The segment's text is only ever set from the value, so every edit the browser would make is cancelled. */
+    private _onSegmentBeforeInput(event: InputEvent, kind: Segment) {
+        event.preventDefault();
+        const element = event.currentTarget as HTMLElement;
+        const text = event.data ?? event.dataTransfer?.getData('text/plain');
+        if (event.inputType.startsWith('insert') && text) this._insertText(element, kind, text);
+        // Backspace from a keyboard that sends no key name arrives only as a delete, which clears the value too.
+        else if (event.inputType.startsWith('delete')) this._change(kind, null);
+    }
+
+    private _onSegmentPaste(event: ClipboardEvent, kind: Segment) {
+        event.preventDefault();
+        const text = event.clipboardData?.getData('text/plain');
+        if (text) this._insertText(event.currentTarget as HTMLElement, kind, text);
     }
 
     private _increment(element: HTMLElement, kind: Segment, step: number) {
@@ -436,7 +473,7 @@ export class PtrnTimePicker extends LitElement {
 
     private _onListboxKeyDown(event: KeyboardEvent, kind: Segment) {
         const options = OPTIONS[kind];
-        const code = keyCode(event);
+        const code = keyCombo(event);
         const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[code];
         if (step) {
             event.preventDefault();
@@ -458,11 +495,11 @@ export class PtrnTimePicker extends LitElement {
 
     /** Tab and Shift+Tab stay among the three listboxes while the popup is open; Escape closes it. */
     private _onPopupKeyDown(event: KeyboardEvent) {
-        if (event.code === 'Escape') {
+        if (keyName(event) === 'Escape') {
             this._setOpen(false);
             return;
         }
-        if (event.code !== 'Tab') return;
+        if (keyName(event) !== 'Tab') return;
         event.preventDefault();
         const lists = SEGMENTS.map((kind) => this._listbox(kind));
         const index = lists.findIndex((list) => list === this.shadowRoot?.activeElement);
@@ -490,7 +527,8 @@ export class PtrnTimePicker extends LitElement {
             role="spinbutton"
             spellcheck="false"
             tabindex=${editable ? 0 : -1}
-            @beforeinput=${(event: InputEvent) => event.preventDefault()}
+            @beforeinput=${(event: InputEvent) => this._onSegmentBeforeInput(event, kind)}
+            @paste=${(event: ClipboardEvent) => this._onSegmentPaste(event, kind)}
             @blur=${() => window.getSelection()?.removeAllRanges()}
             @keydown=${(event: KeyboardEvent) => this._onSegmentKeyDown(event, kind)}
         ></span>`;
@@ -509,7 +547,7 @@ export class PtrnTimePicker extends LitElement {
             tabindex=${this._locked ? -1 : 0}
             @click=${this._toggleOpen}
             @keydown=${(event: KeyboardEvent) => {
-                if (event.code !== 'Enter' && event.code !== 'Space') return;
+                if (keyName(event) !== 'Enter' && keyName(event) !== 'Space') return;
                 event.preventDefault();
                 this._toggleOpen();
             }}
@@ -577,7 +615,7 @@ export class PtrnTimePicker extends LitElement {
                 data-size=${this.size || nothing}
                 data-value=${this.value || nothing}
                 @keydown=${(event: KeyboardEvent) => {
-                    if (event.code === 'Escape') this._setOpen(false);
+                    if (keyName(event) === 'Escape') this._setOpen(false);
                 }}
             >
                 ${this._segment('hours', parts.hours)}

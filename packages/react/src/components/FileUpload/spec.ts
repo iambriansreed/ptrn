@@ -89,12 +89,12 @@ export const spec: ComponentSpec = {
         {
             id: 'cancel',
             description:
-                'Each item has a cancel button named by cancelButtonLabel that calls onCancel with the file name.',
+                'Each item has a cancel button named by cancelButtonLabel that calls onCancel with the file name and entry id. A file files does not name, such as a rejected one, leaves the list at once; one it names leaves when the app takes it out.',
         },
         {
             id: 'tracks-files-prop',
             description:
-                'A new files prop updates the status and progress of the entries it names and adds the ones it adds, without remounting.',
+                'A new files prop updates the status and progress of the entries it names, adds the ones it adds and drops the ones it no longer names, without remounting.',
         },
         { id: 'axe-clean', description: 'Every preset passes axe-core, as does a list with a failed file.' },
     ],

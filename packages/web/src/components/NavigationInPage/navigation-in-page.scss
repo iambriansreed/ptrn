@@ -2,10 +2,13 @@
 
 /* The host is what sticks, so it must be the element in the column beside the content. */
 :host {
+    // The height of anything fixed above the content (scroll-offset), so the navigation sticks below a sticky header.
+    --navigation-in-page-offset: 0px;
+
     display: block;
     position: sticky;
-    top: var(--usa-spacing-2);
-    max-height: calc(100vh - 2 * var(--usa-spacing-2));
+    top: calc(var(--navigation-in-page-offset) + var(--usa-spacing-2));
+    max-height: calc(100vh - var(--navigation-in-page-offset) - 2 * var(--usa-spacing-2));
     overflow-y: auto;
 }
 

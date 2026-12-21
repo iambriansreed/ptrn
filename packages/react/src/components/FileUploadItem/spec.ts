@@ -72,7 +72,7 @@ export const spec: ComponentSpec = {
         },
         {
             id: 'cancel',
-            description: 'The cancel button, named "Cancel <file name>" by default, calls onCancel with the file name.',
+            description: 'The cancel button, named "Cancel <file name>" by default, calls onCancel with the file name and entry id.',
         },
         {
             id: 'cancel-label',

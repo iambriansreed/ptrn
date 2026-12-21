@@ -30,6 +30,10 @@ describeBehaviors(spec, {
         expect(alert()).toHaveAttribute('data-variant', 'informational');
         expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'Info');
 
+        rerender(<Subject variant="info" />);
+        expect(alert()).toHaveAttribute('data-variant', 'informational');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'Info');
+
         rerender(<Subject variant="error" />);
         expect(alert()).toHaveAttribute('data-variant', 'error');
         expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'Error');

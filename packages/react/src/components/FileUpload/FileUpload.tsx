@@ -1,6 +1,6 @@
 import './file-upload.scss';
 import { SvgUploadFile } from '@ptrn/icons/UploadFile';
-import { useRef, ChangeEvent, useState, useEffect } from 'react';
+import { useRef, ChangeEvent, useState, useEffect, useMemo } from 'react';
 import { Button } from '-/components/Button';
 import { FileUploadItem, FileUploadItemProps } from '-/components/FileUploadItem';
 import { InlineAlert } from '-/components/InlineAlert';
@@ -114,6 +114,19 @@ export function FileUpload({
 
     useMergedFileEntries({ fileEntries, files, setFileEntries });
 
+    // A sorted copy: sorting the state array itself changed it during render.
+    const sortedEntries = useMemo(
+        () =>
+            [...fileEntries].sort(
+                // files with errors last, then by file name
+                (a, b) =>
+                    (a.status === 'error' ? 1 : -1) + (b.status === 'error' ? -1 : 1) ||
+                    a.fileName.localeCompare(b.fileName) ||
+                    0,
+            ),
+        [fileEntries],
+    );
+
     const handleBrowseClick = () => fileInputRef.current?.click();
 
     const updateFiles = (nextFiles: File[]) => {
@@ -213,15 +226,7 @@ export function FileUpload({
                 )}
             </div>
             <div data-file-entries data-ptrn-owner="file-upload">
-                {fileEntries
-                    .sort(
-                        // files with errors last
-                        (a, b) =>
-                            (a.status === 'error' ? 1 : -1) + (b.status === 'error' ? -1 : 1) ||
-                            // sort by file name
-                            a.fileName.localeCompare(b.fileName) ||
-                            0,
-                    )
+                {sortedEntries
                     .map(({ errorMessage, status, fileName, fileSize, progress, id }) => (
                         <FileUploadItem
                             cancelButtonLabel={cancelButtonLabel}
@@ -230,7 +235,12 @@ export function FileUpload({
                             fileSize={fileSize}
                             id={id}
                             key={id}
-                            onCancel={() => onCancel({ fileName })}
+                            onCancel={() => {
+                                onCancel({ fileName, id });
+                                // A file only this list knows, such as a rejected one, leaves it now; one that files
+                                // names stays until the app takes it out of files.
+                                setFileEntries((entries) => entries.filter((entry) => entry.id !== id));
+                            }}
                             progress={progress}
                             status={status}
                         />
@@ -249,7 +259,18 @@ function useMergedFileEntries({
     setFileEntries: (entries: FileEntry[]) => void;
     fileEntries: FileEntry[];
 }) {
+    // The ids the last files prop named, so an entry the app takes out of files leaves the list too.
+    const fileIds = useRef(new Set<string>());
+
     useEffect(() => {
+        const ids = new Set(files.map((file) => file.id));
+        const removed = [...fileIds.current].filter((id) => !ids.has(id));
+        fileIds.current = ids;
+        if (removed.length) {
+            setFileEntries(fileEntries.filter((entry) => !removed.includes(entry.id)));
+            return;
+        }
+
         // Merge the files prop into the entries. The change is tracked here, not on the entries: a flag stored on an
         // entry would survive into the next pass and set state forever.
         const nextFileEntries: FileEntry[] = [...fileEntries];

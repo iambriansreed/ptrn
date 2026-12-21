@@ -38,11 +38,9 @@ describeBehaviors(spec, {
         render(<Subject />);
 
         expect(screen.getByText('One email a week. You can unsubscribe at any time.')).toBeInTheDocument();
-        expect(
-            screen.getByRole('checkbox', {
-                name: 'Subscribe to the newsletter - One email a week. You can unsubscribe at any time.',
-            }),
-        ).toBeChecked();
+        const control = screen.getByRole('checkbox', { name: 'Subscribe to the newsletter' });
+        expect(control).toBeChecked();
+        expect(control).toHaveAccessibleDescription('One email a week. You can unsubscribe at any time.');
     },
     toggle: async () => {
         const user = userEvent.setup();

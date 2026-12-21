@@ -31,6 +31,10 @@ export const spec: ComponentSpec = {
             id: 'clickable',
             description: 'With onClick the item is a focusable button that calls onClick on click, Enter and Space.',
         },
+        {
+            id: 'tab-index',
+            description: 'A tabIndex prop wins over the default, 0 included (-1 keeps an option out of the Tab order).',
+        },
         { id: 'link', description: 'With href the item is a link.' },
         {
             id: 'disabled-readonly',

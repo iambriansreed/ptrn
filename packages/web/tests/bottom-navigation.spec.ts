@@ -84,7 +84,61 @@ test.describe('ptrn-bottom-navigation', () => {
     });
 });
 
+const LINKS = `<ptrn-bottom-navigation label="Main navigation" value="requests">${[
+    ['home', 'Home', ''],
+    ['requests', 'Requests', ' badge="2" badge-label="need info"'],
+    ['help', 'Help', ''],
+]
+    .map(
+        ([value, label, extra]) =>
+            `<ptrn-bottom-navigation-item value="${value}" label="${label}" href="#/${value}"${extra}>${slotted(
+                OUTLINE(`${value}-icon`),
+                'icon',
+            )}</ptrn-bottom-navigation-item>`,
+    )
+    .join('')}</ptrn-bottom-navigation>`;
+
 describeBehaviors(spec, {
+    links: async ({ page }) => {
+        await mount(page, LINKS);
+        await page.evaluate(() => {
+            (window as unknown as { seen: string[] }).seen = [];
+            document.addEventListener('ptrn-change', (event) =>
+                (window as unknown as { seen: string[] }).seen.push((event as CustomEvent).detail.value),
+            );
+        });
+        await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+        await expect(page.getByRole('tablist')).toHaveCount(0);
+        await expect(page.getByRole('link')).toHaveCount(3);
+        const requests = page.getByRole('link', { name: /^Requests ?, 2 need info$/ });
+        await expect(requests).toHaveAttribute('aria-current', 'page');
+        await expect(requests).toHaveAttribute('href', '#/requests');
+        await expect(page.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+
+        await page.keyboard.press('Tab');
+        await expect(page.getByRole('link', { name: 'Home' })).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(requests).toBeFocused();
+
+        await page.getByRole('link', { name: 'Help' }).click();
+        await expect(page).toHaveURL(/#\/help$/);
+        expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['help']);
+    },
+    'badge-on-icon': async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 700 });
+        await mount(page, LINKS);
+        const item = page.locator('ptrn-bottom-navigation-item[value="requests"]');
+        const [itemBox, badgeBox, iconBox] = await Promise.all([
+            item.boundingBox(),
+            item.locator('[data-badge]').boundingBox(),
+            item.locator('[data-icon]').first().boundingBox(),
+        ]);
+        if (!itemBox || !badgeBox || !iconBox) throw new Error('missing box');
+        // Inside the bar, and level with the icon rather than under the label.
+        expect(badgeBox.y).toBeGreaterThanOrEqual(itemBox.y);
+        expect(badgeBox.y + badgeBox.height).toBeLessThanOrEqual(itemBox.y + itemBox.height);
+        expect(badgeBox.y).toBeLessThan(iconBox.y + iconBox.height);
+    },
     'renders-destinations': async ({ page }) => {
         await mount(page, PRESETS['Three options']);
         await expect(page.getByRole('tablist', { name: 'Main navigation' })).toBeVisible();

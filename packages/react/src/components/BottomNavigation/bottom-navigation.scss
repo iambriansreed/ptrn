@@ -33,11 +33,13 @@ ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
             isolation: isolate;
         }
 
-        &[aria-selected='true'] {
+        &[aria-selected='true'],
+        &[data-current] {
             color: var(--theme-color-primary-dark);
         }
 
-        &[aria-selected='true']::after {
+        &[aria-selected='true']::after,
+        &[data-current]::after {
             content: '';
             position: absolute;
             top: 0;
@@ -47,11 +49,39 @@ ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
             background-color: var(--theme-color-primary-dark);
         }
 
-        &[aria-disabled='true'] {
+        &[aria-disabled='true'],
+        &[data-disabled] {
             color: var(--theme-color-disabled-dark);
         }
 
-        &:not([aria-disabled='true']) {
+        // With links the anchor fills the destination, so the whole of it is the target and draws the focus ring.
+        > a {
+            display: flex;
+            flex-direction: inherit;
+            align-items: center;
+            justify-content: center;
+            gap: inherit;
+            width: 100%;
+            height: 100%;
+            color: inherit;
+            text-decoration: none;
+            outline: none;
+        }
+
+        &:has(> a:focus-visible) {
+            outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+            isolation: isolate;
+        }
+
+        // On a phone the label sits under the icon, so the count rides on the icon's corner instead of pushing the
+        // icon above the bar.
+        [data-badge] {
+            position: absolute;
+            top: var(--usa-spacing-05);
+            left: calc(50% + var(--usa-spacing-05));
+        }
+
+        &:not([aria-disabled='true'], [data-disabled]) {
             [data-pseudo='hover'] &,
             &:hover {
                 background-color: var(--usa-color-black-transparent-10);
@@ -102,8 +132,13 @@ html:has(ul[data-ptrn='bottom-navigation'][data-mode='fixed']) {
             gap: var(--usa-spacing-1);
 
             // The selected tab's indicator widens; data-active is only the tab the arrow keys are on.
-            &[aria-selected='true']::after {
+            &[aria-selected='true']::after,
+            &[data-current]::after {
                 width: var(--usa-spacing-6);
+            }
+
+            [data-badge] {
+                position: static;
             }
         }
     }

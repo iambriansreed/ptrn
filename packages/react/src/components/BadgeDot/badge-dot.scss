@@ -18,6 +18,15 @@
         --background: var(--theme-color-secondary-dark);
     }
 
+    // Status colors, for "online" or "unread".
+    &[data-color='success'] {
+        --background: var(--theme-color-success-dark);
+    }
+
+    &[data-color='error'] {
+        --background: var(--theme-color-error-dark);
+    }
+
     &[data-outline] {
         border: var(--outline-width) solid var(--theme-body-background-color);
     }

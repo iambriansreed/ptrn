@@ -11,9 +11,18 @@
     position: relative;
     gap: var(--usa-spacing-1);
 
+    // The row scrolls natively (trackpad, touch, a focused link in a later slide), without a scrollbar of its own;
+    // the active slide follows wherever it comes to rest.
     [data-items-container] {
         width: 100%;
-        overflow: hidden;
+        overflow: auto hidden;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        overscroll-behavior-x: contain;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
     }
 
     [data-items-track] {
@@ -26,6 +35,7 @@
     [data-item-wrapper] {
         min-width: var(--item-width);
         overflow: hidden;
+        scroll-snap-align: center;
     }
 
     [data-controls] {

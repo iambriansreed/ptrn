@@ -5,7 +5,7 @@ import { SvgError } from '@ptrn/icons/Error';
 import { SvgInfo } from '@ptrn/icons/Info';
 import { SvgWarning } from '@ptrn/icons/Warning';
 import { Button } from '-/components/Button';
-import { ElementProps, AlertVariant, CallToActionButton } from '-/types/common';
+import { ElementProps, AlertVariant, CallToActionButton, alertVariant } from '-/types/common';
 
 /** The alert types USWDS has: the four shared alert colors plus emergency. */
 export type BannerAlertVariant = AlertVariant | 'emergency';
@@ -18,7 +18,7 @@ export type BannerAlertRole = 'alert' | 'region' | 'status';
  * for advisory ones (success), and a labelled `region` for information people should find without being interrupted
  * (informational, warning).
  */
-export const BANNER_ALERT_ROLE: Record<BannerAlertVariant, BannerAlertRole> = {
+export const BANNER_ALERT_ROLE: Record<Exclude<BannerAlertVariant, 'info'>, BannerAlertRole> = {
     emergency: 'alert',
     error: 'alert',
     informational: 'region',
@@ -27,7 +27,7 @@ export const BANNER_ALERT_ROLE: Record<BannerAlertVariant, BannerAlertRole> = {
 };
 
 /** The word that names each type. It labels a region alert that has no header. */
-export const BANNER_ALERT_TYPE_NAME: Record<BannerAlertVariant, string> = {
+export const BANNER_ALERT_TYPE_NAME: Record<Exclude<BannerAlertVariant, 'info'>, string> = {
     emergency: 'Emergency',
     error: 'Error',
     informational: 'Information',
@@ -38,7 +38,7 @@ export const BANNER_ALERT_TYPE_NAME: Record<BannerAlertVariant, string> = {
 export type BannerAlertProps = {
     /**
      * The alert type, which sets the color, the icon and the default role. `emergency` is for urgent, safety-critical
-     * messages, as in USWDS.
+     * messages, as in USWDS. 'info' is the same as 'informational', the name USWDS, Tag and AvatarGroup use.
      *
      * @default informational
      */
@@ -134,7 +134,7 @@ export type BannerAlertProps = {
  * @phase Stable
  */
 export function BannerAlert({
-    variant = 'informational',
+    variant: variantProp = 'informational',
     onClose,
     header,
     callToAction,
@@ -145,6 +145,7 @@ export function BannerAlert({
     headingLevel,
     role,
 }: ElementProps<BannerAlertProps, 'div'>) {
+    const variant = alertVariant(variantProp);
     const resolvedRole = role || BANNER_ALERT_ROLE[variant] || 'region';
     const Heading = headingLevel ? (`h${headingLevel}` as const) : 'span';
     const close = typeof onClose === 'function' && (

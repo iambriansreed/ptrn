@@ -38,7 +38,7 @@ export class PtrnInput extends InputBase {
     static styles = styles;
 
     /** The type of the native input. */
-    declare type: 'number' | 'password' | 'text';
+    declare type: 'email' | 'number' | 'password' | 'search' | 'tel' | 'text' | 'url';
     /**
      * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of the
      * input: `off` (the default), `on`, or the tokens naming what the field holds, such as `name`, `email`, `tel` or

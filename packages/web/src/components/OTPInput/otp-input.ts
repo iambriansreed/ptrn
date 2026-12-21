@@ -138,19 +138,47 @@ export class PtrnOTPInput extends FieldControl {
         this._cells[index]?.focus();
     }
 
+    /** Keeps only the characters the input accepts, so "123-456" is six digits. */
+    private _accepted(text: string) {
+        return [...text].filter((character) => this._accepts(character)).join('');
+    }
+
+    /** Puts text into the cells from index onward and focuses the cell after the last one filled. */
+    private _fill(index: number, text: string) {
+        const length = this._length;
+        const values = [...this._values];
+        for (let i = 0; i < text.length && index + i < length; i++) values[index + i] = text[i];
+        this._setValues(values);
+        this._focus(Math.min(index + text.length, length - 1));
+    }
+
     private _onInput(event: Event, index: number) {
         const cell = event.target as HTMLInputElement;
-        const character = cell.value;
-        // The keydown filter cannot see every character (a virtual keyboard or an IME sends no readable key), so the
-        // cell checks what it receives too, and puts its value back when it does not accept it.
-        if (character && !this._accepts(character)) {
-            cell.value = this._values[index] || '';
+        const raw = cell.value;
+        if (!raw) {
+            const values = [...this._values];
+            values[index] = '';
+            this._setValues(values);
             return;
         }
-        const values = [...this._values];
-        values[index] = character;
-        this._setValues(values);
-        if (character) this._focus(index + 1);
+        // The keydown filter cannot see every character (a virtual keyboard or an IME sends no readable key), so the
+        // cell checks what it receives too, and puts its value back when it does not accept it.
+        const text = this._accepted(raw);
+        const previous = this._values[index] || '';
+        if (!text) {
+            cell.value = previous;
+            return;
+        }
+        // A character typed beside the one already in the cell replaces it. Anything longer (a one-time code filled in
+        // by the phone, or several characters inserted at once) spreads across the cells like a paste.
+        if (previous && raw.length === 2 && (raw[0] === previous || raw[1] === previous)) {
+            const typed = this._accepted(raw[0] === previous ? raw[1] : raw[0]) || previous;
+            cell.value = typed;
+            this._fill(index, typed);
+            return;
+        }
+        cell.value = text[0];
+        this._fill(index, text);
     }
 
     private _onKeyDown(event: KeyboardEvent, index: number) {
@@ -211,15 +239,7 @@ export class PtrnOTPInput extends FieldControl {
     private _onPaste(event: ClipboardEvent, index: number) {
         event.preventDefault();
         // Codes are often copied with spaces or dashes ("123-456"); keep only the characters the input accepts.
-        const pasted = (event.clipboardData?.getData('text') ?? '').replace(
-            this.alphanumeric ? /[^0-9a-z]/gi : /[^0-9]/g,
-            '',
-        );
-        const length = this._length;
-        const values = [...this._values];
-        for (let i = 0; i < pasted.length && index + i < length; i++) values[index + i] = pasted[i];
-        this._setValues(values);
-        this._focus(Math.min(index + pasted.length, length - 1));
+        this._fill(index, this._accepted(event.clipboardData?.getData('text') ?? ''));
     }
 
     private _renderCell(index: number) {
@@ -236,14 +256,13 @@ export class PtrnOTPInput extends FieldControl {
             aria-invalid=${first ? aria.invalid : nothing}
             aria-label=${name ? `${name} digit ${index + 1}` : `digit ${index + 1}`}
             aria-labelledby=${labelledBy ? `${labelledBy} ${id}` : nothing}
-            autocomplete="off"
+            autocomplete=${first ? 'one-time-code' : 'off'}
             data-digit
             data-index=${index}
             data-main-input
             ?data-not-selectable=${!focusable}
             id=${id ?? nothing}
             inputmode=${this.alphanumeric ? 'text' : 'numeric'}
-            maxlength="1"
             name=${this.name ? (first ? this.name : `${this.name}-${index}`) : nothing}
             tabindex=${focusable ? 0 : -1}
             type=${this.secure ? 'password' : 'text'}

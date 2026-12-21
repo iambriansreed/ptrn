@@ -27,6 +27,18 @@ const openCalendar = async (field: 'End date' | 'Start date') => {
 };
 
 describeBehaviors(spec, {
+    'label-and-error': () => {
+        render(<Subject aria-label={undefined} errorMessage="Choose dates within the season." label="Trip dates" />);
+
+        expect(document.querySelector('legend')).toHaveTextContent('Trip dates');
+        expect(document.querySelector('[data-ptrn="date-picker-range"]')).toHaveAccessibleName('Trip dates');
+        for (const name of ['Start date', 'End date']) {
+            const field = screen.getByRole('textbox', { name });
+            expect(field).toHaveAttribute('aria-invalid', 'true');
+            expect(field).toHaveAccessibleErrorMessage('Choose dates within the season.');
+        }
+        expect(screen.getAllByText('Choose dates within the season.')).toHaveLength(1);
+    },
     'renders-both': () => {
         render(<Subject />);
 

@@ -91,6 +91,11 @@ export const spec: ComponentSpec = {
                 'Digits fill the hours and minutes and move on once complete, A and P set the meridiem, Backspace clears the value and Enter leaves the segment; onChange gets the HH:mm value.',
         },
         {
+            id: 'inserted-text',
+            description:
+                'Text that arrives without key presses (paste, dictation, an on-screen keyboard) is read like typing: a whole time such as "10:30 PM" or "22:30" sets the field, and anything else is typed into the segment one character at a time.',
+        },
+        {
             id: 'arrow-keys',
             description:
                 'ArrowUp and ArrowDown step the focused segment, wrapping at its ends and switching the meridiem, and on a -- placeholder start at its first or last value; ArrowLeft and ArrowRight move between the segments.',

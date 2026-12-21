@@ -145,6 +145,10 @@ describeBehaviors(spec, {
         ]);
         expect(screen.getByRole('alert')).toHaveTextContent('File too large. Please upload a smaller file: big.png');
 
+        // A rejected file is only in the list, so the list removes it on cancel; nothing else could.
+        await user.click(screen.getByRole('button', { name: 'Cancel big.png' }));
+        expect(items()).toHaveLength(0);
+
         await user.upload(fileInput(), png('fits.png', MB));
         expect(onUpload).toHaveBeenCalledWith([expect.objectContaining({ fileName: 'fits.png', status: 'idle' })]);
         expect(onError).toHaveBeenCalledTimes(1);
@@ -235,14 +239,19 @@ describeBehaviors(spec, {
         const { rerender } = render(<Subject files={[UPLOADING]} onCancel={onCancel} />);
 
         await user.click(screen.getByRole('button', { name: 'Cancel photo.png' }));
-        expect(onCancel).toHaveBeenCalledWith({ fileName: 'photo.png' });
+        // The id tells apart two files with the same name.
+        expect(onCancel).toHaveBeenCalledWith({ fileName: 'photo.png', id: UPLOADING.id });
 
         rerender(<Subject cancelButtonLabel="Remove" files={[UPLOADING]} onCancel={onCancel} />);
         expect(screen.queryByRole('button', { name: /^Cancel/ })).not.toBeInTheDocument();
         screen.getByRole('button', { name: 'Remove photo.png' }).focus();
         await user.keyboard('{Enter}');
         expect(onCancel).toHaveBeenCalledTimes(2);
-        expect(onCancel).toHaveBeenLastCalledWith({ fileName: 'photo.png' });
+        expect(onCancel).toHaveBeenLastCalledWith({ fileName: 'photo.png', id: UPLOADING.id });
+
+        // files decides what is listed: the file goes once the app takes it out.
+        rerender(<Subject files={[]} onCancel={onCancel} />);
+        expect(items()).toHaveLength(0);
     },
     'tracks-files-prop': () => {
         const { rerender } = render(<Subject files={[UPLOADING]} />);
@@ -259,6 +268,11 @@ describeBehaviors(spec, {
             expect.stringContaining('photo.png'),
         ]);
         expect(screen.getAllByRole('progressbar', { name: '100%' })).toHaveLength(2);
+
+        // A file the app takes out of files leaves the list; it used to stay, shown as complete.
+        rerender(<Subject files={[COMPLETE]} />);
+        expect(items()).toHaveLength(1);
+        expect(items()[0]).toHaveTextContent('done.pdf');
     },
     'axe-clean': async () => {
         for (const preset of presets) {

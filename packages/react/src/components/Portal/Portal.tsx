@@ -17,6 +17,15 @@ export type PortalProps = {
  *
  * Server rendering is supported for the initial render.
  *
+ * @example
+ *     import { Portal } from '@ptrn/react/Portal';
+ *
+ *     <Portal>
+ *         <div data-sr-only role="status">
+ *             Your changes were saved.
+ *         </div>
+ *     </Portal>;
+ *
  * @name Portal
  * @phase Utility
  */

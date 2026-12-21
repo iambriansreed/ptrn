@@ -141,6 +141,7 @@ export class PtrnModal extends LitElement {
                 variant="primary"
                 width=${width}
                 ?destructive=${this.actionDestructive}
+                ?data-dialog-no-initial-focus=${this.actionDestructive}
                 @click=${() => emit(this, 'ptrn-action', {})}
             ></ptrn-button>
             ${

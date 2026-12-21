@@ -27,6 +27,20 @@ export type ToggleOptionProps = CommonProps<'disabled'> &
 /**
  * A utility component that wraps a checkbox, radio or switch.
  *
+ * @example
+ *     import { ToggleOption } from '@ptrn/react/ToggleOption';
+ *     import { Checkbox } from '@ptrn/react/Checkbox';
+ *
+ *     () => {
+ *         const [remember, setRemember] = useState(false);
+ *
+ *         return (
+ *             <ToggleOption description="Stay signed in on this device for 30 days." label="Remember me">
+ *                 <Checkbox checked={remember} name="remember" onChange={setRemember} value="yes" />
+ *             </ToggleOption>
+ *         );
+ *     };
+ *
  * @name ToggleOption
  * @phase Utility
  */

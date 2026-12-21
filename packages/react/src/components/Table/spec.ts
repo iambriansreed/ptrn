@@ -83,12 +83,12 @@ export const spec: ComponentSpec = {
         {
             id: 'sorters',
             description:
-                'The number sorter orders by value rather than by text, and a function sorter compares the two cell values itself.',
+                'The number sorter orders by value rather than by text, the date sorter orders Date objects and date strings by time, and a function sorter compares the two cell values itself.',
         },
         {
-            id: 'multi-sort',
+            id: 'single-sort',
             description:
-                'Sorting a second column keeps the first as the primary order and breaks its ties with the second.',
+                'Sorting another column replaces the sort: only that header carries aria-sort ascending, the first goes back to none, and the rows follow the new column alone.',
         },
         {
             id: 'announces-sort',

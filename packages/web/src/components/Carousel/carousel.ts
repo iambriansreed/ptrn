@@ -5,13 +5,12 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';
 import { uniqueId } from '../../utils/id';
 import { hideTooltip, showTooltip, tooltip } from '../../utils/private-tooltip';
+import { keyName } from '../../utils/keys';
 import styles from './carousel.scss';
 
 const icon = (svg: string) => unsafeSVG(svg.replace('<svg ', '<svg aria-hidden="true" width="24" '));
 const ICONS = { previous: icon(chevronLeft), next: icon(chevronRight) };
 
-/** A swipe moves a slide once the finger travels this far. */
-const MIN_SWIPE_DISTANCE = 50;
 /** The page indicator shows at most this many dots, shrinking the ones at the edges of a longer run. */
 const MAX_DOT_COUNT = 5;
 
@@ -34,7 +33,8 @@ function dots(currentIndex: number, total: number) {
 
 /**
  * A carousel for displaying a horizontal row of items with navigation controls: one slide active at a time, moved with
- * the buttons, the arrow keys or a swipe.
+ * the buttons, the arrow keys, or by scrolling the row (a swipe, a trackpad, or Tab reaching a link in another slide):
+ * the active slide follows wherever the row comes to rest.
  *
  * Each child element is a slide. The carousel is a region named by `label` with the role description "carousel"; each
  * slide is a group named "Slide N of M" with the role description "slide", and only the active one is in the tab order.
@@ -79,8 +79,6 @@ export class PtrnCarousel extends LitElement {
     private readonly _previousTipId = uniqueId('ptrn-carousel-previous');
     private readonly _nextTipId = uniqueId('ptrn-carousel-next');
     private readonly _observer = new MutationObserver(() => this._countSlides());
-    private _touchStart: number | null = null;
-    private _touchEnd: number | null = null;
 
     constructor() {
         super();
@@ -116,40 +114,71 @@ export class PtrnCarousel extends LitElement {
         if (this._index > Math.max(0, this._count - 1)) this._index = Math.max(0, this._count - 1);
     }
 
+    /**
+     * The slide a button or arrow key is scrolling to. While it is set, scrolling on the way there does not move the
+     * active slide back and forth; it clears on arrival, or after a moment if the user takes over the scroll.
+     */
+    private _target: number | null = null;
+    private _targetTimer: ReturnType<typeof setTimeout> | undefined;
+    private _frame = 0;
+
     private _move(direction: 'next' | 'previous') {
         const next = Math.max(0, Math.min(this._count - 1, this._index + (direction === 'next' ? 1 : -1)));
         this._index = next;
+        this._target = next;
+        clearTimeout(this._targetTimer);
+        this._targetTimer = setTimeout(() => (this._target = null), 1000);
         const slide = this.renderRoot.querySelectorAll<HTMLElement>('[data-item-wrapper]')[next];
-        slide?.focus();
+        slide?.focus({ preventScroll: true });
         slide?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    /** The slide the row rests on: the first at the start, the last at the end, else the one nearest the middle. */
+    private _restingIndex(scroller: HTMLElement) {
+        const slides = [...this.renderRoot.querySelectorAll<HTMLElement>('[data-item-wrapper]')];
+        if (!slides.length) return 0;
+        if (scroller.scrollLeft <= 1) return 0;
+        if (scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 1) return slides.length - 1;
+        const box = scroller.getBoundingClientRect();
+        const middle = box.left + box.width / 2;
+        let nearest = 0;
+        let distance = Infinity;
+        slides.forEach((slide, index) => {
+            const rect = slide.getBoundingClientRect();
+            const away = Math.abs(rect.left + rect.width / 2 - middle);
+            if (away < distance) {
+                distance = away;
+                nearest = index;
+            }
+        });
+        return nearest;
+    }
+
+    /** The active slide follows the row wherever it is scrolled: trackpad, touch, or a focused link in a slide. */
+    private _onScroll(event: Event) {
+        const scroller = event.currentTarget as HTMLElement;
+        if (this._frame) return;
+        this._frame = requestAnimationFrame(() => {
+            this._frame = 0;
+            const resting = this._restingIndex(scroller);
+            if (this._target !== null) {
+                if (resting === this._target) this._target = null;
+                return;
+            }
+            this._index = resting;
+        });
     }
 
     private _onKeyDown = {
         handleEvent: (event: KeyboardEvent) => {
-            if (event.shiftKey || (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight')) return;
+            if (event.shiftKey || (keyName(event) !== 'ArrowLeft' && keyName(event) !== 'ArrowRight')) return;
             event.preventDefault();
             event.stopPropagation();
-            this._move(event.code === 'ArrowRight' ? 'next' : 'previous');
+            this._move(keyName(event) === 'ArrowRight' ? 'next' : 'previous');
         },
         // On the way down, so an arrow pressed inside a slide moves the carousel too, as in React.
         capture: true,
     };
-
-    private _onTouchStart(event: TouchEvent) {
-        this._touchEnd = null;
-        this._touchStart = event.targetTouches[0].clientX;
-    }
-
-    private _onTouchMove(event: TouchEvent) {
-        this._touchEnd = event.targetTouches[0].clientX;
-    }
-
-    private _onTouchEnd() {
-        if (this._touchStart === null || this._touchEnd === null) return;
-        const distance = this._touchStart - this._touchEnd;
-        if (distance > MIN_SWIPE_DISTANCE) this._move('next');
-        else if (distance < -MIN_SWIPE_DISTANCE) this._move('previous');
-    }
 
     private _tip(id: string) {
         return this.renderRoot.querySelector<HTMLElement>(`#${id}`);
@@ -207,14 +236,8 @@ export class PtrnCarousel extends LitElement {
                 role="region"
                 style=${style}
             >
-                <div data-items-container>
-                    <div
-                        data-items-track
-                        @keydown=${this._onKeyDown}
-                        @touchend=${this._onTouchEnd}
-                        @touchmove=${this._onTouchMove}
-                        @touchstart=${this._onTouchStart}
-                    >
+                <div data-items-container @scroll=${this._onScroll}>
+                    <div data-items-track @keydown=${this._onKeyDown}>
                         ${Array.from(
                             { length: total },
                             (_, i) =>

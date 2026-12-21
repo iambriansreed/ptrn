@@ -86,6 +86,16 @@ export const spec: ComponentSpec = {
                 'Pasting fills the cells from the focused one on, drops what does not fit, moves focus after the last pasted character and calls onChange when the code is complete.',
         },
         {
+            id: 'one-time-code',
+            description:
+                'The first cell has autocomplete="one-time-code", so a phone can offer the code it was sent. A code inserted at once (autofill, or fast input) spreads across the cells like a paste, and a character typed beside a filled cell\'s one replaces it.',
+        },
+        {
+            id: 'controlled-value',
+            description:
+                'Changing value sets the cells, so the app can clear them after a wrong code; typing in between is kept.',
+        },
+        {
             id: 'paste-filters',
             description:
                 'Pasting keeps only the characters the input accepts: digits in numeric mode, letters and digits in alphanumeric mode, so "123-456" fills six cells and a pasted letter never reaches a numeric input.',

@@ -154,9 +154,10 @@ export class PtrnCheckbox extends LitElement {
         this.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    /** The native checkbox, named by `ariaLabel`. */
-    protected _renderInput(ariaLabel: string) {
+    /** The native checkbox, named by `ariaLabel` and described by the elements `describedBy` lists. */
+    protected _renderInput(ariaLabel: string, describedBy?: string) {
         return html`<input
+            aria-describedby=${ifDefined(describedBy)}
             aria-invalid=${ifDefined(this.invalid ? 'true' : undefined)}
             aria-label=${ifDefined(ariaLabel || undefined)}
             data-indeterminate=${ifDefined(this.indeterminate ? '' : undefined)}

@@ -51,13 +51,15 @@ describeBehaviors(spec, {
         await mount(page, PRESETS['Sign in']);
         const group = page.getByRole('group', { name: 'Access your account' });
         await expect(group).toBeVisible();
-        // The slotted fields are inside the fieldset in the accessibility tree, which follows the flattened tree.
+        // The slotted fields are inside the fieldset in the accessibility tree, which follows the flattened tree. Each field
+        // is no longer wrapped in an unnamed group of its own.
         await expect(page.locator('ptrn-form')).toMatchAriaSnapshot(`
             - group "Access your account":
-              - group:
-                - textbox /Email address/
-              - group:
-                - textbox /Password/
+              - text: /Email address/
+              - textbox /Email address/
+              - text: /Password/
+              - textbox /Password/
+              - button "Show"
               - button "Sign in"
         `);
 

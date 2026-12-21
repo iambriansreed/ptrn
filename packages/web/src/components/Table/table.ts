@@ -260,15 +260,15 @@ export class PtrnTable extends LitElement {
         });
     }
 
-    /** Ascending, then descending, then unsorted. A new column joins the sort as its last tie-breaker. */
+    /**
+     * Ascending, then descending, then unsorted. One column sorts at a time: another column's button replaces the sort,
+     * so only one header carries aria-sort and the rows always follow the header that shows the arrow.
+     */
     private _toggleSort(column: TableColumn) {
         const current = this._sorting.find((sort) => sort.key === column.key);
         const order: SortOrder | undefined = !current ? 'asc' : current.order === 'asc' ? 'desc' : undefined;
 
-        if (order && current)
-            this._sorting = this._sorting.map((sort) => (sort.key === column.key ? { ...sort, order } : sort));
-        else if (order) this._sorting = [...this._sorting, { key: column.key, order }];
-        else this._sorting = this._sorting.filter((sort) => sort.key !== column.key);
+        this._sorting = order ? [{ key: column.key, order }] : [];
 
         this._message = `${order ? `Sorted ${order}ending` : 'Removed sorting'} by ${column.label || column.key}`;
     }

@@ -35,6 +35,12 @@ export type OTPInputProps = CommonProps<'size'> &
          *   the specified length.
          */
         defaultValue?: string;
+        /**
+         * The code, to set or clear it from the app (after a wrong code, say). The cells follow it whenever it changes,
+         * and keep what the user types in between: keep the code that onChange reports in state and pass it back, then
+         * set it to '' to clear the cells. Without it the cells start from defaultValue.
+         */
+        value?: string;
         /** Callback function that is called when the value reaches the full length. */
         onChange?: (value: string) => void;
     };
@@ -69,6 +75,7 @@ export type OTPInputProps = CommonProps<'size'> &
  */
 export function OTPInput({
     defaultValue = '',
+    value,
     onChange,
     name,
     id: idProp,
@@ -94,7 +101,16 @@ export function OTPInput({
     const labelledBy = ariaLabel ? undefined : fieldLabelId;
     const cellId = (index: number) => (index === 0 ? id : labelledBy && `${id}-digit-${index + 1}`);
 
-    const [values, setValuesState] = useState<string[]>(defaultValue?.split('') || []);
+    const [values, setValuesState] = useState<string[]>((value ?? defaultValue)?.split('') || []);
+
+    // The cells follow value whenever the app changes it, and keep the user's typing while it stays the same.
+    const [shownValue, setShownValue] = useState(value);
+    if (value !== shownValue) {
+        setShownValue(value);
+        if (value !== undefined && value !== values.join('').trim()) {
+            setValuesState(value.split('').slice(0, requiredLength));
+        }
+    }
 
     const setValues = (newValues: string[] | ((prevValues: string[]) => string[])) => {
         const nextValues = typeof newValues === 'function' ? newValues(values) : newValues;
@@ -105,20 +121,44 @@ export function OTPInput({
 
     const [inputs, setInputs] = useState<HTMLInputElement[]>([]);
 
+    // Keeps only the characters the input accepts, so "123-456" is six digits and a numeric input never takes a letter.
+    const accepted = (text: string) => text.replace(alphanumeric ? /[^0-9a-z]/gi : /[^0-9]/g, '');
+
+    // Puts text into the cells from index onward and focuses the cell after the last one filled.
+    const fill = (index: number, text: string) => {
+        setValues((prev) => {
+            const newValues = [...prev];
+            for (let i = 0; i < text.length && index + i < requiredLength; i++) newValues[index + i] = text[i];
+            return newValues;
+        });
+        inputs[Math.min(index + text.length, requiredLength - 1)]?.focus();
+    };
+
     const onChangeInput = (index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
-        const digitAdded = event.target.value;
+        const raw = event.target.value;
+
+        if (!raw) {
+            setValues((prev) => {
+                const newValues = [...prev];
+                newValues[index] = '';
+                return newValues;
+            });
+            return;
+        }
 
         // The keydown filter cannot see every character: a virtual keyboard or an IME sends no readable key. The cell
         // is controlled, so ignoring the change puts its value back.
-        if (digitAdded && !alphanumeric && !/^[0-9]$/.test(digitAdded)) return;
+        const text = accepted(raw);
+        if (!text) return;
 
-        setValues((prev) => {
-            const newValues = [...prev];
-            newValues[index] = digitAdded;
-            return newValues;
-        });
-
-        if (digitAdded) inputs[index + 1]?.focus();
+        // A character typed beside the one already in the cell replaces it. Anything longer (a one-time code filled in
+        // by the phone, or several characters inserted at once) spreads across the cells like a paste.
+        const previous = values[index];
+        if (previous && raw.length === 2 && (raw[0] === previous || raw[1] === previous)) {
+            fill(index, accepted(raw[0] === previous ? raw[1] : raw[0]) || previous);
+            return;
+        }
+        fill(index, text);
     };
 
     const ArrowUpArrowLeft = (digitIndex: number) => () => {
@@ -223,14 +263,14 @@ export function OTPInput({
                               })}
                         aria-label={ariaLabel ? `${ariaLabel} digit ${index + 1}` : `digit ${index + 1}`}
                         aria-labelledby={labelledBy && `${labelledBy} ${cellId(index)}`}
-                        autoComplete="off"
+                        // The first cell takes a code the phone offers from a text message; the rest stay off.
+                        autoComplete={index === 0 ? 'one-time-code' : 'off'}
                         data-index={index}
                         data-main-input={true}
                         data-not-selectable={canBeFocused(index) ? undefined : true}
                         disabled={disabled || undefined}
                         id={cellId(index) || undefined}
                         inputMode={alphanumeric ? 'text' : 'numeric'}
-                        maxLength={1}
                         onChange={onChangeInput(index)}
                         onFocus={(event) => {
                             requestAnimationFrame(() => (event.target as HTMLInputElement)?.select());
@@ -276,24 +316,8 @@ export function OTPInput({
                             event.preventDefault();
                         }}
                         onPaste={(event) => {
-                            // Codes are often copied with spaces or dashes ("123-456"); keep only the characters the
-                            // input accepts, so a numeric input never takes a letter from the clipboard.
-                            const pastedData = event.clipboardData
-                                .getData('text')
-                                .replace(alphanumeric ? /[^0-9a-z]/gi : /[^0-9]/g, '');
-                            // add pasted data from this index onward into the inputs and send to onChange
-                            setValues((prev) => {
-                                const newValues = [...prev];
-                                for (let i = 0; i < pastedData.length; i++) {
-                                    if (index + i < requiredLength) {
-                                        newValues[index + i] = pastedData[i];
-                                    }
-                                }
-                                return newValues;
-                            });
-                            // focus the input after the last one that was pasted into
-                            const lastPastedIndex = Math.min(index + pastedData.length, requiredLength - 1);
-                            inputs[lastPastedIndex]?.focus();
+                            // Codes are often copied with spaces or dashes ("123-456").
+                            fill(index, accepted(event.clipboardData.getData('text')));
                             event.preventDefault();
                         }}
                         readOnly={readOnly || undefined}

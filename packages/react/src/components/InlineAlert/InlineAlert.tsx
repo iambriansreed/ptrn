@@ -5,7 +5,7 @@ import { SvgInfo } from '@ptrn/icons/Info';
 import { ReactNode } from 'react';
 import { SvgWarningTwoTone } from './SvgWarningTwoTone';
 import { Txt } from '-/components/Txt';
-import { AlertVariant, CommonProps } from '-/types/common';
+import { AlertVariant, CommonProps, alertVariant } from '-/types/common';
 
 export type InlineAlertProps = CommonProps<'owner'> & {
     /**
@@ -37,7 +37,8 @@ export type InlineAlertProps = CommonProps<'owner'> & {
  * @name InlineAlert
  * @phase Stable
  */
-export function InlineAlert({ label, variant = 'informational', id, owner }: InlineAlertProps) {
+export function InlineAlert({ label, variant: variantProp = 'informational', id, owner }: InlineAlertProps) {
+    const variant = alertVariant(variantProp);
     return (
         <div data-ptrn="inline-alert" data-ptrn-owner={owner || undefined} data-variant={variant} id={id} role="alert">
             {VARIANT_ICON[variant]}
@@ -46,7 +47,7 @@ export function InlineAlert({ label, variant = 'informational', id, owner }: Inl
     );
 }
 
-const VARIANT_ICON: Record<AlertVariant, ReactNode> = {
+const VARIANT_ICON: Record<Exclude<AlertVariant, 'info'>, ReactNode> = {
     error: <SvgError aria-hidden />,
     informational: <SvgInfo aria-hidden />,
     success: <SvgCheckCircle aria-hidden />,

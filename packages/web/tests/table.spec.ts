@@ -321,8 +321,28 @@ describeBehaviors(spec, {
             'string',
         ]);
         expect(await column(page, 'capital')).toEqual(['Montpelier', 'Montgomery', 'Juneau']);
+
+        await mount(
+            page,
+            table({
+                columns: [
+                    { key: 'event', label: 'Event' },
+                    { key: 'date', label: 'Date', sort: 'date' },
+                ],
+                rows: [
+                    { event: 'June', date: '06/14/2027' },
+                    { event: 'May', date: '05/22/2027' },
+                    { event: 'August', date: '2027-08-09T12:00:00' },
+                    { event: 'January', date: 'January 3, 2027' },
+                ],
+            }),
+        );
+        await sortButton(page, 'Date').click();
+        expect(await column(page, 'event')).toEqual(['January', 'May', 'June', 'August']);
+        await sortButton(page, 'Date').click();
+        expect(await column(page, 'event')).toEqual(['August', 'June', 'May', 'January']);
     },
-    'multi-sort': async ({ page }) => {
+    'single-sort': async ({ page }) => {
         await mount(
             page,
             table({
@@ -343,14 +363,19 @@ describeBehaviors(spec, {
         await sortButton(page, 'Region').click();
         expect(await column(page, 'state')).toEqual(['Texas', 'Georgia', 'Washington', 'Oregon']);
 
+        // A second column replaces the sort rather than breaking the first one's ties out of sight.
         await sortButton(page, 'State').click();
-        await expect(header(page, 'Region')).toHaveAttribute('aria-sort', 'ascending');
+        await expect(header(page, 'Region')).toHaveAttribute('aria-sort', 'none');
         await expect(header(page, 'State')).toHaveAttribute('aria-sort', 'ascending');
-        expect(await column(page, 'state')).toEqual(['Georgia', 'Texas', 'Oregon', 'Washington']);
+        expect(await column(page, 'state')).toEqual(['Georgia', 'Oregon', 'Texas', 'Washington']);
 
         await sortButton(page, 'State').click();
         await expect(header(page, 'State')).toHaveAttribute('aria-sort', 'descending');
-        expect(await column(page, 'state')).toEqual(['Texas', 'Georgia', 'Washington', 'Oregon']);
+        expect(await column(page, 'state')).toEqual(['Washington', 'Texas', 'Oregon', 'Georgia']);
+
+        await sortButton(page, 'Region').click();
+        await expect(header(page, 'State')).toHaveAttribute('aria-sort', 'none');
+        await expect(header(page, 'Region')).toHaveAttribute('aria-sort', 'ascending');
     },
     'announces-sort': async ({ page }) => {
         await mount(page, table());

@@ -16,6 +16,14 @@ import { icon } from '../../utils/icon';
 import { InputBase } from '../../utils/input-base';
 import styles from './input-phone.scss';
 
+// By name, as people look a country up: in code order the list read "Andorra, United Arab Emirates, Afghanistan".
+const COUNTRIES_BY_NAME = [...countryCodes].sort((a, b) =>
+    countryCodeData[a].name.localeCompare(countryCodeData[b].name),
+);
+
+/** How long typed letters keep adding to one search, as in a native select. */
+const TYPE_AHEAD_MS = 500;
+
 const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
 
@@ -183,9 +191,26 @@ export class PtrnInputPhone extends InputBase {
     }
 
     private _move(step: 1 | -1) {
-        const index = this._active ? countryCodes.indexOf(this._active) : -1;
-        this._active =
-            index < 0 ? countryCodes[0] : countryCodes[(index + step + countryCodes.length) % countryCodes.length];
+        const list = COUNTRIES_BY_NAME;
+        const index = this._active ? list.indexOf(this._active) : -1;
+        this._active = index < 0 ? this._country : list[(index + step + list.length) % list.length];
+    }
+
+    private _typed = { text: '', at: 0 };
+
+    /** Letters move to the first country whose name starts with them, as a native select does, opening the list. */
+    private _typeAhead(key: string) {
+        const now = Date.now();
+        const text = now - this._typed.at < TYPE_AHEAD_MS ? this._typed.text + key.toLowerCase() : key.toLowerCase();
+        this._typed = { text, at: now };
+        // The same letter pressed again steps through the countries it starts.
+        const search = /^(.)\1+$/u.test(text) ? text[0] : text;
+        const list = COUNTRIES_BY_NAME;
+        const start = Math.max(0, list.indexOf(this._active ?? this._country));
+        // A new first letter looks past the current country, so pressing it again steps on.
+        const order = [...list.slice(start + (search.length === 1 ? 1 : 0)), ...list.slice(0, start + 1)];
+        const match = order.find((code) => countryCodeData[code].name.toLowerCase().startsWith(search));
+        if (match) this._active = match;
     }
 
     private _choose(code: SupportedCountryCode) {
@@ -198,14 +223,19 @@ export class PtrnInputPhone extends InputBase {
 
     /** Enter and Space open the list on the first country, or choose the active one. */
     private _spaceEnter() {
-        if (!this._open) this._active = countryCodes[0];
+        // The list opens on the chosen country rather than the first one.
+        if (!this._open) this._active = this._country;
         else if (this._active) this._choose(this._active);
     }
 
     private _onButtonKeyDown(event: KeyboardEvent) {
         if (event.shiftKey) return;
         const key = event.key === ' ' || event.key === 'Spacebar' ? 'Space' : event.key;
-        if (key === 'ArrowDown' || key === 'ArrowRight') this._move(1);
+        if (key.length === 1 && /\p{L}/u.test(key) && !event.ctrlKey && !event.metaKey && !this._locked)
+            this._typeAhead(key);
+        // On a closed list ArrowDown opens it on the chosen country, as a native select does.
+        else if (key === 'ArrowDown' && !this._open) this._spaceEnter();
+        else if (key === 'ArrowDown' || key === 'ArrowRight') this._move(1);
         else if (key === 'ArrowUp' || key === 'ArrowLeft') this._move(-1);
         else if (key === 'Space' || key === 'Enter') this._spaceEnter();
         else if (key === 'Escape') this._active = null;
@@ -217,7 +247,7 @@ export class PtrnInputPhone extends InputBase {
     private _onButtonClick(event: MouseEvent) {
         event.preventDefault();
         if (this._locked) return;
-        this._active = this._open ? null : countryCodes[0];
+        this._active = this._open ? null : this._country;
     }
 
     /** Leaving the element (a click or Tab outside) closes the list. */
@@ -238,7 +268,7 @@ export class PtrnInputPhone extends InputBase {
             aria-disabled=${this._isDisabled ? 'true' : nothing}
             aria-expanded=${String(open)}
             aria-haspopup="listbox"
-            aria-label="select country code"
+            aria-label=${`Country code, ${countryCodeData[this._country].name} +${getCountryCallingCode(this._country)}`}
             aria-owns=${open ? MENU_ID : nothing}
             aria-readonly=${this.readOnly ? 'true' : nothing}
             data-button
@@ -271,14 +301,14 @@ export class PtrnInputPhone extends InputBase {
             popover="manual"
             role="listbox"
             style=${styleMap(
-                limit > 0 && limit <= countryCodes.length
+                limit > 0 && limit <= COUNTRIES_BY_NAME.length
                     ? { maxHeight: `calc((var(--usa-spacing-6) + var(--usa-spacing-05)) * ${limit})` }
                     : {},
             )}
             tabindex="-1"
             @mousedown=${(event: MouseEvent) => event.preventDefault()}
         >
-            ${countryCodes.map((code) => {
+            ${COUNTRIES_BY_NAME.map((code) => {
                 const flag = this._flag(code);
                 return html`<div
                     aria-selected=${String(code === country)}

@@ -26,6 +26,10 @@ export const spec: ComponentSpec = {
     behaviors: [
         { id: 'renders-label', description: "The label is the button's name." },
         { id: 'click', description: 'Activating the chip calls onClick.' },
+        {
+            id: 'aria-label',
+            description: 'aria-label names the button in place of the label, e.g. "Remove filter: Harbor".',
+        },
         { id: 'disabled', description: 'A disabled chip is disabled and does not call onClick.' },
         {
             id: 'selected',

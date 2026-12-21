@@ -35,6 +35,8 @@ describeBehaviors(spec, {
         expect(field()).toHaveValue('text value');
         expect(field()).toHaveAttribute('name', 'example-name');
         expect(field()).toHaveAttribute('placeholder', 'Notes');
+        // wrap="hard" made a form post break the text into lines of about 20 characters.
+        expect(field()).not.toHaveAttribute('wrap');
     },
     typing: async () => {
         const user = userEvent.setup();

@@ -41,6 +41,9 @@ describeBehaviors(spec, {
         expect(input()).toHaveValue('text value');
         expect(input()).toHaveAttribute('name', 'input-name');
         expect(input()).toHaveAttribute('placeholder', 'Type here');
+
+        render(<Subject id="email" type="email" />);
+        expect(document.getElementById('email')).toHaveAttribute('type', 'email');
     },
     typing: async () => {
         const user = userEvent.setup();
@@ -59,6 +62,9 @@ describeBehaviors(spec, {
         await user.click(clearButton()!);
         expect(onChange).toHaveBeenCalledWith('');
         expect(input()).toHaveFocus();
+
+        // It was a second Tab stop after every filled field.
+        expect(clearButton()).toHaveAttribute('tabindex', '-1');
     },
     'no-clear-button': () => {
         const { rerender } = render(<Subject value="" />);

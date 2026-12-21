@@ -60,6 +60,10 @@ describeBehaviors(spec, {
         await expect(chip).toHaveAttribute('type', 'button');
         await expect(chip).toHaveText('Suggestion');
     },
+    'aria-label': async ({ page }) => {
+        await mount(page, '<ptrn-chip aria-label="Remove filter: Harbor" label="Harbor"></ptrn-chip>');
+        await expect(page.getByRole('button', { name: 'Remove filter: Harbor' })).toHaveText('Harbor');
+    },
     click: async ({ page }) => {
         await mount(page, '<ptrn-chip label="Suggestion"></ptrn-chip>');
         const clicks = await clickCounter(page);

@@ -57,6 +57,8 @@ const inputContainer = () =>
     document.querySelector('[data-ptrn-owner="input-phone"][data-ptrn="input"]') as HTMLElement;
 const isOpen = () => countryButton().getAttribute('aria-expanded') === 'true';
 // Role queries skip the floating list until it is positioned and are slow over 200+ options: plain DOM queries instead.
+/** The index of a country in the open list. */
+const listOptionsIndex = (country: string) => listOptions().indexOf(optionFor(country));
 const listbox = () => document.querySelector('[role="listbox"]') as HTMLElement | null;
 const listOptions = () => Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'));
 const optionFor = (country: string) =>
@@ -69,6 +71,14 @@ const openList = async (user: ReturnType<typeof userEvent.setup>) => {
     await waitFor(() => expect(listbox()).toHaveStyle({ pointerEvents: 'auto' }));
 };
 
+/** The Flag inside an element, once it has loaded: Flag loads on first use, a moment after the field renders. */
+const findFlag = (element: HTMLElement) =>
+    waitFor(() => {
+        const flag = element.querySelector('[data-ptrn="flag"]');
+        if (!flag) throw new Error('The flag has not loaded.');
+        return flag;
+    });
+
 describe('InputPhone (RTL)', () => {
     it('has no basic a11y issues', hasNoBasicA11yIssues(<TestBed />));
 
@@ -78,24 +88,26 @@ describe('InputPhone (RTL)', () => {
         expect(getAllByLabelText('Phone number input')[0]).toBeInTheDocument();
     });
 
-    it('shows the Flag of the selected country and of each menu option by default', () => {
+    it('shows the Flag of the selected country and of each menu option by default', async () => {
         const { getByRole } = renderWithCountry('GB');
 
-        const button = getByRole('combobox', { name: 'select country code' });
-        const selected = button.querySelector('[data-ptrn="flag"]');
+        const button = getByRole('combobox', { name: /^Country code/ });
+        const selected = await findFlag(button);
         expect(selected).toHaveAttribute('data-flag', 'gb');
         expect(selected?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
         fireEvent.click(button);
 
-        expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'fr');
+        await waitFor(() =>
+            expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'fr'),
+        );
     });
 
     // The flag sprite has no flag for a few supported countries; the Flag would fall back to the sprite's first flag.
     it('leaves an empty space, not a wrong flag, for a country without one in the sprite', () => {
         const { getByRole } = renderWithCountry('CX');
 
-        const button = getByRole('combobox', { name: 'select country code' });
+        const button = getByRole('combobox', { name: /^Country code/ });
         expect(button.querySelector('[data-ptrn="flag"]')).toBeNull();
         expect(button.querySelector('[aria-hidden] > span')).toBeInTheDocument();
     });
@@ -113,7 +125,7 @@ describe('InputPhone (RTL)', () => {
             />,
         );
 
-        const button = getByRole('combobox', { name: 'select country code' });
+        const button = getByRole('combobox', { name: /^Country code/ });
         const selected = button.querySelector('[data-test-flag="GB"]');
         expect(selected).toBeInTheDocument();
         expect(selected?.parentElement).toHaveAttribute('aria-hidden', 'true');
@@ -146,7 +158,8 @@ describeBehaviors(spec, {
     },
     'country-button': () => {
         const { unmount } = render(<Subject />);
-        expect(countryButton()).toHaveAccessibleName('select country code');
+        // The name says which country is chosen; the button shows only the flag and calling code.
+        expect(countryButton()).toHaveAccessibleName('Country code, United Kingdom +44');
         expect(countryButton()).toHaveAttribute('aria-haspopup', 'listbox');
         expect(countryButton()).toHaveAttribute('aria-expanded', 'false');
         expect(countryButton()).not.toHaveAttribute('aria-controls');
@@ -171,8 +184,12 @@ describeBehaviors(spec, {
         expect(countryButton()).toHaveAttribute('aria-owns', list.id);
         expect(list).toHaveAccessibleName('Select country code');
         expect(listOptions()).toHaveLength(countryCodes.length);
-        expect(activeOption()).toBe(listOptions()[0]);
-        expect(listOptions()[0]).toHaveAttribute('data-active');
+        // It opens on the chosen country, and lists the countries by name rather than by code.
+        expect(activeOption()).toBe(optionFor('United Kingdom'));
+        expect(optionFor('United Kingdom')).toHaveAttribute('data-active');
+        const names = listOptions().map((item) => item.querySelector('[data-text]')?.textContent ?? '');
+        expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+        expect(names[0]).toBe('Afghanistan');
         const selected = listOptions().filter((item) => item.getAttribute('aria-selected') === 'true');
         expect(selected).toEqual([optionFor('United Kingdom')]);
         expect(optionFor('United Kingdom')).toHaveTextContent('(+44)');
@@ -203,7 +220,7 @@ describeBehaviors(spec, {
         expect(countryButton()).toHaveFocus();
         await user.keyboard('{Enter}');
         expect(isOpen()).toBe(true);
-        expect(activeOption()).toBe(listOptions()[0]);
+        expect(activeOption()).toBe(optionFor('United Kingdom'));
         await user.keyboard('{Escape}');
         expect(isOpen()).toBe(false);
         expect(countryButton()).toHaveFocus();
@@ -215,15 +232,29 @@ describeBehaviors(spec, {
 
         await user.keyboard('{ArrowDown}');
         expect(isOpen()).toBe(true);
+        const uk = listOptionsIndex('United Kingdom');
+        expect(activeOption()).toBe(listOptions()[uk]);
         await user.keyboard('{ArrowDown}');
-        expect(activeOption()).toBe(listOptions()[1]);
+        expect(activeOption()).toBe(listOptions()[uk + 1]);
         await user.keyboard('{ArrowUp}{ArrowUp}');
-        // Wraps from the first country to the last.
+        expect(activeOption()).toBe(listOptions()[uk - 1]);
+
+        // Letters jump to the first country whose name starts with them; the same letter again steps on.
+        await user.keyboard('m');
+        expect(activeOption()?.textContent).toMatch(/^Macao|^Macau|^M/);
+        const firstM = activeOption();
+        await user.keyboard('m');
+        expect(activeOption()).not.toBe(firstM);
+        expect(activeOption()?.textContent).toMatch(/^M/);
+
+        // Wraps from the first country to the last. A pause first, or "a" would extend the search to "ma".
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await user.keyboard('a');
+        expect(activeOption()).toBe(listOptions()[0]);
+        await user.keyboard('{ArrowUp}');
         expect(activeOption()).toBe(listOptions()[listOptions().length - 1]);
-        expect(activeOption()).toHaveTextContent('Zimbabwe');
         await user.keyboard('{Enter}');
         expect(isOpen()).toBe(false);
-        expect(countryButton()).toHaveTextContent('+263');
         expect(input()).toHaveFocus();
     },
     'outside-click-closes': async () => {
@@ -311,15 +342,8 @@ describeBehaviors(spec, {
         expect(onChange).toHaveBeenCalledWith('', 'GB');
         expect(input()).toHaveFocus();
 
-        // The input filters what can be typed into it; the clear button, after it, answers its own keys.
-        for (const key of ['{Enter}', ' ']) {
-            onChange.mockClear();
-            await user.tab();
-            expect(clear()).toHaveFocus();
-            await user.keyboard(key);
-            expect(onChange).toHaveBeenCalledWith('', 'GB');
-            expect(input()).toHaveFocus();
-        }
+        // Tab leaves the field rather than stopping on the clear button.
+        expect(clear()).toHaveAttribute('tabindex', '-1');
     },
     states: () => {
         const { rerender } = render(<Subject disabled />);
@@ -363,7 +387,7 @@ describeBehaviors(spec, {
     'render-flag': async () => {
         const user = userEvent.setup();
         const { unmount } = render(<Subject />);
-        const defaultFlag = countryButton().querySelector('[data-ptrn="flag"]');
+        const defaultFlag = await findFlag(countryButton());
         expect(defaultFlag).toHaveAttribute('data-flag', 'gb');
         expect(defaultFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
 

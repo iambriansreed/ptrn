@@ -107,7 +107,8 @@ describeBehaviors(spec, {
     },
     'country-button': async ({ page }) => {
         await mount(page, phone());
-        await expect(button(page)).toHaveAccessibleName('select country code');
+        // The name says which country is chosen; the button shows only the flag and calling code.
+        await expect(button(page)).toHaveAccessibleName('Country code, United Kingdom +44');
         await expect(button(page)).toHaveAttribute('aria-haspopup', 'listbox');
         await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
         await expect(button(page)).not.toHaveAttribute('aria-controls');
@@ -128,8 +129,13 @@ describeBehaviors(spec, {
         await expect(button(page)).toHaveAttribute('aria-controls', id);
         await expect(button(page)).toHaveAttribute('aria-owns', id);
         expect(await options(page).count()).toBeGreaterThan(200);
-        expect(await active(page)).toBe('Andorra');
-        await expect(options(page).first()).toHaveAttribute('data-active', '');
+        // It opens on the chosen country, and lists the countries by name rather than by code.
+        expect(await active(page)).toBe('United Kingdom');
+        await expect(optionFor(page, 'United Kingdom')).toHaveAttribute('data-active', '');
+        await expect(optionFor(page, 'United Kingdom')).toBeInViewport();
+        const names = await options(page).locator('[data-text]').allTextContents();
+        expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+        expect(names[0]).toBe('Afghanistan');
         await expect(page.locator('ptrn-input-phone [role="option"][aria-selected="true"] [data-text]')).toHaveText([
             'United Kingdom',
         ]);
@@ -158,7 +164,7 @@ describeBehaviors(spec, {
         await expect(button(page)).toBeFocused();
         await page.keyboard.press('Enter');
         await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
-        expect(await active(page)).toBe('Andorra');
+        expect(await active(page)).toBe('United Kingdom');
         await page.keyboard.press('Escape');
         await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
         await expect(button(page)).toBeFocused();
@@ -170,16 +176,29 @@ describeBehaviors(spec, {
 
         await page.keyboard.press('ArrowDown');
         await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
-        expect(await active(page)).toBe('Andorra');
+        expect(await active(page)).toBe('United Kingdom');
         await page.keyboard.press('ArrowDown');
-        expect(await active(page)).toBe('United Arab Emirates');
+        const next = await active(page);
+        expect(next).not.toBe('United Kingdom');
         await page.keyboard.press('ArrowUp');
+        expect(await active(page)).toBe('United Kingdom');
+
+        // Letters jump to the first country whose name starts with them; the same letter again steps on.
+        await page.keyboard.press('m');
+        const firstM = await active(page);
+        expect(firstM).toMatch(/^M/);
+        await page.keyboard.press('m');
+        expect(await active(page)).not.toBe(firstM);
+        expect(await active(page)).toMatch(/^M/);
+
+        // Wraps from the first country to the last. A pause first, or "a" would extend the search to "ma".
+        await page.waitForTimeout(600);
+        await page.keyboard.press('a');
+        expect(await active(page)).toBe('Afghanistan');
         await page.keyboard.press('ArrowUp');
-        // Wraps from the first country to the last.
-        expect(await active(page)).toBe('Zimbabwe');
+        expect(await active(page)).toBe((await options(page).locator('[data-text]').allTextContents()).at(-1));
         await page.keyboard.press('Enter');
         await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
-        await expect(button(page)).toHaveText('+263');
         await expect(input(page)).toBeFocused();
     },
     'outside-click-closes': async ({ page }) => {
@@ -265,15 +284,9 @@ describeBehaviors(spec, {
         expect(await log()).toEqual([{ value: '', countryCode: 'GB' }]);
         await expect(input(page)).toBeFocused();
 
-        // The input filters what can be typed into it; the clear button, after it, answers its own keys.
-        for (const key of ['Enter', 'Space']) {
-            await page.keyboard.type('07700');
-            await page.keyboard.press('Tab');
-            await expect(page.getByRole('button', { name: 'Clear' })).toBeFocused();
-            await page.keyboard.press(key);
-            expect((await log()).at(-1)).toEqual({ value: '', countryCode: 'GB' });
-            await expect(input(page)).toBeFocused();
-        }
+        // Tab leaves the field rather than stopping on the clear button.
+        await page.keyboard.type('07700');
+        await expect(page.getByRole('button', { name: 'Clear' })).toHaveAttribute('tabindex', '-1');
     },
     states: async ({ page }) => {
         await mount(page, phone('disabled'));

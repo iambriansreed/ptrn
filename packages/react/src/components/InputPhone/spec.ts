@@ -14,7 +14,7 @@ export const spec: ComponentSpec = {
             part: 'country button',
             role: 'combobox',
             description:
-                'Only with international: a tertiary button in the leading slot, labelled "select country code", showing "+" and the calling code of the current country, its flag, and an arrow. Opens the list.',
+                'Only with international: a tertiary button in the leading slot, named "Country code, <country> +<calling code>", showing "+" and the calling code of the current country, its flag, and an arrow. Opens the list.',
         },
         {
             part: 'input',
@@ -37,7 +37,7 @@ export const spec: ComponentSpec = {
     keyboard: [
         {
             keys: ['Tab'],
-            description: 'Moves from the country button to the input, then to the clear button while there is a value.',
+            description: 'Moves from the country button to the input; the clear button takes no Tab stop.',
         },
         {
             keys: ['Enter', 'Space', 'ArrowDown'],
@@ -64,12 +64,12 @@ export const spec: ComponentSpec = {
         {
             id: 'country-button',
             description:
-                'A collapsed combobox labelled "select country code" shows the calling code of initialCountryCode.',
+                'A collapsed combobox named "Country code, United Kingdom +44" (the chosen country and its calling code) shows the calling code of initialCountryCode.',
         },
         {
             id: 'opens-on-click',
             description:
-                'Clicking the country button opens a listbox of every supported country, the current one selected and the first one active.',
+                'Clicking the country button opens a listbox of every supported country in order of name, with the current one selected, active and scrolled into view.',
         },
         {
             id: 'choose-country',
@@ -79,7 +79,7 @@ export const spec: ComponentSpec = {
         {
             id: 'keyboard',
             description:
-                'Enter, Space or ArrowDown opens the list, the arrows move the active country and wrap, Enter chooses it and Escape closes.',
+                'Enter, Space or ArrowDown opens the list on the current country, the arrows move the active country and wrap, letters jump to the next country whose name starts with them, Enter chooses it and Escape closes.',
         },
         { id: 'outside-click-closes', description: 'A click outside the field and the list closes it.' },
         {
@@ -100,7 +100,7 @@ export const spec: ComponentSpec = {
         {
             id: 'clear-button',
             description:
-                'While there is a value, the clear button follows the input in the Tab order; a click, Enter or Space on it calls onChange with an empty value and the country code and focuses the input.',
+                'While there is a value, a click on the clear button calls onChange with an empty value and the country code and focuses the input. It is not in the Tab order, so Tab goes from the input to the next field.',
         },
         {
             id: 'states',

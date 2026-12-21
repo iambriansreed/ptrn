@@ -1,6 +1,7 @@
 import './chip-group.scss';
 
-import { Chip, ChipProps } from '-/components/Chip';
+import { ComponentProps } from 'react';
+import { Chip } from '-/components/Chip';
 
 export type ChipGroupProps = {
     /**
@@ -11,7 +12,11 @@ export type ChipGroupProps = {
      */
     overflow?: 'scroll' | 'wrap';
     /** Only Chip components should be used as items. */
-    items?: ChipProps[];
+    items?: ComponentProps<typeof Chip>[];
+    /** Names the group. With it (or aria-labelledby) the chips are wrapped in a named role="group". */
+    'aria-label'?: string;
+    /** The id of an element that names the group. With it the chips are wrapped in a named role="group". */
+    'aria-labelledby'?: string;
 };
 /**
  * A component that manages the layout of a group of chips.
@@ -33,9 +38,21 @@ export type ChipGroupProps = {
  * @ptrnOnly
  * @uswdsSimilar Button group
  */
-export function ChipGroup({ overflow = 'wrap', items }: ChipGroupProps) {
+export function ChipGroup({
+    overflow = 'wrap',
+    items,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+}: ChipGroupProps) {
+    const named = !!(ariaLabel || ariaLabelledBy);
     return (
-        <div data-ptrn="chip-group" data-scroll={overflow === 'scroll' || undefined}>
+        <div
+            aria-label={ariaLabel || undefined}
+            aria-labelledby={ariaLabelledBy || undefined}
+            data-ptrn="chip-group"
+            data-scroll={overflow === 'scroll' || undefined}
+            role={named ? 'group' : undefined}
+        >
             {items?.length ? items.map((item, idx) => <Chip {...item} key={item.label ?? idx} />) : null}
         </div>
     );

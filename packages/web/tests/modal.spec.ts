@@ -146,6 +146,15 @@ describeBehaviors(spec, {
         await mount(page, modal());
         await page.getByRole('button', { name: 'Open' }).click();
         await expect(page.locator('ptrn-modal [data-dialog-box]')).toBeFocused();
+
+        // Focus on a destructive action meant Enter deleted at once; it starts on the safe choice instead.
+        await mount(page, modal('action-label="Delete" action-destructive cancel-button="Keep them"'));
+        await page.getByRole('button', { name: 'Open' }).click();
+        await expect(page.getByRole('button', { name: 'Keep them' })).toBeFocused();
+
+        await mount(page, modal('action-label="Delete" action-destructive'));
+        await page.getByRole('button', { name: 'Open' }).click();
+        await expect(page.locator('ptrn-modal [data-dialog-box]')).toBeFocused();
     },
     'return-focus': async ({ page }) => {
         const after = '<button type="button" id="after">After</button>';

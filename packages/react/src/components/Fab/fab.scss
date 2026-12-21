@@ -119,3 +119,11 @@
         padding: 0;
     }
 }
+
+// A page Fab at the bottom sits above a fixed BottomNavigation instead of over it.
+html:has(ul[data-ptrn='bottom-navigation'][data-mode='fixed']) [data-ptrn='fab'][data-container='page'] {
+    &[data-placement='bottom-right'],
+    &[data-placement='bottom-left'] {
+        bottom: calc(var(--placement-offset) + var(--usa-spacing-6) + var(--usa-spacing-05));
+    }
+}

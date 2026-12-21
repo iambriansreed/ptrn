@@ -2,8 +2,10 @@ import './date-picker-range.scss';
 import { isBefore } from 'date-fns';
 import { parseDate } from '-/components/Calendar';
 import { DatePicker } from '-/components/DatePicker';
-import { Field } from '-/components/Field';
+import { Field, Fieldset } from '-/components/Field';
 import { useFieldLabelId } from '-/components/Field/context';
+import { errorMessageId, labelledById } from '-/components/Field/utils';
+import { InlineAlert } from '-/components/InlineAlert';
 import { useId } from '-/hooks/useId';
 import { CommonProps } from '-/types/common';
 
@@ -54,8 +56,21 @@ export type DatePickerRangeProps = CommonProps<'disabled' | 'id' | 'readOnly' | 
     minDate?: string;
     /** The latest date either calendar lets the user choose, as 'MM/dd/yyyy'. */
     maxDate?: string;
+    /** A visible label over both dates, as a fieldset legend ("Event dates"). It names the group. */
+    label?: string;
     /**
-     * Names the group when there is no Fieldset label around it.
+     * An error about the range as a whole ("Choose dates within the season"), shown under both dates. It marks both
+     * dates invalid and is linked to them.
+     */
+    errorMessage?: string;
+    /**
+     * Marks both dates invalid without a message of its own.
+     *
+     * @default false
+     */
+    invalid?: boolean;
+    /**
+     * Names the group when there is no label.
      *
      * @default Date range
      */
@@ -78,8 +93,8 @@ export type DatePickerRangeProps = CommonProps<'disabled' | 'id' | 'readOnly' | 
  *         return (
  *             <div style={{ width: 320 }}>
  *                 <DatePickerRange
- *                     aria-label="Event dates"
  *                     id="event-dates"
+ *                     label="Event dates"
  *                     name="event"
  *                     onChange={setValue}
  *                     value={value}
@@ -107,11 +122,17 @@ export function DatePickerRange({
     required,
     size,
     'aria-label': ariaLabelProp,
+    label,
+    errorMessage,
+    invalid = false,
 }: DatePickerRangeProps) {
     const id = useId(idProp);
     const value = valueProp ?? EMPTY_DATE_PICKER_RANGE;
     const fieldLabelId = useFieldLabelId(idProp);
-    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Date range');
+    const labelledBy = label ? labelledById(id) : fieldLabelId;
+    const ariaLabel = ariaLabelProp ?? (labelledBy ? undefined : 'Date range');
+    const groupError = errorMessage ? errorMessageId(id) : undefined;
+    const groupInvalid = invalid || !!errorMessage;
 
     const start = parseDate(value.start);
     const end = parseDate(value.end);
@@ -120,10 +141,10 @@ export function DatePickerRange({
 
     const shared = { disabled, readOnly, required, size };
 
-    return (
+    const group = (
         <div
             aria-label={ariaLabel}
-            aria-labelledby={ariaLabel ? undefined : fieldLabelId}
+            aria-labelledby={ariaLabel ? undefined : labelledBy}
             data-ptrn="date-picker-range"
             id={id}
             role="group"
@@ -132,7 +153,9 @@ export function DatePickerRange({
                 <DatePicker
                     {...shared}
                     aria-describedby={helperText ? `${id}-start-description` : undefined}
+                    aria-errormessage={groupError}
                     id={`${id}-start`}
+                    invalid={groupInvalid || undefined}
                     maxDate={value.end && !endBeforeStart ? value.end : maxDate}
                     minDate={minDate}
                     name={`${name}-start`}
@@ -151,9 +174,9 @@ export function DatePickerRange({
                 <DatePicker
                     {...shared}
                     aria-describedby={helperText && !endBeforeStart ? `${id}-end-description` : undefined}
-                    aria-errormessage={endBeforeStart ? `${id}-end-field-error` : undefined}
+                    aria-errormessage={endBeforeStart ? `${id}-end-field-error` : groupError}
                     id={`${id}-end`}
-                    invalid={endBeforeStart}
+                    invalid={endBeforeStart || groupInvalid}
                     maxDate={maxDate}
                     minDate={value.start || minDate}
                     name={`${name}-end`}
@@ -163,5 +186,20 @@ export function DatePickerRange({
                 />
             </Field>
         </div>
+    );
+
+    if (label) {
+        return (
+            <Fieldset controlId={id} errorMessage={errorMessage} label={label} required={required}>
+                {group}
+            </Fieldset>
+        );
+    }
+    if (!errorMessage) return group;
+    return (
+        <>
+            {group}
+            <InlineAlert id={errorMessageId(id)} label={errorMessage} owner="field-error" variant="error" />
+        </>
     );
 }

@@ -33,6 +33,8 @@ describeBehaviors(spec, {
             .find((el) => el.tagName === 'FIELDSET');
         expect(fieldset).toBeDefined();
         for (const part of parts()) expect(fieldset).toContainElement(part);
+        expect(screen.queryByRole('group', { name: 'Date' })).not.toBeInTheDocument();
+        expect(document.querySelector('[data-ptrn="date-memorable"]')).toHaveAccessibleName('Date of birth');
     },
     'helper-text': () => {
         render(<Subject helperText="For example: January 19 2000" />);

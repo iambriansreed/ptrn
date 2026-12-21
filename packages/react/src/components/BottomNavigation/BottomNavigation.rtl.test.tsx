@@ -29,7 +29,43 @@ describe('BottomNavigation (RTL)', () => {
     });
 });
 
+const LINKS = [
+    { value: 'home', label: 'Home', href: '#/home', icon: 'home-outline', iconSelected: 'home-filled' },
+    { value: 'requests', label: 'Requests', href: '#/requests', icon: 'requests-outline', badge: 2, badgeLabel: 'need info' },
+    { value: 'help', label: 'Help', href: '#/help', icon: 'help-outline' },
+];
+
 describeBehaviors(spec, {
+    links: async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        render(<Subject onChange={onChange} options={LINKS} value="requests" />);
+
+        const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+        expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+        expect(nav.querySelectorAll('a')).toHaveLength(3);
+        const requests = screen.getByRole('link', { name: 'Requests , 2 need info' });
+        expect(requests).toHaveAttribute('aria-current', 'page');
+        expect(requests).toHaveAttribute('href', '#/requests');
+        // The current destination keeps its icon when it has no selected one.
+        expect(requests).toHaveTextContent('requests-outline');
+        expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+
+        await user.tab();
+        expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus();
+        await user.tab();
+        expect(requests).toHaveFocus();
+
+        await user.click(screen.getByRole('link', { name: 'Help' }));
+        expect(onChange).toHaveBeenCalledWith('help');
+    },
+    'badge-on-icon': () => {
+        // Layout is checked in the browser suite; here the badge is the hidden part beside the counted label.
+        render(<Subject options={LINKS} value="home" />);
+        const badge = document.querySelector('[data-badge]');
+        expect(badge).toHaveAttribute('aria-hidden', 'true');
+        expect(badge?.closest('a')).toBe(screen.getByRole('link', { name: /Requests/ }));
+    },
     'renders-destinations': () => {
         render(<Subject />);
 
