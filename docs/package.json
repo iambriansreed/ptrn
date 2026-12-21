@@ -42,7 +42,7 @@
         "@ptrn/web": "*",
         "highlight.js": "^11.13.0",
         "markdown-to-jsx": "^7.7.4",
-        "marked": "^15.0.6",
+        "marked": "^18.4.2",
         "react-live": "^4.1.8",
         "react-router-dom": "^7.18.8",
         "store": "^2.0.12"
