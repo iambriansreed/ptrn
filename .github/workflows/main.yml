@@ -89,10 +89,10 @@ jobs:
             - run: npm ci
             - uses: changesets/action@v2
               with:
-                  version: npx changeset version
-                  publish: ${{ vars.PTRN_PUBLISH == 'true' && 'npm run release' || '' }}
-                  title: 'chore(release): version packages'
-                  commit: 'chore(release): version packages'
+                  version-script: npx changeset version
+                  publish-script: ${{ vars.PTRN_PUBLISH == 'true' && 'npm run release' || '' }}
+                  pr-title: 'chore(release): version packages'
+                  commit-message: 'chore(release): version packages'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   NPM_CONFIG_PROVENANCE: true
