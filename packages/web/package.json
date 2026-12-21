@@ -368,7 +368,7 @@
         "@ptrn/styles": "*",
         "@types/node": "^22.10.2",
         "esbuild": "^0.28.0",
-        "eslint": "^9.39.1",
+        "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
         "globals": "^15.12.0",
         "sass": "^1.89.2",
