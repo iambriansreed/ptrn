@@ -208,7 +208,7 @@ function ListItem<As extends ElementType = ElementType>({
             }}
             ref={innerRef}
             role={role}
-            tabIndex={props.tabIndex || (actionable ? 0 : -1)}
+            tabIndex={props.tabIndex ?? (actionable ? 0 : -1)}
         >
             {leading && (
                 <span {...leadingProps} data-leading>
@@ -217,7 +217,11 @@ function ListItem<As extends ElementType = ElementType>({
             )}
             <span {...labelProps} data-item-label>
                 {truncate ? <Truncated data-text>{label}</Truncated> : <span data-text>{label}</span>}
-                {subText && <span data-sub-text>{subText}</span>}
+                {subText && (
+                    <span data-sub-text id={`${id}-sub-text`}>
+                        {subText}
+                    </span>
+                )}
             </span>
             {trailing && (
                 <span {...trailingProps} data-trailing>

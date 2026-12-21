@@ -30,6 +30,13 @@ export type TruncatedProps<As extends ElementType = ElementType> = {
 /**
  * A utility component that shows the full text in a tooltip on hover when the text is truncated.
  *
+ * @example
+ *     import { Truncated } from '@ptrn/react/Truncated';
+ *
+ *     <div style={{ width: 160 }}>
+ *         <Truncated>Harbor Point State Park and Marine Preserve</Truncated>
+ *     </div>;
+ *
  * @name Truncated
  * @phase Utility
  */

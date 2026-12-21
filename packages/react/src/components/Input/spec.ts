@@ -8,7 +8,7 @@ export const spec: ComponentSpec = {
             part: 'container',
             description: 'Wraps the field; carries the size, state and whether the clear button shows.',
         },
-        { part: 'input', description: 'A native input of type text, number or password.' },
+        { part: 'input', description: 'A native input of type text, number, password, email, tel, url or search.' },
         {
             part: 'mask',
             description:
@@ -26,8 +26,11 @@ export const spec: ComponentSpec = {
         },
     ],
     keyboard: [
-        { keys: ['Tab'], description: 'Moves between the input, the trailing control and the clear button.' },
-        { keys: ['Enter', 'Space'], description: 'On the clear button, clear the field.' },
+        {
+            keys: ['Tab'],
+            description:
+                'Moves to the input and then to a trailing control; the clear button is for pointers only and takes no Tab stop.',
+        },
     ],
     accessibility: {
         roles: 'A native input. invalid sets aria-invalid; aria-describedby and aria-errormessage pass through to it.',
@@ -36,11 +39,15 @@ export const spec: ComponentSpec = {
         targetSize: 44,
     },
     behaviors: [
-        { id: 'renders-value', description: 'The value, placeholder and name reach the input.' },
+        {
+            id: 'renders-value',
+            description: 'The value, placeholder, name and type (including email) reach the input.',
+        },
         { id: 'typing', description: 'Typing calls onChange with the new value and the event.' },
         {
             id: 'clear-button',
-            description: 'With a value, the clear button empties the field and refocuses the input.',
+            description:
+                'With a value, the clear button empties the field and refocuses the input. It is not in the Tab order, so Tab goes from the input to the next field.',
         },
         {
             id: 'no-clear-button',

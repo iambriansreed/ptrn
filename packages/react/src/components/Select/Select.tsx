@@ -1,7 +1,7 @@
 import './select.scss';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { useMemo, ChangeEvent, KeyboardEvent, MouseEvent } from 'react';
-import { useFieldLabelId } from '-/components/Field/context';
+import { useFieldLabelId, useFieldAria } from '-/components/Field/context';
 import { ListItem, ListItemProps } from '-/components/ListItem';
 import { Menu, MenuProps } from '-/components/Menu';
 import { useArrowNavigation } from '-/hooks/useArrowNavigation';
@@ -31,8 +31,13 @@ export type SelectOption = CommonProps<'disabled'> &
 export type SelectItem = SelectOption & { id: string };
 
 export type SelectProps = CommonProps<'size'> &
-    FieldControlProps<string, ChangeEvent<HTMLSelectElement> | KeyboardEvent | MouseEvent> &
+    Omit<FieldControlProps<string, ChangeEvent<HTMLSelectElement> | KeyboardEvent | MouseEvent>, 'name'> &
     ScrollListItemsStyleProps & {
+        /**
+         * The name submitted with the value as part of the form data. Leave it out when the control isn't in a form (a
+         * sort menu, say).
+         */
+        name?: string;
         /**
          * Array of options to display in the select
          *
@@ -126,7 +131,7 @@ export function Select({
     size = 'medium',
     disabled,
     id: idProp,
-    invalid = false,
+    invalid: invalidProp = false,
     readOnly,
     name,
     scrollLimit,
@@ -135,11 +140,21 @@ export function Select({
     'aria-labelledby': ariaLabelledBy,
     menuWidth,
     native = false,
-    'aria-describedby': ariaDescribedBy,
-    'aria-errormessage': ariaErrorMessage,
+    'aria-describedby': ariaDescribedByProp,
+    'aria-errormessage': ariaErrorMessageProp,
     ...elementProps
 }: ElementProps<SelectProps, 'button'>) {
     const id = useId(idProp);
+    // In a bare Field, the Field's helper text and error describe the control too.
+    const {
+        describedBy: ariaDescribedBy,
+        errorMessage: ariaErrorMessage,
+        invalid,
+    } = useFieldAria(id, {
+        describedBy: ariaDescribedByProp,
+        errorMessage: ariaErrorMessageProp,
+        invalid: invalidProp,
+    });
 
     const menuId = useMemo(() => `${id}-menu`, [id]);
 

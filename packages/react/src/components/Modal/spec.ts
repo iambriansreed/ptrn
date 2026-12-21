@@ -51,7 +51,7 @@ export const spec: ComponentSpec = {
         {
             id: 'focus-moves-in',
             description:
-                'Focus moves into the modal when it opens: to the first control other than the close button, or to the modal itself when there is none.',
+                'Focus moves into the modal when it opens: to the first control other than the close button, or to the modal itself when there is none. A destructive call to action is passed over, so focus starts on Cancel, or on the modal itself without one.',
         },
         {
             id: 'return-focus',

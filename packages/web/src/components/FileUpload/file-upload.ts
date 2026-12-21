@@ -170,9 +170,20 @@ export class PtrnFileUpload extends LitElement {
         if (changed.has('name')) this._updateFormValue();
     }
 
-    /** Updates the listed entries `files` names and adds the rest, as the React component merges its `files` prop. */
+    /** The ids the last `files` named, so an entry the app takes out of `files` leaves the list too. */
+    private _fileIds = new Set<string>();
+
+    /**
+     * Updates the listed entries `files` names, adds the rest, and drops the entries an earlier `files` named that this
+     * one does not, as the React component merges its `files` prop.
+     */
     private _merge(files: FileEntry[]) {
-        let entries = this._entries;
+        const ids = new Set(files.map((file) => file.id));
+        const removed = [...this._fileIds].filter((id) => !ids.has(id));
+        this._fileIds = ids;
+        let entries = removed.length ? this._entries.filter((entry) => !removed.includes(entry.id)) : this._entries;
+        for (const id of removed) this._chosen.delete(id);
+        if (removed.length) this._updateFormValue();
         for (const file of files) {
             const index = entries.findIndex((entry) => entry.id === file.id);
             if (index === -1) {

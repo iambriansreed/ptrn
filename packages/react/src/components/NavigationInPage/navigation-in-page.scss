@@ -1,10 +1,13 @@
 [data-ptrn='navigation-in-page'] {
     font-family: var(--component-in-page-navigation-font-family);
 
+    // The height of anything fixed above the content (scrollOffset), so the navigation sticks below a sticky header.
+    --navigation-in-page-offset: 0px;
+
     &[data-sticky] {
         position: sticky;
-        top: var(--usa-spacing-2);
-        max-height: calc(100vh - 2 * var(--usa-spacing-2));
+        top: calc(var(--navigation-in-page-offset) + var(--usa-spacing-2));
+        max-height: calc(100vh - var(--navigation-in-page-offset) - 2 * var(--usa-spacing-2));
         overflow-y: auto;
     }
 

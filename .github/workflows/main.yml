@@ -26,8 +26,11 @@ jobs:
     ci:
         name: CI
         uses: ./.github/workflows/ci.yml
+        # pull-requests: write is for CI's visual-help job, which only runs on pull requests; a called workflow can't
+        # be granted more than its caller gives it.
         permissions:
             contents: read
+            pull-requests: write
 
     docs:
         name: Deploy docs site

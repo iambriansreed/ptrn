@@ -23,7 +23,26 @@ import { useOutsideClick } from '-/hooks/useOutsideClick';
 import { ElementProps, FieldControlProps } from '-/types/common';
 import { handleKeyDown } from '-/utils/handleKeyDown';
 
-export type TimePickerProps = FieldControlProps & Pick<InputProps, 'size'>;
+export type TimePickerProps = Omit<FieldControlProps, 'onChange' | 'value'> &
+    Pick<InputProps, 'size'> & {
+        /**
+         * The time as 24-hour `HH:mm`, such as `"22:30"` for 10:30 PM, whatever the field shows. An empty string or
+         * undefined is no time.
+         *
+         * @example
+         *     22:30
+         *
+         * @required
+         */
+        value: string | undefined;
+        /**
+         * Called with the new time as 24-hour `HH:mm` (`"22:30"`), or an empty string when the time is cleared. Typed,
+         * pasted and dictated times and times picked from the list all arrive this way.
+         *
+         * @required
+         */
+        onChange: FieldControlProps['onChange'];
+    };
 
 /**
  * An input field that lets a customer type a specific time or open a time picker combobox to select a time.
@@ -197,7 +216,7 @@ export function TimePicker({
                     onChange={(e) => onChangeProp(e.target.value)}
                     onFocus={() => firstField?.focus()}
                     tabIndex={-1}
-                    value={value}
+                    value={value ?? ''}
                 />
                 <TimePickerSegment
                     disabled={disabled}
@@ -205,6 +224,7 @@ export function TimePicker({
                     invalid={invalid}
                     name={`${name}-hours`}
                     onChange={(next) => setValue({ hours: next || undefined })}
+                    onTime={onChangeProp}
                     readOnly={readOnly}
                     setRef={setFirstField}
                     type="hours"
@@ -217,6 +237,7 @@ export function TimePicker({
                     invalid={invalid}
                     name={`${name}-minutes`}
                     onChange={(next) => setValue({ minutes: next || undefined })}
+                    onTime={onChangeProp}
                     readOnly={readOnly}
                     type="minutes"
                     value={shown?.minutes}
@@ -228,6 +249,7 @@ export function TimePicker({
                     name={`${name}-meridiem`}
                     // Backspace sends null, which clears the value as it does on the hours and minutes.
                     onChange={(next) => (next ? setValue({ meridiem: next }) : onChangeProp(''))}
+                    onTime={onChangeProp}
                     readOnly={readOnly}
                     type="meridiem"
                     value={shown?.meridiem}

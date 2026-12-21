@@ -237,6 +237,50 @@ jobs:
                   path: docs/test-results/**/*-actual.png
                   retention-days: 7
 
+    # When a visual job fails on a pull request, comments with how to review the change and update the baselines.
+    # One comment per pull request, edited in place on later failures. Skipped for forks, whose token can't comment.
+    visual-help:
+        name: Visual failure help
+        needs: visual
+        if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            REPO: ${{ github.repository }}
+            PR: ${{ github.event.pull_request.number }}
+            HEAD_BRANCH: ${{ github.head_ref }}
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        steps:
+            - name: Comment on the pull request
+              run: |
+                  marker='<!-- visual-failure-help -->'
+                  workflow_url="https://github.com/$REPO/actions/workflows/update-visual-baselines.yml"
+                  {
+                    echo "$marker"
+                    echo "### Visual regression failed"
+                    echo
+                    echo "Some component screenshots no longer match their baselines ([CI run]($RUN_URL)). Each failed job"
+                    echo 'uploads a `visual-<theme>` report with the diffs and a `visual-actual-<theme>` artifact with the new shots.'
+                    echo
+                    echo "**If the change is intended:**"
+                    echo
+                    echo "1. Open [Update visual baselines]($workflow_url), choose **Run workflow**, and pick this branch (\`$HEAD_BRANCH\`)."
+                    echo "2. It opens a pull request into this branch with the old and new shots side by side. Review them and merge it."
+                    echo "3. CI runs again here and the visual jobs pass."
+                    echo
+                    echo "**If it isn't:** open the report, find the component whose shot changed, and fix the cause. Don't loosen the comparison."
+                  } > body.md
+                  existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+                    --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-failure-help -->")))][0].id // empty')
+                  if [ -n "$existing" ]; then
+                    gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md > /dev/null
+                  else
+                    gh api "repos/$REPO/issues/$PR/comments" -F body=@body.md > /dev/null
+                  fi
+
     pack:
         name: Package contents
         runs-on: ubuntu-latest

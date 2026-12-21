@@ -6,6 +6,8 @@ export const presets: Preset<UIProviderProps>[] = [];
 export const UIProviderExample: ComponentExample<UIProviderProps> = {
     defaultState: {},
     disableProps: [],
+    // The usage wraps an app's root, which can't run inside the docs page.
+    hideUsage: true,
     presets,
     sections: [
         {

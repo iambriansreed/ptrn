@@ -9,7 +9,11 @@ export const spec: ComponentSpec = {
             role: 'region',
             description: 'The carousel, named by label, with the role description "carousel".',
         },
-        { part: 'track', description: 'The scrolling row of slides; swiping and the arrow keys act here.' },
+        {
+            part: 'track',
+            description:
+                'The scrolling row of slides; it scrolls natively (swipe, trackpad), and the arrow keys act here.',
+        },
         {
             part: 'slide',
             role: 'group',
@@ -34,6 +38,11 @@ export const spec: ComponentSpec = {
         { id: 'renders-slides', description: 'Every child is a labelled slide inside a labelled region.' },
         { id: 'previous-next', description: 'Next and previous move the active slide and are disabled at the ends.' },
         { id: 'arrow-keys', description: 'ArrowRight and ArrowLeft on the track move the active slide.' },
+        {
+            id: 'follows-scroll',
+            description:
+                'Scrolling the row natively (trackpad, touch, Tab into a later slide) makes the slide it rests on active: the count, the page indicator and the buttons follow, and Next goes on from there.',
+        },
         { id: 'announces', description: 'The live region reads "Slide N of M" for the active slide.' },
         { id: 'active-focusable', description: 'Only the active slide is in the tab order, and moving focuses it.' },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },

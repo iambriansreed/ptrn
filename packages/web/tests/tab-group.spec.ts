@@ -192,8 +192,30 @@ describeBehaviors(spec, {
     badge: async ({ page }) => {
         await mount(page, group([{ ...OPTIONS[0], badge: 4 }, OPTIONS[2]]));
         const first = page.getByRole('tab', { name: /First/ });
-        await expect(first).toHaveAccessibleName(/^First\s?4$/);
+        await expect(first).toHaveAccessibleName(/^First ?, 4$/);
         await expect(first.locator('[data-badge]')).toHaveText('4');
+
+        await mount(
+            page,
+            group([OPTIONS[0], OPTIONS[2]]).replace('label="First"', 'label="First" badge="4" badge-label="unread"'),
+        );
+        await expect(page.getByRole('tab', { name: /First/ })).toHaveAccessibleName(/^First ?, 4 unread$/);
+    },
+    panels: async ({ page }) => {
+        // The item is the tab, so it takes its id and aria-controls as attributes.
+        await mount(
+            page,
+            group([OPTIONS[0], OPTIONS[2]]).replace(
+                'label="First"',
+                'label="First" id="tab-first" aria-controls="panel-first"',
+            ) + '<div role="tabpanel" id="panel-first" aria-labelledby="tab-first">First content</div>',
+        );
+        await expect(tab(page, 'First')).toHaveAttribute('aria-controls', 'panel-first');
+        await expect(page.getByRole('tabpanel', { name: 'First' })).toHaveText('First content');
+    },
+    'keeps-icon': async ({ page }) => {
+        await mount(page, group([{ ...OPTIONS[0], icon: ICONS.diamond }, OPTIONS[2]]));
+        await expect(tab(page, 'First').locator('[data-icon]:not([hidden])')).toHaveCount(1);
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {

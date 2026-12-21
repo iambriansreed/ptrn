@@ -2,10 +2,11 @@ import './site-alert.scss';
 import { SvgError } from '@ptrn/icons/Error';
 import { SvgInfo } from '@ptrn/icons/Info';
 import { ReactNode } from 'react';
-import { ElementProps } from '-/types/common';
+import { ElementProps, alertVariant } from '-/types/common';
 
 /** The two site alert types USWDS has. */
-export type SiteAlertVariant = 'emergency' | 'informational';
+/** 'info' is the same as 'informational'. */
+export type SiteAlertVariant = 'emergency' | 'info' | 'informational';
 
 export type SiteAlertProps = {
     /**
@@ -84,7 +85,7 @@ export type SiteAlertProps = {
  * @phase Stable
  */
 export function SiteAlert({
-    variant = 'informational',
+    variant: variantProp = 'informational',
     header,
     body,
     children,
@@ -95,6 +96,7 @@ export function SiteAlert({
     role,
     ...rest
 }: ElementProps<SiteAlertProps, 'section'>) {
+    const variant = alertVariant(variantProp);
     const Heading = headingLevel ? (`h${headingLevel}` as const) : 'span';
     return (
         <section

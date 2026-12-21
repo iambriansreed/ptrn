@@ -33,6 +33,16 @@ test.describe('ptrn-date-picker-range', () => {
 });
 
 describeBehaviors(spec, {
+    'label-and-error': async ({ page }) => {
+        await mount(
+            page,
+            '<ptrn-date-picker-range label="Trip dates" error-message="Choose dates within the season." name="trip"></ptrn-date-picker-range>',
+        );
+        await expect(page.getByRole('group', { name: 'Trip dates' }).first()).toBeVisible();
+        for (const field of [startField(page), endField(page)])
+            await expect(field).toHaveAttribute('aria-invalid', 'true');
+        await expect(page.getByText('Choose dates within the season.')).toHaveCount(1);
+    },
     'renders-both': async ({ page }) => {
         await mount(page, range());
         await expect(page.getByRole('group', { name: 'Event dates' })).toBeVisible();

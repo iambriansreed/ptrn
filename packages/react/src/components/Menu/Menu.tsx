@@ -39,7 +39,12 @@ export type MenuProps<As extends ElementType = ElementType> = CommonProps<'id' |
 };
 
 /**
- * A container housing a simple list of options presented to the customer to select one option at a time.
+ * The surface a list of options sits on: the panel of Select, ComboBox, MenuButton and the other pickers.
+ *
+ * Menu is only the box. It adds no role and no keyboard handling, so on its own it is not a menu or a listbox for
+ * assistive technology. To let someone pick one option, use Select (or ComboBox to filter); for a list of actions, use
+ * MenuButton. If you build your own picker on Menu, give it `role="listbox"` and a label, and wire the arrow keys and
+ * aria-activedescendant yourself, as Select does.
  *
  * @example
  *     import { Menu } from '@ptrn/react/Menu';
@@ -54,7 +59,16 @@ export type MenuProps<As extends ElementType = ElementType> = CommonProps<'id' |
  * @phase Stable
  * @ptrnOnly
  */
-export function Menu({ as, innerRef, id: idProp, children, owner, label, ...props }: ElementProps<MenuProps, 'div'>) {
+export function Menu({
+    as,
+    innerRef,
+    id: idProp,
+    children,
+    owner,
+    label,
+    width,
+    ...props
+}: ElementProps<MenuProps, 'div'>) {
     const menuId = useId(idProp);
 
     const As = as || 'div';
@@ -67,7 +81,7 @@ export function Menu({ as, innerRef, id: idProp, children, owner, label, ...prop
             data-ptrn-utility="menu"
             id={menuId}
             ref={innerRef}
-            style={{ ...props.style, width: props.width }}
+            style={{ ...props.style, width }}
         >
             {children}
         </As>

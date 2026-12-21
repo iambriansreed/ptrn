@@ -15,7 +15,6 @@ const OPTIONS = [
 const Subject = (props: Partial<RadioGroupProps>) => (
     <RadioGroup aria-label="Choices" name="choice" onChange={() => {}} options={OPTIONS} value="1" {...props} />
 );
-// RadioOption folds the description into the control's name, so the first option reads "Option 1 - First".
 const radio = (name: string) => screen.getByRole('radio', { name });
 
 describe('RadioGroup (RTL)', () => {
@@ -33,14 +32,14 @@ describeBehaviors(spec, {
         expect(screen.getByRole('radiogroup', { name: 'Choices' })).toBeInTheDocument();
         expect(screen.getAllByRole('radio')).toHaveLength(3);
         expect(screen.getByText('First')).toBeInTheDocument();
-        expect(radio('Option 1 - First')).toBeInTheDocument();
+        expect(radio('Option 1')).toHaveAccessibleDescription('First');
         screen.getAllByRole('radio').forEach((input) => expect(input).toHaveAttribute('name', 'choice'));
     },
     'checked-value': () => {
         render(<Subject value="3" />);
 
         expect(radio('Option 3')).toBeChecked();
-        expect(radio('Option 1 - First')).not.toBeChecked();
+        expect(radio('Option 1')).not.toBeChecked();
     },
     choose: async () => {
         const user = userEvent.setup();
@@ -55,14 +54,14 @@ describeBehaviors(spec, {
         const onChange = jest.fn();
         render(<Subject onChange={onChange} />);
 
-        radio('Option 1 - First').focus();
+        radio('Option 1').focus();
         await user.keyboard('{ArrowDown}');
         expect(onChange).toHaveBeenLastCalledWith('3');
     },
     disabled: () => {
         const { rerender } = render(<Subject />);
         expect(radio('Option 2')).toBeDisabled();
-        expect(radio('Option 1 - First')).toBeEnabled();
+        expect(radio('Option 1')).toBeEnabled();
 
         rerender(<Subject disabled />);
         screen.getAllByRole('radio').forEach((input) => expect(input).toBeDisabled());

@@ -116,6 +116,10 @@ test.describe('ptrn-calendar', () => {
 });
 
 describeBehaviors(spec, {
+    labelled: async ({ page }) => {
+        await mount(page, calendar('value="2024-06-10" label="Pick-up date"'));
+        await expect(page.getByRole('grid', { name: 'Pick-up date June 2024' })).toBeVisible();
+    },
     'renders-month': async ({ page }) => {
         await mount(page, calendar());
 
@@ -237,6 +241,10 @@ describeBehaviors(spec, {
         await expectActive(page, '11 June 2024');
         await page.keyboard.press('Space');
         expect(await changes(page)).toEqual(['2024-06-10', '2024-06-11']);
+
+        // The keypad's Enter is code NumpadEnter; the key is what counts.
+        await page.keyboard.press('NumpadEnter');
+        expect(await changes(page)).toHaveLength(3);
     },
     'focus-trap': async ({ page }) => {
         await mount(page, calendar('value="2024-06-10" focus-trap'));

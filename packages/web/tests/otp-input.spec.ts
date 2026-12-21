@@ -82,8 +82,7 @@ describeBehaviors(spec, {
         for (let position = 1; position <= 4; position++) {
             const input = cellAt(page, position);
             await expect(input).toHaveAccessibleName(`OTP input digit ${position}`);
-            await expect(input).toHaveAttribute('maxlength', '1');
-            await expect(input).toHaveAttribute('autocomplete', 'off');
+            await expect(input).toHaveAttribute('autocomplete', position === 1 ? 'one-time-code' : 'off');
         }
         expect(await values(page)).toEqual(['1', '2', '', '']);
 
@@ -206,6 +205,31 @@ describeBehaviors(spec, {
         await expect(cell(page, 1)).toBeFocused();
         await page.keyboard.press('ArrowDown');
         await expect(cell(page, 2)).toBeFocused();
+    },
+    'one-time-code': async ({ page }) => {
+        await mount(page, otp());
+        const log = await recordChanges(page);
+        await expect(cell(page, 1)).toHaveAttribute('autocomplete', 'one-time-code');
+        await cell(page, 1).fill('482 913');
+        expect(await values(page)).toEqual(['4', '8', '2', '9', '1', '3']);
+        expect(await log()).toEqual(['482913']);
+
+        await cell(page, 2).fill('85');
+        expect(await values(page)).toEqual(['4', '5', '2', '9', '1', '3']);
+        await expect(cell(page, 3)).toBeFocused();
+    },
+    'controlled-value': async ({ page }) => {
+        await mount(page, otp());
+        await cell(page, 1).click();
+        await page.keyboard.type('12');
+        expect(await values(page)).toEqual(['1', '2', '', '', '', '']);
+
+        await page
+            .locator('ptrn-otp-input')
+            .evaluate((el) => ((el as HTMLElement & { value: string }).value = '123456'));
+        expect(await values(page)).toEqual(['1', '2', '3', '4', '5', '6']);
+        await page.locator('ptrn-otp-input').evaluate((el) => ((el as HTMLElement & { value: string }).value = ''));
+        expect(await values(page)).toEqual(['', '', '', '', '', '']);
     },
     paste: async ({ page }) => {
         await mount(page, otp());

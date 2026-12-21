@@ -20,11 +20,11 @@ export type BadgeProps = {
      */
     size?: 'small' | 'x-small';
     /**
-     * The color variant of the badge.
+     * The color variant of the badge. success and error are the status colors.
      *
      * @default primary
      */
-    color?: 'primary' | 'secondary';
+    color?: 'error' | 'primary' | 'secondary' | 'success';
     /**
      * Whether the badge should have a border that matches the surface color.
      *

@@ -59,8 +59,14 @@ export const spec: ComponentSpec = {
         { id: 'current', description: 'A current link gets aria-current="page".' },
         { id: 'menu-button', description: 'The menu button flips aria-expanded and marks the header open.' },
         {
+            id: 'crowded',
+            description:
+                "When the basic bar's site name, items, secondary links and search do not fit on one row, the navigation moves to a row of its own (data-crowded) instead of wrapping an item; with room it stays on one row.",
+        },
+        {
             id: 'search',
-            description: 'With onSearch, sending the search form calls it with the query; without, there is no form.',
+            description:
+                'With onSearch, sending the search form calls it with the query and then clears the field; without, there is no form.',
         },
         { id: 'secondary', description: 'secondaryItems render as links outside the primary navigation.' },
         { id: 'variant', description: 'variant and megamenu are reflected as attributes.' },

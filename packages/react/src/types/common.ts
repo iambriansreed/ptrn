@@ -18,7 +18,12 @@ import {
     CSSProperties,
 } from 'react';
 
-export type AlertVariant = 'error' | 'informational' | 'success' | 'warning';
+/** The alert types. 'info' is the same as 'informational', the name USWDS, Tag and AvatarGroup use. */
+export type AlertVariant = 'error' | 'info' | 'informational' | 'success' | 'warning';
+
+/** Reads 'info' as 'informational', so either name works on every alert. */
+export const alertVariant = <V extends string>(variant: V) =>
+    (variant === 'info' ? 'informational' : variant) as Exclude<V, 'info'>;
 
 /** Sets a ref to the given element. */
 export type SetRef<T> = (instance: T | null) => void;
@@ -39,6 +44,9 @@ export type CSSVariables = `--${string}`;
 export type CSSWithVariables = CSSProperties | (CSSProperties & { [key in CSSVariables]: unknown });
 
 export type DataProps = Record<`data-${string}`, string>;
+
+/** A heading level, as a number: every component with a heading takes it this way (headingLevel={3}). */
+export type HeadingLevel = 2 | 3 | 4 | 5 | 6;
 
 export type ButtonSize = 'large' | 'medium' | 'small' | 'x-small';
 

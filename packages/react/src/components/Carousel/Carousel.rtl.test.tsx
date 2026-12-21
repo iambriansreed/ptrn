@@ -3,7 +3,7 @@ import { Carousel } from './Carousel';
 import { spec } from './spec';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
-import { render, screen } from '-/rtl/util';
+import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
 const Subject = ({ count = 3 }: { count?: number }) => (
     <Carousel label="Featured">
@@ -27,6 +27,25 @@ describe('Carousel (RTL)', () => {
 });
 
 describeBehaviors(spec, {
+    'follows-scroll': async () => {
+        render(<Subject count={5} />);
+        const scroller = document.querySelector('[data-items-container]') as HTMLElement;
+        Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 2000 });
+        Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 400 });
+
+        // Scrolled to the end with a trackpad: the last slide is active and Next is done.
+        scroller.scrollLeft = 1600;
+        fireEvent.scroll(scroller);
+        await waitFor(() => expect(live()).toHaveTextContent('Slide 5 of 5'));
+        expect(next()).toBeDisabled();
+        expect(previous()).toBeEnabled();
+        expect(screen.getByRole('img', { name: 'Page 5 of 5' })).toBeInTheDocument();
+
+        scroller.scrollLeft = 0;
+        fireEvent.scroll(scroller);
+        await waitFor(() => expect(live()).toHaveTextContent('Slide 1 of 5'));
+        expect(previous()).toBeDisabled();
+    },
     'renders-slides': () => {
         render(<Subject />);
 

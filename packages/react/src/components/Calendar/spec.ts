@@ -59,6 +59,10 @@ export const spec: ComponentSpec = {
                 'The title and the grid name show the month of value, with a column header per weekday and a cell for every day of the weeks that cover the month.',
         },
         {
+            id: 'labelled',
+            description: 'label names the grid before the month: "Pick-up date June 2024".',
+        },
+        {
             id: 'highlights-value',
             description:
                 'The day matching value carries data-selected and aria-selected and is the only cell in the Tab order; without a valid value no day is selected and today is in the Tab order.',

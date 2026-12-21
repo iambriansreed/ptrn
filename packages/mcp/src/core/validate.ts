@@ -543,7 +543,20 @@ export function validateCode(catalog: Catalog, code: string, options: ValidateOp
         }
     };
 
+    // Prose exists to style plain HTML (articles, CMS content, a fee table), so raw elements inside it are expected.
+    const insideProse = (node: ts.Node) => {
+        for (let current = node.parent; current; current = current.parent) {
+            if (!ts.isJsxElement(current)) continue;
+            const tagName = current.openingElement.tagName;
+            if (!ts.isIdentifier(tagName)) continue;
+            const component = bound.get(tagName.text) ?? components.get(tagName.text);
+            if (component?.name === 'Prose') return true;
+        }
+        return false;
+    };
+
     const checkRawElement = (node: ts.JsxOpeningElement | ts.JsxSelfClosingElement, tag: string) => {
+        if (insideProse(node)) return;
         let target = RAW_ELEMENTS[tag];
         if (tag === 'input') {
             const type = node.attributes.properties.find(

@@ -179,7 +179,19 @@ describeBehaviors(spec, {
             unmount();
 
             // The close button is the only control, so the modal itself takes focus.
-            render(<Modal {...base} />);
+            const { unmount: unmount2 } = render(<Modal {...base} />);
+            await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+            unmount2();
+
+            // Focus on a destructive action meant Enter deleted at once; it starts on the safe choice instead.
+            const destructive = { label: 'Delete', onClick: () => {}, destructive: true };
+            const { unmount: unmount3 } = render(
+                <Modal {...base} callToAction={destructive} cancelButton="Keep them" />,
+            );
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Keep them' })).toHaveFocus());
+            unmount3();
+
+            render(<Modal {...base} callToAction={destructive} />);
             await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
         } finally {
             restore();

@@ -16,6 +16,23 @@ import { icon } from '../../utils/icon';
 import { InputBase } from '../../utils/input-base';
 import styles from './input-phone.scss';
 
+// By name, as people look a country up: in code order the list read "Andorra, United Arab Emirates, Afghanistan".
+const COUNTRIES_BY_NAME = [...countryCodes].sort((a, b) =>
+    countryCodeData[a].name.localeCompare(countryCodeData[b].name),
+);
+
+/** How long typed letters keep adding to one search, as in a native select. */
+const TYPE_AHEAD_MS = 500;
+
+/**
+ * The list holds every country (over 200), so only the rows in view are rendered, plus this many each side; margins
+ * stand in for the rest. Rendering them all made opening the list slow on a slow phone.
+ */
+const OVERSCAN = 8;
+
+/** A row's height until one has been measured. */
+const FALLBACK_ROW_HEIGHT = 40;
+
 const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
 
@@ -59,6 +76,7 @@ export class PtrnInputPhone extends InputBase {
         renderFlag: { attribute: false },
         _active: { state: true },
         _announcement: { state: true },
+        _scrollTop: { state: true },
     };
 
     static styles = styles;
@@ -93,8 +111,12 @@ export class PtrnInputPhone extends InputBase {
     /** The active country in the open list; null while it is closed. */
     declare _active: SupportedCountryCode | null;
     declare _announcement: string;
+    /** How far the open list is scrolled, which decides the rows it renders. */
+    declare _scrollTop: number;
 
     private _announcements = 0;
+    private _rowHeight = FALLBACK_ROW_HEIGHT;
+    private _scrollFrame = 0;
 
     constructor() {
         super();
@@ -106,6 +128,7 @@ export class PtrnInputPhone extends InputBase {
         this.renderFlag = undefined;
         this._active = null;
         this._announcement = '';
+        this._scrollTop = 0;
     }
 
     private get _country(): SupportedCountryCode {
@@ -137,12 +160,68 @@ export class PtrnInputPhone extends InputBase {
     protected willUpdate(changed: PropertyValues) {
         super.willUpdate(changed);
         if (this._locked || !this.international) this._active = null;
+        // An active country past the rendered rows (opening on it, or type-ahead) scrolls the list to it first, so
+        // aria-activedescendant never names a row that isn't there. A rendered one scrolls itself into view in updated.
+        if (changed.has('_active') && this._active) {
+            const index = COUNTRIES_BY_NAME.indexOf(this._active);
+            const { start, end, viewport } = this._rows();
+            if (index < start || index >= end) {
+                const top = index * this._rowHeight;
+                this._scrollTop = Math.max(0, top < this._scrollTop ? top : top + this._rowHeight - viewport);
+            }
+        }
+    }
+
+    /** The rows to render: those in view and OVERSCAN each side. */
+    private _rows() {
+        const height = this._rowHeight;
+        const menu = this.renderRoot?.querySelector<HTMLElement>(`#${MENU_ID}`);
+        const viewport = menu?.clientHeight || Math.max(1, Number(this.scrollLimit) || 5) * height;
+        const start = Math.max(0, Math.floor(this._scrollTop / height) - OVERSCAN);
+        const end = Math.min(COUNTRIES_BY_NAME.length, Math.ceil((this._scrollTop + viewport) / height) + OVERSCAN);
+        return { start, end, viewport };
+    }
+
+    private _onListScroll(event: Event) {
+        const menu = event.currentTarget as HTMLElement;
+        cancelAnimationFrame(this._scrollFrame);
+        this._scrollFrame = requestAnimationFrame(() => {
+            this._scrollTop = menu.scrollTop;
+        });
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        cancelAnimationFrame(this._scrollFrame);
     }
 
     protected updated(changed: PropertyValues) {
         super.updated(changed);
         const menu = this.renderRoot.querySelector<HTMLElement>(`#${MENU_ID}`);
         if (menu && this._open && !menu.matches(':popover-open')) menu.showPopover();
+        if (menu) {
+            // Rows are the same height (labels truncate to one line), so one measured row sizes them all.
+            const measured = menu.querySelector<HTMLElement>('[role="option"]')?.offsetHeight;
+            if (measured && measured !== this._rowHeight) {
+                // The scroll position was worked out with the old height: keep it on the same row, and the active row
+                // in view.
+                const scaled = (this._scrollTop / this._rowHeight) * measured;
+                const index = this._active ? COUNTRIES_BY_NAME.indexOf(this._active) : -1;
+                const top = index * measured;
+                const viewport = menu.clientHeight;
+                this._rowHeight = measured;
+                if (index < 0 || (top >= scaled && top + measured <= scaled + viewport)) this._scrollTop = scaled;
+                else this._scrollTop = top < scaled ? top : Math.max(0, top + measured - viewport);
+                // The rows and margins for that height render in the next update; scroll then, or the browser would
+                // stop short at the old height.
+                this.requestUpdate();
+            } else if (
+                Math.abs(menu.scrollTop - this._scrollTop) >= 1 &&
+                menu.scrollHeight - menu.clientHeight >= this._scrollTop - 1
+            ) {
+                menu.scrollTop = this._scrollTop;
+            }
+        }
         if (changed.has('_active') && this._active) {
             this.renderRoot
                 .querySelector(`#${optionId(this._active)}`)
@@ -183,9 +262,26 @@ export class PtrnInputPhone extends InputBase {
     }
 
     private _move(step: 1 | -1) {
-        const index = this._active ? countryCodes.indexOf(this._active) : -1;
-        this._active =
-            index < 0 ? countryCodes[0] : countryCodes[(index + step + countryCodes.length) % countryCodes.length];
+        const list = COUNTRIES_BY_NAME;
+        const index = this._active ? list.indexOf(this._active) : -1;
+        this._active = index < 0 ? this._country : list[(index + step + list.length) % list.length];
+    }
+
+    private _typed = { text: '', at: 0 };
+
+    /** Letters move to the first country whose name starts with them, as a native select does, opening the list. */
+    private _typeAhead(key: string) {
+        const now = Date.now();
+        const text = now - this._typed.at < TYPE_AHEAD_MS ? this._typed.text + key.toLowerCase() : key.toLowerCase();
+        this._typed = { text, at: now };
+        // The same letter pressed again steps through the countries it starts.
+        const search = /^(.)\1+$/u.test(text) ? text[0] : text;
+        const list = COUNTRIES_BY_NAME;
+        const start = Math.max(0, list.indexOf(this._active ?? this._country));
+        // A new first letter looks past the current country, so pressing it again steps on.
+        const order = [...list.slice(start + (search.length === 1 ? 1 : 0)), ...list.slice(0, start + 1)];
+        const match = order.find((code) => countryCodeData[code].name.toLowerCase().startsWith(search));
+        if (match) this._active = match;
     }
 
     private _choose(code: SupportedCountryCode) {
@@ -198,14 +294,19 @@ export class PtrnInputPhone extends InputBase {
 
     /** Enter and Space open the list on the first country, or choose the active one. */
     private _spaceEnter() {
-        if (!this._open) this._active = countryCodes[0];
+        // The list opens on the chosen country rather than the first one.
+        if (!this._open) this._active = this._country;
         else if (this._active) this._choose(this._active);
     }
 
     private _onButtonKeyDown(event: KeyboardEvent) {
         if (event.shiftKey) return;
         const key = event.key === ' ' || event.key === 'Spacebar' ? 'Space' : event.key;
-        if (key === 'ArrowDown' || key === 'ArrowRight') this._move(1);
+        if (key.length === 1 && /\p{L}/u.test(key) && !event.ctrlKey && !event.metaKey && !this._locked)
+            this._typeAhead(key);
+        // On a closed list ArrowDown opens it on the chosen country, as a native select does.
+        else if (key === 'ArrowDown' && !this._open) this._spaceEnter();
+        else if (key === 'ArrowDown' || key === 'ArrowRight') this._move(1);
         else if (key === 'ArrowUp' || key === 'ArrowLeft') this._move(-1);
         else if (key === 'Space' || key === 'Enter') this._spaceEnter();
         else if (key === 'Escape') this._active = null;
@@ -217,7 +318,7 @@ export class PtrnInputPhone extends InputBase {
     private _onButtonClick(event: MouseEvent) {
         event.preventDefault();
         if (this._locked) return;
-        this._active = this._open ? null : countryCodes[0];
+        this._active = this._open ? null : this._country;
     }
 
     /** Leaving the element (a click or Tab outside) closes the list. */
@@ -238,7 +339,7 @@ export class PtrnInputPhone extends InputBase {
             aria-disabled=${this._isDisabled ? 'true' : nothing}
             aria-expanded=${String(open)}
             aria-haspopup="listbox"
-            aria-label="select country code"
+            aria-label=${`Country code, ${countryCodeData[this._country].name} +${getCountryCallingCode(this._country)}`}
             aria-owns=${open ? MENU_ID : nothing}
             aria-readonly=${this.readOnly ? 'true' : nothing}
             data-button
@@ -263,6 +364,7 @@ export class PtrnInputPhone extends InputBase {
         if (!this._open) return nothing;
         const limit = Number(this.scrollLimit);
         const country = this._country;
+        const { start, end } = this._rows();
         return html`<div
             aria-label="Select country code"
             data-ptrn-owner="input-phone"
@@ -271,22 +373,31 @@ export class PtrnInputPhone extends InputBase {
             popover="manual"
             role="listbox"
             style=${styleMap(
-                limit > 0 && limit <= countryCodes.length
+                limit > 0 && limit <= COUNTRIES_BY_NAME.length
                     ? { maxHeight: `calc((var(--usa-spacing-6) + var(--usa-spacing-05)) * ${limit})` }
                     : {},
             )}
             tabindex="-1"
             @mousedown=${(event: MouseEvent) => event.preventDefault()}
+            @scroll=${this._onListScroll}
         >
-            ${countryCodes.map((code) => {
+            ${COUNTRIES_BY_NAME.slice(start, end).map((code, offset) => {
                 const flag = this._flag(code);
+                const index = start + offset;
                 return html`<div
+                    aria-posinset=${index + 1}
                     aria-selected=${String(code === country)}
+                    aria-setsize=${COUNTRIES_BY_NAME.length}
                     data-action
                     data-ptrn="list-item"
                     id=${optionId(code)}
                     role="option"
                     tabindex="-1"
+                    style=${styleMap({
+                        marginBlockStart: index === start ? `${start * this._rowHeight}px` : undefined,
+                        marginBlockEnd:
+                            index === end - 1 ? `${(COUNTRIES_BY_NAME.length - end) * this._rowHeight}px` : undefined,
+                    })}
                     ?data-active=${code === this._active}
                     @click=${() => this._choose(code)}
                 >

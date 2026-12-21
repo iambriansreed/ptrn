@@ -50,6 +50,18 @@ export type TabOption = {
     iconSelected?: ReactNode;
     /** The badge count to display on the tab */
     badge?: number;
+    /**
+     * What the badge counts, read after the number by assistive technology, such as `unread` for "Messages, 3 unread".
+     * Without it the count is read on its own, after a pause.
+     */
+    badgeLabel?: string;
+    /** The tab's id. Give one when its panel needs it: the panel's `aria-labelledby` names the tab. */
+    id?: string;
+    /**
+     * The id of the element this tab shows, which should have `role="tabpanel"` and `aria-labelledby` set to the tab's
+     * `id`. It becomes the tab's `aria-controls`, so assistive technology can move from the tab to its content.
+     */
+    panelId?: string;
 };
 
 export type TabListProps<O extends TabOption = TabOption> = {
@@ -216,7 +228,8 @@ export function TabList({
         >
             {options.map((item) => {
                 const isSelected = item.value === value;
-                const icon = isSelected ? item.iconSelected : item.icon;
+                // A tab without a selected icon keeps its icon when selected.
+                const icon = isSelected ? (item.iconSelected ?? item.icon) : item.icon;
                 const isActive = (activeElementId && activeElementId === item.id) || undefined;
 
                 return (
@@ -226,6 +239,7 @@ export function TabList({
                                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                                 <li
                                     {...triggerProps}
+                                    aria-controls={item.panelId || undefined}
                                     aria-disabled={item.disabled || undefined}
                                     aria-selected={isSelected}
                                     data-active={isActive}
@@ -238,7 +252,15 @@ export function TabList({
                                     {icon && <span aria-hidden="true">{icon}</span>}
                                     {!iconsOnly && <span data-label>{item.label}</span>}
                                     {item.badge && !item.disabled && (
-                                        <Badge count={item.badge} size={TAB_BADGE_SIZES[size]} />
+                                        <>
+                                            <span aria-hidden data-badge>
+                                                <Badge count={item.badge} size={TAB_BADGE_SIZES[size]} />
+                                            </span>
+                                            {/* The count was read run together with the label ("Requests1"). */}
+                                            <span data-sr-only>
+                                                {`, ${item.badge}${item.badgeLabel ? ` ${item.badgeLabel}` : ''}`}
+                                            </span>
+                                        </>
                                     )}
                                 </li>
                             )}

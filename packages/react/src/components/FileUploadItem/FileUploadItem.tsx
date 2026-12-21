@@ -9,11 +9,12 @@ import { DEFAULT_ERROR_MESSAGE, FileEntry } from '-/utils/fileUploads';
 
 export type FileUploadItemProps = FileEntry & {
     /**
-     * The function to call when the Cancel button is clicked.
+     * The function to call when the Cancel button is clicked, with the file's name and its entry id. Two files can
+     * share a name; the id tells them apart.
      *
      * @required
      */
-    onCancel: (file: Pick<FileEntry, 'fileName'>) => void;
+    onCancel: (file: Pick<FileEntry, 'fileName' | 'id'>) => void;
     /**
      * The label used for tooltip text for the Cancel button.
      *
@@ -44,6 +45,7 @@ export type FileUploadItemProps = FileEntry & {
  * @phase Stable
  */
 export function FileUploadItem({
+    id,
     fileName = '',
     status,
     fileSize,
@@ -71,7 +73,7 @@ export function FileUploadItem({
                     icon={<SvgDelete />}
                     iconOnly
                     label={onCancelToolTip || 'Cancel'}
-                    onClick={() => onCancel({ fileName })}
+                    onClick={() => onCancel({ fileName, id })}
                     size="large"
                     variant="tertiary"
                 />

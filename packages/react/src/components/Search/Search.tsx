@@ -25,10 +25,15 @@ export type SearchOption = Pick<ListItemProps, 'label' | 'leading' | 'trailing'>
 
 export type SearchProps<O extends SearchOption = SearchOption> = Omit<
     FieldControlProps<string, O>,
-    'invalid' | 'readOnly' | 'required'
+    'invalid' | 'name' | 'readOnly' | 'required'
 > &
     Pick<InputProps, 'inputRef' | 'size' | 'trailing'> &
     ScrollListItemsStyleProps & {
+        /**
+         * The name submitted with the value as part of the form data. Leave it out when the control isn't in a form (a
+         * search box that handles its own submit, say).
+         */
+        name?: string;
         /**
          * The placeholder of the field.
          *
@@ -232,7 +237,8 @@ export function Search<O extends SearchOption>({
                         inputRef?.(node);
                     }}
                     leading={hideSubmitButton ? <SvgSearch /> : undefined}
-                    name={name}
+                    // Input requires a name; an empty one is left out of the form data, as no name would be.
+                    name={name ?? ''}
                     onChange={(str) => {
                         setDismissed(false);
                         onChange(str);

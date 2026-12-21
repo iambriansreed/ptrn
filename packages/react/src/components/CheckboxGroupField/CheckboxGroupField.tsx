@@ -9,6 +9,28 @@ export type CheckboxGroupFieldProps = ComposedFieldProps<CheckboxGroupProps>;
  *
  * This component takes properties from the FormField and CheckboxGroup components.
  *
+ * @example
+ *     import { CheckboxGroupField } from '@ptrn/react/CheckboxGroupField';
+ *
+ *     () => {
+ *         const [topics, setTopics] = useState<string[]>([]);
+ *
+ *         return (
+ *             <CheckboxGroupField
+ *                 helperText="Choose any that apply."
+ *                 label="Email me about"
+ *                 name="topics"
+ *                 onChange={setTopics}
+ *                 options={[
+ *                     { label: 'Permit updates', value: 'permits' },
+ *                     { label: 'Park closures', value: 'closures' },
+ *                     { label: 'Events', value: 'events' },
+ *                 ]}
+ *                 value={topics}
+ *             />
+ *         );
+ *     };
+ *
  * @name CheckboxGroupField
  * @phase Stable
  *

@@ -19,14 +19,15 @@ export type DatePickerRangeChangeDetail = { start: string; end: string };
  *
  * How the React props carry over:
  *
- * | React                    | Web Component              | Note                                      |
- * | ------------------------ | -------------------------- | ----------------------------------------- |
- * | `value.start`, `.end`    | `start`, `end` attributes  | mm/dd/yyyy text.                          |
- * | `onChange`               | `ptrn-change` event        | `detail.start` and `detail.end`.          |
- * | `startLabel`, `endLabel` | `start-label`, `end-label` | "Start date" and "End date" by default.   |
- * | `helperText`             | `date-helper-text`         | Under each date, "mm/dd/yyyy" by default. |
- * | `minDate`, `maxDate`     | `min-date`, `max-date`     | mm/dd/yyyy.                               |
- * | Fieldset around it       | `label`                    | A legend over both dates.                 |
+ * | React                     | Web Component              | Note                                      |
+ * | ------------------------- | -------------------------- | ----------------------------------------- |
+ * | `value.start`, `.end`     | `start`, `end` attributes  | mm/dd/yyyy text.                          |
+ * | `onChange`                | `ptrn-change` event        | `detail.start` and `detail.end`.          |
+ * | `startLabel`, `endLabel`  | `start-label`, `end-label` | "Start date" and "End date" by default.   |
+ * | `helperText`              | `date-helper-text`         | Under each date, "mm/dd/yyyy" by default. |
+ * | `minDate`, `maxDate`      | `min-date`, `max-date`     | mm/dd/yyyy.                               |
+ * | `label`                   | `label`                    | A legend over both dates.                 |
+ * | `errorMessage`, `invalid` | `error-message`, `invalid` | Mark both dates; the message shows once.  |
  *
  * @fires {CustomEvent<{ start: string; end: string }>} ptrn-change - When either date changes.
  * @element ptrn-date-picker-range
@@ -115,6 +116,8 @@ export class PtrnDatePickerRange extends FieldControl {
     render() {
         const endBeforeStart = this._endBeforeStart;
         const shared = { disabled: this._isDisabled, readonly: this.readOnly, required: this.required };
+        // invalid or error-message on the range marks both dates; the message shows once, under the pair.
+        const invalid = this._isInvalid;
         const group = html`<div
             aria-label=${this.ariaLabel || (this.label ? nothing : 'Date range')}
             aria-labelledby=${this.label && !this.ariaLabel ? FIELD_IDS.label : nothing}
@@ -132,6 +135,7 @@ export class PtrnDatePickerRange extends FieldControl {
                 size=${this.size}
                 .value=${this.start}
                 ?disabled=${shared.disabled}
+                ?invalid=${invalid}
                 ?readonly=${shared.readonly}
                 ?required=${shared.required}
                 @ptrn-change=${(event: Event) => this._set('start', event)}
@@ -149,6 +153,7 @@ export class PtrnDatePickerRange extends FieldControl {
                 size=${this.size}
                 .value=${this.end}
                 ?disabled=${shared.disabled}
+                ?invalid=${invalid}
                 ?readonly=${shared.readonly}
                 ?required=${shared.required}
                 @ptrn-change=${(event: Event) => this._set('end', event)}

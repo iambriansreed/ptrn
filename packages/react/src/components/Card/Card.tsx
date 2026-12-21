@@ -1,8 +1,9 @@
 import './card.scss';
 import { ReactNode } from 'react';
-import { ElementProps, SetRef } from '-/types/common';
+import { ElementProps, SetRef, HeadingLevel } from '-/types/common';
 
-export type CardHeadingLevel = 2 | 3 | 4 | 5 | 6;
+/** The same as HeadingLevel, kept by this name for existing imports. */
+export type CardHeadingLevel = HeadingLevel;
 
 export type CardProps = {
     /**

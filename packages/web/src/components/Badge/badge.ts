@@ -35,7 +35,7 @@ export class PtrnBadge extends LitElement {
     /** The size of the badge. */
     declare size: 'small' | 'x-small';
     /** The color of the badge. */
-    declare color: 'primary' | 'secondary';
+    declare color: 'error' | 'primary' | 'secondary' | 'success';
     /** Adds a border in the surface color, which separates the badge from what it sits on. */
     declare surfaceBorder: boolean;
     declare _attached: boolean;

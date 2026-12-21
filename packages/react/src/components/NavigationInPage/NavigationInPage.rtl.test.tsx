@@ -46,6 +46,15 @@ describeBehaviors(spec, {
         expect(nav).toHaveAttribute('data-ptrn', 'navigation-in-page');
         expect(screen.getByRole('heading', { name: 'On this page', level: 2 })).toBeInTheDocument();
     },
+    'heading-level': async () => {
+        const { unmount } = render(<Page headingLevel={3} />);
+        expect(await screen.findByRole('heading', { name: 'On this page', level: 3 })).toBeInTheDocument();
+        unmount();
+
+        // The older tag-name prop still works.
+        render(<Page titleLevel="h4" />);
+        expect(await screen.findByRole('heading', { name: 'On this page', level: 4 })).toBeInTheDocument();
+    },
     'reads-headings': async () => {
         render(<Page />);
 
@@ -101,6 +110,22 @@ describeBehaviors(spec, {
         expect(screen.getByRole('link', { name: 'Pay the fees' })).toHaveAttribute('aria-current', 'location');
         expect(window.location.hash).toBe('#pay-the-fees');
         expect(screen.getByRole('link', { name: 'Pay the fees' })).toHaveFocus();
+    },
+    'keeps-route': async () => {
+        const user = userEvent.setup();
+        Element.prototype.scrollIntoView = jest.fn();
+        // In a hash-routed app, writing the section's id replaced the route, so a reload opened the wrong page.
+        window.history.replaceState(null, '', '#/help');
+        const { unmount } = render(<Page />);
+        await user.click(await screen.findByRole('link', { name: 'Pay the fees' }));
+        expect(window.location.hash).toBe('#/help');
+        unmount();
+
+        window.history.replaceState(null, '', '#start');
+        render(<Page updateHash={false} />);
+        await user.click(await screen.findByRole('link', { name: 'Pay the fees' }));
+        expect(window.location.hash).toBe('#start');
+        window.history.replaceState(null, '', ' ');
     },
     'keyboard-focus': async () => {
         const user = userEvent.setup();

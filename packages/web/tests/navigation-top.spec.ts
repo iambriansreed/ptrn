@@ -139,6 +139,23 @@ describeBehaviors(spec, {
         await menu.click();
         await expect(menu).toHaveAttribute('aria-expanded', 'false');
     },
+    crowded: async ({ page }) => {
+        const crowdedBar = `<ptrn-navigation-top site-title="Federal Agency Name" search>${ITEMS}${SECONDARY}${LOGO}</ptrn-navigation-top>`;
+        const tops = () =>
+            page
+                .locator('ptrn-navigation-top [data-primary] > li')
+                .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
+        const header = page.locator('ptrn-navigation-top header');
+
+        await page.setViewportSize({ width: 1024, height: 800 });
+        await mount(page, crowdedBar);
+        await expect(header).toHaveAttribute('data-crowded', '');
+        expect(new Set(await tops()).size).toBe(1);
+
+        await page.setViewportSize({ width: 1600, height: 800 });
+        await expect(header).not.toHaveAttribute('data-crowded');
+        expect(new Set(await tops()).size).toBe(1);
+    },
     search: async ({ page }) => {
         await wide(page);
         await mount(page, PRESETS.Extended);
@@ -153,6 +170,7 @@ describeBehaviors(spec, {
         await page.getByRole('searchbox', { name: 'Search' }).fill('passport');
         await page.getByRole('search', { name: 'Search' }).getByRole('button', { name: 'Search' }).click();
         expect(await queries).toBe('passport');
+        await expect(page.getByRole('searchbox', { name: 'Search' })).toHaveValue('');
 
         await mount(page, PRESETS.Basic);
         await expect(page.getByRole('search')).toHaveCount(0);

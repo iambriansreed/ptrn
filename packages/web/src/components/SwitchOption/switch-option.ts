@@ -3,6 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { PtrnSwitch } from '../Switch/switch';
 import { define } from '../../utils/define';
+import { OPTION_DESCRIPTION_ID } from '../../utils/id';
 import styles from './switch-option.scss';
 
 /**
@@ -45,7 +46,8 @@ export class PtrnSwitchOption extends PtrnSwitch {
 
     render() {
         const disabled = this._isDisabled;
-        const name = this.description ? `${this.label} - ${this.description}` : this.label;
+        // The label names the switch and the description describes it, so a screen reader reads the name alone and the
+        // description after it.
         return html`<label
             data-disabled=${ifDefined(disabled ? '' : undefined)}
             data-ptrn="list-item"
@@ -55,8 +57,9 @@ export class PtrnSwitchOption extends PtrnSwitch {
             <span data-leading>
                 <span data-ptrn="switch">
                     <input
+                        aria-describedby=${ifDefined(this.description ? OPTION_DESCRIPTION_ID : undefined)}
                         aria-disabled=${ifDefined(disabled ? 'true' : undefined)}
-                        aria-label=${ifDefined(this.accessibleLabel || name || undefined)}
+                        aria-label=${ifDefined(this.accessibleLabel || this.label || undefined)}
                         name=${ifDefined(this.name || undefined)}
                         role="switch"
                         type="checkbox"
@@ -70,7 +73,7 @@ export class PtrnSwitchOption extends PtrnSwitch {
             </span>
             <span data-item-label>
                 <span data-text data-truncated>${this.label}</span>
-                ${this.description ? html`<span data-sub-text>${this.description}</span>` : nothing}
+                ${this.description ? html`<span data-sub-text id=${OPTION_DESCRIPTION_ID}>${this.description}</span>` : nothing}
             </span>
         </label>`;
     }

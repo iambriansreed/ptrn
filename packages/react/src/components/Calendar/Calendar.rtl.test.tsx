@@ -6,7 +6,7 @@ import { presets } from './CalendarExample';
 import { spec } from './spec';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
-import { render, screen, waitFor } from '-/rtl/util';
+import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
 // Monday 10 June 2024. The grid covers that month in six weeks, from Sunday 26 May to Saturday 6 July.
 const JUNE_10 = new Date(2024, 5, 10);
@@ -50,6 +50,10 @@ describe('Calendar (RTL)', () => {
 });
 
 describeBehaviors(spec, {
+    labelled: () => {
+        render(<Subject label="Pick-up date" />);
+        expect(screen.getByRole('grid', { name: 'Pick-up date June 2024' })).toBeInTheDocument();
+    },
     'renders-month': () => {
         render(<Subject />);
 
@@ -182,6 +186,11 @@ describeBehaviors(spec, {
         await user.keyboard(' ');
         expect(onChange).toHaveBeenLastCalledWith(new Date(2024, 5, 11));
         expect(onChange).toHaveBeenCalledTimes(2);
+
+        // The keypad's Enter is code NumpadEnter, and some on-screen keyboards send no code; the key is what counts.
+        fireEvent.keyDown(day('11 June 2024'), { key: 'Enter', code: 'NumpadEnter' });
+        fireEvent.keyDown(day('11 June 2024'), { key: 'Enter', code: '' });
+        expect(onChange).toHaveBeenCalledTimes(4);
     },
     'focus-trap': async () => {
         const user = userEvent.setup();

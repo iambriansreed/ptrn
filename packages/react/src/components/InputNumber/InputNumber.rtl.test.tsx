@@ -49,6 +49,12 @@ describeBehaviors(spec, {
         expect(onChange).toHaveBeenLastCalledWith(29);
         await user.click(decrease());
         expect(onChange).toHaveBeenLastCalledWith(19);
+        expect(onChange).toHaveBeenCalledTimes(2);
+
+        // A click with no pointer press before it, as assistive technology and voice control send, steps once too.
+        increase().click();
+        expect(onChange).toHaveBeenCalledTimes(3);
+        expect(onChange).toHaveBeenLastCalledWith(29);
     },
     bounds: () => {
         const { rerender } = render(<Subject max={24} min={0} />);

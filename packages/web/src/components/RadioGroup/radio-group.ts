@@ -2,7 +2,7 @@ import { html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { define } from '../../utils/define';
 import { FieldControl } from '../../utils/field-control';
-import { uniqueId } from '../../utils/id';
+import { OPTION_DESCRIPTION_ID, uniqueId } from '../../utils/id';
 import styles from './radio-group.scss';
 import './radio-group-item';
 
@@ -75,9 +75,12 @@ export class PtrnRadioGroup extends FieldControl {
         this._emitChange(this.value);
     }
 
-    private _renderOption(option: Option, name: string) {
+    private _renderOption(option: Option, name: string, index: number) {
         const disabled = this._isDisabled || option.disabled;
         const aria = this._controlAria;
+        // The label names the radio and its description describes it, after the group's own description.
+        const descriptionId = option.description ? `${OPTION_DESCRIPTION_ID}-${index}` : '';
+        const describedBy = [aria.describedBy === nothing ? '' : aria.describedBy, descriptionId].filter(Boolean);
         return html`<label
             data-ptrn="list-item"
             data-ptrn-owner="radio-option"
@@ -87,9 +90,9 @@ export class PtrnRadioGroup extends FieldControl {
             <span data-leading>
                 <span data-ptrn="radio">
                     <input
-                        aria-describedby=${aria.describedBy}
+                        aria-describedby=${describedBy.length ? describedBy.join(' ') : nothing}
                         aria-errormessage=${aria.errorMessage}
-                        aria-label=${option.description ? `${option.label} - ${option.description}` : option.label}
+                        aria-label=${option.label}
                         name=${name}
                         type="radio"
                         .checked=${live(option.value === this.value)}
@@ -104,7 +107,7 @@ export class PtrnRadioGroup extends FieldControl {
             </span>
             <span data-item-label>
                 <span data-text>${option.label}</span>
-                ${option.description ? html`<span data-sub-text>${option.description}</span>` : nothing}
+                ${option.description ? html`<span data-sub-text id=${descriptionId}>${option.description}</span>` : nothing}
             </span>
         </label>`;
     }
@@ -120,7 +123,7 @@ export class PtrnRadioGroup extends FieldControl {
             data-ptrn="radio-group"
             role="radiogroup"
         >
-            ${this._options.map((option) => this._renderOption(option, name))}
+            ${this._options.map((option, index) => this._renderOption(option, name, index))}
         </div>`;
 
         // The options are read from the children; the hidden slot only reports when they change.

@@ -83,6 +83,13 @@ const formData = (page: Page) =>
     page.locator('form').evaluate((form) => [...new FormData(form as HTMLFormElement)].map(([k, v]) => `${k}=${v}`));
 
 test.describe('ptrn-checkbox-group', () => {
+    // The description was folded into the name, so it was read as part of the name every time.
+    test('names each checkbox by its label and describes it by its description', async ({ page }) => {
+        await mount(page, PRESETS.Default);
+        await expect(box(page, 'Option 1')).toHaveAccessibleDescription('Description for option 1');
+        await expect(box(page, 'Option 3')).toHaveAccessibleDescription('Description for option 3');
+    });
+
     test('takes part in a form: each checked value, required, reset', async ({ page }) => {
         await mount(page, `<form>${group(OPTIONS, 'aria-label="Toppings" name="toppings" required')}</form>`);
         const valid = () => page.locator('form').evaluate((form) => (form as HTMLFormElement).checkValidity());

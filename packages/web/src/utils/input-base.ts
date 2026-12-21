@@ -258,6 +258,8 @@ export class InputBase extends FieldControl {
                         : html`<span data-trailing ?hidden=${!!options.trailingHidden}>${options.trailing}</span>`
                 }
                 ${
+                    // A pointer shortcut only, as USWDS keeps it: in the Tab order it put a second stop after every
+                    // filled field. From the keyboard, select the text and delete it.
                     showClearButton
                         ? html`<button
                               aria-label="Clear"
@@ -265,6 +267,7 @@ export class InputBase extends FieldControl {
                               data-clear-button
                               data-size=${this.size}
                               data-variant="tertiary"
+                              tabindex="-1"
                               type="button"
                               @click=${this._clear}
                           >

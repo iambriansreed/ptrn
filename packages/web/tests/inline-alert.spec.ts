@@ -38,6 +38,10 @@ describeBehaviors(spec, {
         await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
         await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', 'Info');
 
+        await mount(page, `<ptrn-inline-alert label="${LABEL}" variant="info"></ptrn-inline-alert>`);
+        await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
+        await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', 'Info');
+
         for (const [variant, icon] of [
             ['error', 'Error'],
             ['success', 'CheckCircle'],

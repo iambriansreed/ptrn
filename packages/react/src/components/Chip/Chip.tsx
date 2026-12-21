@@ -1,6 +1,7 @@
 import './chip.scss';
 import { ReactNode, isValidElement } from 'react';
 import { Badge, BadgeProps } from '-/components/Badge';
+import { ElementProps } from '-/types/common';
 
 export type BadgeItem = Pick<BadgeProps, 'count' | 'size' | 'surfaceBorder'>;
 
@@ -60,6 +61,8 @@ export type ChipProps = {
 /**
  * Dynamically generated options that are suggested to the user as responses or prompts.
  *
+ * Other button attributes, such as `aria-label`, go on the button.
+ *
  * @example
  *     import { Chip } from '@ptrn/react/Chip';
  *
@@ -79,9 +82,11 @@ export function Chip({
     onClick,
     trailingIcon,
     trailingBadge,
-}: ChipProps) {
+    ...buttonProps
+}: ElementProps<ChipProps, 'button', 'children' | 'type'>) {
     return (
         <button
+            {...buttonProps}
             // A chip whose selection is managed is a toggle; one without the prop is a plain action.
             aria-pressed={selected === undefined ? undefined : selected}
             data-disabled={disabled || undefined}

@@ -13,6 +13,21 @@ import styles from './navigation-top.scss';
 type Link = { label: string; href: string; current: boolean };
 type NavSection = Link & { items: Link[] };
 
+/**
+ * Whether the wide, one-row bar cannot fit its site name, items and secondary links and search. It measures content
+ * widths, which are the same in either layout, so switching to the crowded layout does not switch it back. In the
+ * narrow layout (behind the menu button) it is never crowded.
+ */
+function isCrowded(root: Element) {
+    const primary = root.querySelector<HTMLElement>('[data-primary]');
+    if (!primary || getComputedStyle(primary).display !== 'flex') return false;
+    const width = (element: Element | null | undefined) => element?.getBoundingClientRect().width ?? 0;
+    const items = [...primary.children].reduce((total, item) => total + width(item), 0);
+    const needed =
+        width(root.querySelector('[data-identity] a')) + items + width(root.querySelector('[data-secondary]'));
+    return needed > root.getBoundingClientRect().width + 1;
+}
+
 export type NavigationTopSearchDetail = { query: string };
 
 const readLink = (element: Element): Link => ({
@@ -55,6 +70,7 @@ export class PtrnNavigationTop extends LitElement {
         _menuOpen: { state: true },
         _openIndex: { state: true },
         _hasLogo: { state: true },
+        _crowded: { state: true },
     };
 
     static styles = styles;
@@ -106,11 +122,30 @@ export class PtrnNavigationTop extends LitElement {
         this._menuOpen = false;
         this._openIndex = null;
         this._hasLogo = false;
+        this._crowded = false;
         this.addEventListener('keydown', (event) => this._onKeyDown(event));
         this.addEventListener('focusout', (event) => {
             // Focus leaving the header closes an open dropdown. A target in the shadow root is retargeted to the host.
             if (!this._contains(event.relatedTarget)) this._openIndex = null;
         });
+    }
+
+    /** Whether the basic bar's navigation takes a row of its own, because one row cannot hold everything. */
+    declare _crowded: boolean;
+    private _resizeObserver: ResizeObserver | undefined;
+
+    private _measure = () => {
+        const header = this.renderRoot.querySelector('header');
+        this._crowded = !!header && this.variant !== 'extended' && isCrowded(header);
+    };
+
+    protected firstUpdated() {
+        this._resizeObserver = new ResizeObserver(this._measure);
+        this._resizeObserver.observe(this);
+    }
+
+    protected updated(changed: Map<PropertyKey, unknown>) {
+        if (!changed.has('_crowded')) this._measure();
     }
 
     connectedCallback() {
@@ -128,6 +163,7 @@ export class PtrnNavigationTop extends LitElement {
     disconnectedCallback() {
         super.disconnectedCallback();
         this._observer.disconnect();
+        this._resizeObserver?.disconnect();
         document.removeEventListener('pointerdown', this._onDocumentPointerDown);
     }
 
@@ -159,8 +195,10 @@ export class PtrnNavigationTop extends LitElement {
 
     private _onSubmit(event: SubmitEvent) {
         event.preventDefault();
-        const query = new FormData(event.currentTarget as HTMLFormElement).get('query');
+        const form = event.currentTarget as HTMLFormElement;
+        const query = new FormData(form).get('query');
         emit<NavigationTopSearchDetail>(this, 'ptrn-search', { query: typeof query === 'string' ? query : '' });
+        form.reset();
     }
 
     private _renderItem(item: NavSection, index: number) {
@@ -207,6 +245,7 @@ export class PtrnNavigationTop extends LitElement {
     render() {
         const hasSecondary = this._secondary.length > 0 || this.search;
         return html`<header
+            ?data-crowded=${this._crowded}
             ?data-megamenu=${this.megamenu}
             ?data-menu-open=${this._menuOpen}
             data-variant=${this.variant}

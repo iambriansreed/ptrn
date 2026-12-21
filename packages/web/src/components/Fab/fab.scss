@@ -38,6 +38,12 @@
     left: var(--placement-offset);
 }
 
+// A page Fab at the bottom sits above a fixed ptrn-bottom-navigation, which sets its height on the page.
+:host([container='page'][placement='bottom-right']),
+:host([container='page'][placement='bottom-left']) {
+    bottom: calc(var(--placement-offset) + var(--bottom-navigation-height, 0px));
+}
+
 :host([hidden]) {
     display: none;
 }

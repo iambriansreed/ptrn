@@ -28,7 +28,7 @@ export const spec: ComponentSpec = {
             id: 'size-and-outline',
             description: 'size sets the dot and its outline width; an unknown size falls back to 6.',
         },
-        { id: 'color', description: 'color picks the secondary color.' },
+        { id: 'color', description: 'color picks the secondary color, or the success and error status colors.' },
         { id: 'axe-clean', description: 'Attached to a button it passes axe-core.' },
     ],
 };

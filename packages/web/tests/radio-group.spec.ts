@@ -75,7 +75,7 @@ test.describe('ptrn-radio-group', () => {
         await radio(page, 'Option 3').click();
         expect(await entries()).toEqual([['choice', '3']]);
         await page.getByRole('button', { name: 'Reset' }).click();
-        await expect(radio(page, 'Option 1 - First')).toBeChecked();
+        await expect(radio(page, 'Option 1')).toBeChecked();
     });
 
     test('required blocks the form until an option is chosen', async ({ page }) => {
@@ -119,7 +119,7 @@ test.describe('ptrn-radio-group', () => {
 
     test('works without a name', async ({ page }) => {
         await mount(page, group('aria-label="Choices" value="1"', OPTIONS));
-        await radio(page, 'Option 1 - First').focus();
+        await radio(page, 'Option 1').focus();
         await page.keyboard.press('ArrowDown');
         await expect(radio(page, 'Option 3')).toBeChecked();
     });
@@ -131,13 +131,14 @@ describeBehaviors(spec, {
         await expect(page.getByRole('radiogroup', { name: 'Choices' })).toBeVisible();
         await expect(page.getByRole('radio')).toHaveCount(3);
         await expect(page.getByText('First')).toBeVisible();
-        await expect(radio(page, 'Option 1 - First')).toBeVisible();
+        // The label names the radio and the description describes it, rather than both being read as the name.
+        await expect(radio(page, 'Option 1')).toHaveAccessibleDescription('First');
         for (const input of await page.getByRole('radio').all()) await expect(input).toHaveAttribute('name', 'choice');
     },
     'checked-value': async ({ page }) => {
         await mount(page, subject('value="3"'));
         await expect(radio(page, 'Option 3')).toBeChecked();
-        await expect(radio(page, 'Option 1 - First')).not.toBeChecked();
+        await expect(radio(page, 'Option 1')).not.toBeChecked();
     },
     choose: async ({ page }) => {
         await mount(page, subject());
@@ -155,18 +156,18 @@ describeBehaviors(spec, {
     },
     'arrow-keys': async ({ page }) => {
         await mount(page, subject());
-        await radio(page, 'Option 1 - First').focus();
+        await radio(page, 'Option 1').focus();
         await page.keyboard.press('ArrowDown');
         await expect(radio(page, 'Option 3')).toBeChecked();
         await expect(radio(page, 'Option 3')).toBeFocused();
         await expect(page.locator('ptrn-radio-group')).toHaveJSProperty('value', '3');
         await page.keyboard.press('ArrowUp');
-        await expect(radio(page, 'Option 1 - First')).toBeChecked();
+        await expect(radio(page, 'Option 1')).toBeChecked();
     },
     disabled: async ({ page }) => {
         await mount(page, subject());
         await expect(radio(page, 'Option 2')).toBeDisabled();
-        await expect(radio(page, 'Option 1 - First')).toBeEnabled();
+        await expect(radio(page, 'Option 1')).toBeEnabled();
 
         await mount(page, subject('disabled'));
         for (const input of await page.getByRole('radio').all()) await expect(input).toBeDisabled();

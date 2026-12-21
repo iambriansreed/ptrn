@@ -34,6 +34,13 @@ describeBehaviors(spec, {
         await user.click(last);
         expect(onClick).toHaveBeenCalledTimes(1);
     },
+    'named-group': () => {
+        const { rerender } = render(<ChipGroup items={ITEMS} />);
+        expect(screen.queryByRole('group')).not.toBeInTheDocument();
+
+        rerender(<ChipGroup aria-label="Active filters" items={ITEMS} />);
+        expect(screen.getByRole('group', { name: 'Active filters' })).toBe(group());
+    },
     overflow: () => {
         const { rerender } = render(<ChipGroup items={ITEMS} />);
         expect(group()).not.toHaveAttribute('data-scroll');
