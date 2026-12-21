@@ -56,12 +56,12 @@ export class PtrnBottomNavigationItem extends PtrnTabListItemBase {
     render() {
         const badge = this.badge && !this.disabled ? (this.badge > 99 ? '99+' : String(this.badge)) : '';
         const content = html`${this.renderIcons()}<span data-label>${this.label}</span>${
-            // The count was read run together with the label ("Requests1").
-            badge
-                ? html`<sup aria-hidden="true" data-badge>${badge}</sup
-                      ><span data-sr-only>, ${this.badge}${this.badgeLabel ? ` ${this.badgeLabel}` : ''}</span>`
-                : nothing
-        }`;
+                // The count was read run together with the label ("Requests1").
+                badge
+                    ? html`<sup aria-hidden="true" data-badge>${badge}</sup
+                          ><span data-sr-only>, ${this.badge}${this.badgeLabel ? ` ${this.badgeLabel}` : ''}</span>`
+                    : nothing
+            }`;
         if (this.href) {
             return html`<a
                 aria-current=${this.selected ? 'page' : nothing}

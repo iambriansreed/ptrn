@@ -90,7 +90,8 @@ export class PtrnNavigationInPage extends LitElement {
     declare notSticky: boolean;
     /**
      * Leaves the address alone when a section is chosen. Without it the section's `#id` is written into the address,
-     * unless the hash is a route (it starts with `#/`, as in a hash-routed app), where that would throw the route away.
+     * unless the hash is a route (it starts with `#/`, as in a hash-routed app), where that would throw the route
+     * away.
      */
     declare keepUrl: boolean;
     declare _sections: Section[];

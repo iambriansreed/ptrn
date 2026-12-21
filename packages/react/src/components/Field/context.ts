@@ -40,9 +40,7 @@ export function useFieldAria(
     const controlId = useContext(FieldControlIdContext);
     const field = useContext(FieldAriaContext);
     if (!id || controlId !== id) return own;
-    const describedBy = [
-        ...new Set([...(own.describedBy?.split(' ') ?? []), ...(field.describedBy?.split(' ') ?? [])]),
-    ]
+    const describedBy = [...new Set([...(own.describedBy?.split(' ') ?? []), ...(field.describedBy?.split(' ') ?? [])])]
         .filter(Boolean)
         .join(' ');
     return {

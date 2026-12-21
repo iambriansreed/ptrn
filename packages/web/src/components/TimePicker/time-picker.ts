@@ -32,7 +32,6 @@ const OPTIONS: Record<Segment, string[]> = { hours: HOUR_OPTIONS, minutes: MINUT
 /** The gap between the field and the popup, as React's `useFloating` offset. */
 const POPUP_OFFSET = 4;
 
-
 /**
  * Selects a segment's text a tick later, so the next digit replaces it. Only while the segment still has focus:
  * selecting text also sends key presses there, so a late selection would pull typing back from the next segment.

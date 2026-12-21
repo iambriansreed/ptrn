@@ -6,7 +6,11 @@ export const spec: ComponentSpec = {
         'An "On this page" list of a long page\'s sections that stays in view while scrolling and marks the section being read.',
     anatomy: [
         { part: 'nav', role: 'navigation', description: 'A nav landmark named by its title.' },
-        { part: 'title', role: 'heading', description: '"On this page" by default, at the level headingLevel sets (titleLevel still works).' },
+        {
+            part: 'title',
+            role: 'heading',
+            description: '"On this page" by default, at the level headingLevel sets (titleLevel still works).',
+        },
         { part: 'list', role: 'list', description: 'A link per h2 section; h3 sections nest in a list under theirs.' },
         { part: 'current', role: 'link', description: 'The section in view, marked aria-current="location".' },
     ],
@@ -36,7 +40,8 @@ export const spec: ComponentSpec = {
         },
         {
             id: 'heading-level',
-            description: 'headingLevel sets the title\'s level as a number (3); the older titleLevel ("h4") still works.',
+            description:
+                'headingLevel sets the title\'s level as a number (3); the older titleLevel ("h4") still works.',
         },
         { id: 'nests-subsections', description: 'An h3 section is listed in a nested list under the h2 before it.' },
         { id: 'empty', description: 'With no sections it renders nothing.' },

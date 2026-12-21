@@ -31,7 +31,14 @@ describe('BottomNavigation (RTL)', () => {
 
 const LINKS = [
     { value: 'home', label: 'Home', href: '#/home', icon: 'home-outline', iconSelected: 'home-filled' },
-    { value: 'requests', label: 'Requests', href: '#/requests', icon: 'requests-outline', badge: 2, badgeLabel: 'need info' },
+    {
+        value: 'requests',
+        label: 'Requests',
+        href: '#/requests',
+        icon: 'requests-outline',
+        badge: 2,
+        badgeLabel: 'need info',
+    },
     { value: 'help', label: 'Help', href: '#/help', icon: 'help-outline' },
 ];
 

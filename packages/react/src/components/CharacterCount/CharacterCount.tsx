@@ -59,10 +59,10 @@ export type CharacterCountProps = CommonProps<'owner'> & {
  *
  * Input and Textarea show it with `showCharacterCount` and `maxLength`. Use it on its own only for a custom control.
  *
- * The limit is soft, as in USWDS: the field keeps what the user types or pastes and the message turns into "3 characters
- * over limit". Input and Textarea then mark themselves invalid. CharacterCount on its own can't reach your control, so
- * pass `aria-invalid={isOverCharacterCount(value, maxLength)}` (or your control's `invalid` prop) yourself, and add
- * `characterCountHintId(id)` to its aria-describedby.
+ * The limit is soft, as in USWDS: the field keeps what the user types or pastes and the message turns into "3
+ * characters over limit". Input and Textarea then mark themselves invalid. CharacterCount on its own can't reach your
+ * control, so pass `aria-invalid={isOverCharacterCount(value, maxLength)}` (or your control's `invalid` prop) yourself,
+ * and add `characterCountHintId(id)` to its aria-describedby.
  *
  * @example
  *     import { CharacterCount } from '@ptrn/react/CharacterCount';

@@ -226,25 +226,24 @@ export function FileUpload({
                 )}
             </div>
             <div data-file-entries data-ptrn-owner="file-upload">
-                {sortedEntries
-                    .map(({ errorMessage, status, fileName, fileSize, progress, id }) => (
-                        <FileUploadItem
-                            cancelButtonLabel={cancelButtonLabel}
-                            errorMessage={errorMessage}
-                            fileName={fileName}
-                            fileSize={fileSize}
-                            id={id}
-                            key={id}
-                            onCancel={() => {
-                                onCancel({ fileName, id });
-                                // A file only this list knows, such as a rejected one, leaves it now; one that files
-                                // names stays until the app takes it out of files.
-                                setFileEntries((entries) => entries.filter((entry) => entry.id !== id));
-                            }}
-                            progress={progress}
-                            status={status}
-                        />
-                    ))}
+                {sortedEntries.map(({ errorMessage, status, fileName, fileSize, progress, id }) => (
+                    <FileUploadItem
+                        cancelButtonLabel={cancelButtonLabel}
+                        errorMessage={errorMessage}
+                        fileName={fileName}
+                        fileSize={fileSize}
+                        id={id}
+                        key={id}
+                        onCancel={() => {
+                            onCancel({ fileName, id });
+                            // A file only this list knows, such as a rejected one, leaves it now; one that files
+                            // names stays until the app takes it out of files.
+                            setFileEntries((entries) => entries.filter((entry) => entry.id !== id));
+                        }}
+                        progress={progress}
+                        status={status}
+                    />
+                ))}
             </div>
         </>
     );

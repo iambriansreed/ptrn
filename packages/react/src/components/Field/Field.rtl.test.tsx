@@ -56,7 +56,10 @@ describe('Field (RTL)', () => {
                 {control('bare')}
             </Field>,
         );
-        expect(element()).toHaveAttribute('aria-errormessage', document.querySelector('[data-ptrn="inline-alert"]')?.id);
+        expect(element()).toHaveAttribute(
+            'aria-errormessage',
+            document.querySelector('[data-ptrn="inline-alert"]')?.id,
+        );
         expect(element()).toHaveAttribute('aria-invalid', 'true');
     });
 

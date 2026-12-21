@@ -64,7 +64,8 @@ export const spec: ComponentSpec = {
         },
         {
             id: 'badge-on-icon',
-            description: 'Below 640px the badge sits on the icon\'s corner, inside the bar, rather than under the label.',
+            description:
+                "Below 640px the badge sits on the icon's corner, inside the bar, rather than under the label.",
         },
         { id: 'needs-two', description: 'With fewer than two options nothing renders.' },
         {

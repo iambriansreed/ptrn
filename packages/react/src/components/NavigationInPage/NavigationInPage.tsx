@@ -45,8 +45,8 @@ export type NavigationInPageProps = CommonProps<'id' | 'owner'> & {
      */
     title?: string;
     /**
-     * The level of the title heading, as a number like every other component's headingLevel. Pick the one that fits
-     * the page's outline.
+     * The level of the title heading, as a number like every other component's headingLevel. Pick the one that fits the
+     * page's outline.
      *
      * @default 2
      */
@@ -73,8 +73,8 @@ export type NavigationInPageProps = CommonProps<'id' | 'owner'> & {
     sticky?: boolean;
     /**
      * Whether choosing a section writes its `#id` into the address, so the link can be shared and Back works as on any
-     * page. Left unset, the address is updated unless its hash is a route (it starts with `#/`, as in a hash-routed app),
-     * where writing the section's id would throw the route away.
+     * page. Left unset, the address is updated unless its hash is a route (it starts with `#/`, as in a hash-routed
+     * app), where writing the section's id would throw the route away.
      */
     updateHash?: boolean;
 };
