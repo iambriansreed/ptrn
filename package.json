@@ -26,6 +26,7 @@
         "changeset": "changeset",
         "build:packages": "npm run build && npm run build --workspace @ptrn/mcp",
         "release": "npm run build:packages && changeset publish",
+        "version-packages": "changeset version && npm install --package-lock-only",
         "check:pack": "node scripts/check-pack.mjs",
         "smoke:consumer": "node scripts/consumer-smoke.mjs"
     },

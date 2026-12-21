@@ -89,7 +89,7 @@ jobs:
             - run: npm ci
             - uses: changesets/action@v2
               with:
-                  version-script: npx changeset version && npm install --package-lock-only
+                  version-script: npm run version-packages
                   publish-script: ${{ vars.PTRN_PUBLISH == 'true' && 'npm run release' || '' }}
                   pr-title: 'chore(release): version packages'
                   commit-message: 'chore(release): version packages'
