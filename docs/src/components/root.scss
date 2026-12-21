@@ -628,10 +628,43 @@ pre {
     max-width: 300px;
 }
 
-// On a phone the prop and attribute tables give the description its own full-width line under the name and default,
-// so the description isn't squeezed into a narrow middle column. Every row fills its grid rows, so dense placement
-// pulls each default up beside its name. The description and controls headers go, since their cells now span.
-@media (width < 640px) {
+// The prop and attribute tables lay themselves out by their own width, not the window's, because the docs column is
+// narrow at every window size: 624px beside the page's contents list on a desktop. The four columns of the React
+// props table need about 725px, so at that width the table scrolled sideways and hid its controls.
+:is([data-type-props], [data-wc-api] [data-ptrn='table']) {
+    container: props-table / inline-size;
+}
+
+// Too narrow for four columns: the controls move under the description, in its column, and the name and default
+// span both lines of the row. The Controls header goes, since its cells now sit under Description / Type.
+@container props-table (36rem <= width < 50rem) {
+    [data-type-props] table:has([data-cell='controls']) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+
+        thead th:nth-child(4) {
+            display: none;
+        }
+
+        td:is([data-cell='name'], [data-cell='default']) {
+            grid-row: span 2;
+        }
+
+        td[data-cell='controls'] {
+            grid-column: 2;
+            padding-top: 0;
+        }
+
+        // The description and its controls read as one cell.
+        td[data-cell^='description'] {
+            border-bottom: 0;
+        }
+    }
+}
+
+// On a phone, or wherever the column is as narrow, the description gets its own full-width line under the name and
+// default, so it isn't squeezed into a narrow middle column. Every row fills its grid rows, so dense placement pulls
+// each default up beside its name. The description and controls headers go, since their cells now span.
+@container props-table (width < 36rem) {
     :is([data-type-props], [data-wc-api] [data-ptrn='table']) table {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-auto-flow: row dense;
