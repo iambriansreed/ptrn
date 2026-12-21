@@ -1,0 +1,72 @@
+@use '../../styles/reset';
+
+// A step of ptrn-process-list: its line and spacing, the counter, the heading and the text. The list sets the sizes.
+// The counter sits on the line, centered on the left border.
+
+:host {
+    display: block;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[data-item] {
+    position: relative;
+    max-width: 68ex;
+    padding: 0 0 var(--process-list-item-space) calc((var(--process-list-counter-size) / 2 - var(--usa-spacing-05)) * 2);
+    border-left: var(--process-list-connector-width) solid var(--process-list-connector-color);
+
+    &[data-last] {
+        padding-bottom: 0;
+        border-left-color: transparent;
+    }
+}
+
+[data-counter] {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * (var(--process-list-connector-width) + var(--process-list-counter-size)) / 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--process-list-counter-size);
+    height: var(--process-list-counter-size);
+    margin-top: -0.4rem;
+    border: var(--process-list-counter-border) solid var(--theme-color-ink);
+    border-radius: 50%;
+    background-color: var(--theme-body-background-color);
+    box-shadow: 0 0 0 var(--process-list-counter-gap) var(--theme-body-background-color);
+    color: var(--theme-color-ink);
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--theme-font-size-sans-lg);
+    font-weight: 700;
+    line-height: 1;
+}
+
+[data-process-list-heading] {
+    margin: 0;
+    color: var(--theme-color-ink);
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--process-list-heading-size);
+    font-weight: 700;
+    line-height: var(--process-list-heading-line-height);
+}
+
+[data-process-list-content] {
+    margin-top: var(--process-list-content-space);
+    font-weight: var(--process-list-text-weight);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+::slotted(:first-child) {
+    margin-top: 0;
+}
+
+::slotted(:last-child) {
+    margin-bottom: 0;
+}

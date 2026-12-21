@@ -1,0 +1,8 @@
+// The prose styles of @ptrn/styles (prose.css, selected by data-prose), the same file React's Prose loads. ptrn-prose
+// has no shadow root, so the element adopts this sheet into the document (or the shadow root it sits in).
+@use 'pkg:@ptrn/styles/prose';
+
+// An author rule outranks the browser's [hidden] rule, so it leaves a hidden element alone.
+ptrn-prose:not([hidden]) {
+    display: block;
+}

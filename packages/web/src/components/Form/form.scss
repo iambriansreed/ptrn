@@ -1,0 +1,44 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/Form/form.scss. The slot is not a box, so the fields are the items of the
+// column, as they are in React's form.
+
+:host {
+    --form-gap: var(--usa-spacing-3);
+
+    display: block;
+    width: 100%;
+    max-width: 320px;
+}
+
+:host([large]) {
+    max-width: 480px;
+}
+
+[data-body] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+[data-form-legend] {
+    padding: 0;
+    margin-bottom: var(--usa-spacing-1);
+    font: 700 var(--usa-font-size-sans-8) / 1.2 var(--usa-font-family-heading);
+    color: var(--theme-body-text-color);
+}
+
+[data-form-note] {
+    margin: 0;
+    font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+    color: var(--theme-color-base-dark);
+}
+
+// The submit button keeps its own width. form.ts sets the margin that sets it apart from the last field.
+::slotted(ptrn-button) {
+    align-self: flex-start;
+}

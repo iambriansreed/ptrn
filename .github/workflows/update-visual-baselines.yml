@@ -1,0 +1,149 @@
+# Renders a fresh set of visual regression baselines on the platform CI compares against (Linux, Playwright's pinned
+# Chromium) for the branch it runs on, then opens a pull request into that branch with the shots that are new or
+# changed. Changed shots appear in the pull request with the old and new images side by side, so each one is reviewed
+# before it lands; nothing is committed to the branch itself. Run it after an intended visual change, never to make a
+# red check pass unreviewed. The same shots are also uploaded as the visual-baselines artifact.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General), which the release
+# workflow already uses. A pull request the workflow opens doesn't start CI by itself; merging it into the branch does.
+
+name: Update visual baselines
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: visual-baselines-${{ github.ref_name }}
+    cancel-in-progress: true
+
+jobs:
+    render:
+        name: Render baselines (${{ matrix.theme }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        # One job per theme, as in CI's visual job, so the four render side by side instead of one after another.
+        strategy:
+            fail-fast: true
+            matrix:
+                theme: [default, default-dark, project-theme, project-theme-dark]
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:docs
+            - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
+            - run: npm run test:visual:update --workspace ptrn-docs
+              env:
+                  PTRN_THEME: ${{ matrix.theme }}
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: visual-baselines-${{ matrix.theme }}
+                  path: docs/tests/visual/__screenshots__/*-${{ matrix.theme }}.png
+                  retention-days: 1
+
+    pull-request:
+        name: Open a baselines pull request
+        needs: render
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: write
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            BASE: ${{ github.ref_name }}
+            SCREENSHOTS: docs/tests/visual/__screenshots__
+        steps:
+            - uses: actions/checkout@v7
+            # Every theme's screenshot names end in its theme, so the four sets merge without clashing.
+            - uses: actions/download-artifact@v8
+              with:
+                  pattern: visual-baselines-*
+                  merge-multiple: true
+                  path: ${{ runner.temp }}/baselines
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: visual-baselines
+                  path: ${{ runner.temp }}/baselines
+                  retention-days: 7
+            - name: Commit the new and changed shots to a baselines branch
+              id: commit
+              run: |
+                  cp "$RUNNER_TEMP"/baselines/*.png "$SCREENSHOTS/"
+                  git add "$SCREENSHOTS"
+                  git diff --cached --name-status -- "$SCREENSHOTS" > "$RUNNER_TEMP/changes.txt"
+                  if [ ! -s "$RUNNER_TEMP/changes.txt" ]; then
+                      echo "Every baseline on $BASE already matches." >> "$GITHUB_STEP_SUMMARY"
+                      echo "changed=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+                  HEAD_BRANCH="baselines/${BASE//\//-}"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git checkout -b "$HEAD_BRANCH"
+                  git commit -q -m "test(docs): update the visual baselines for $BASE" \
+                      -m "Rendered by the Update visual baselines workflow, run $GITHUB_RUN_ID."
+                  # The branch belongs to this workflow: each run replaces what the last one pushed.
+                  git push --force origin "$HEAD_BRANCH"
+                  {
+                      echo "changed=true"
+                      echo "head=$HEAD_BRANCH"
+                      echo "base_sha=$(git rev-parse HEAD~1)"
+                      echo "head_sha=$(git rev-parse HEAD)"
+                  } >> "$GITHUB_OUTPUT"
+            - name: Open or update the pull request
+              if: steps.commit.outputs.changed == 'true'
+              env:
+                  HEAD_BRANCH: ${{ steps.commit.outputs.head }}
+                  BASE_SHA: ${{ steps.commit.outputs.base_sha }}
+                  HEAD_SHA: ${{ steps.commit.outputs.head_sha }}
+              run: |
+                  raw() { echo "https://github.com/$GITHUB_REPOSITORY/blob/$1/$SCREENSHOTS/$2?raw=true"; }
+                  added=$(awk '$1 == "A"' "$RUNNER_TEMP/changes.txt" | wc -l)
+                  modified=$(awk '$1 == "M"' "$RUNNER_TEMP/changes.txt" | wc -l)
+                  body="$RUNNER_TEMP/body.md"
+                  {
+                      echo "Visual baselines for \`$BASE\`, rendered on CI's platform by [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Merge this into \`$BASE\` once every change below is one you meant."
+                      echo
+                      if [ "$modified" -gt 0 ]; then
+                          echo "## ⚠️ $modified changed: check each one"
+                          echo
+                          echo "| Shot | Before | After |"
+                          echo "| --- | --- | --- |"
+                          awk '$1 == "M" { print $2 }' "$RUNNER_TEMP/changes.txt" | while read -r path; do
+                              file=$(basename "$path")
+                              echo "| \`${file%.png}\` | ![before]($(raw "$BASE_SHA" "$file")) | ![after]($(raw "$HEAD_SHA" "$file")) |"
+                          done
+                          echo
+                      fi
+                      if [ "$added" -gt 0 ]; then
+                          echo "## $added new"
+                          echo
+                          echo "<details><summary>Shots that had no baseline</summary>"
+                          echo
+                          awk '$1 == "A" { print $2 }' "$RUNNER_TEMP/changes.txt" | while read -r path; do
+                              file=$(basename "$path")
+                              echo "- [\`${file%.png}\`]($(raw "$HEAD_SHA" "$file"))"
+                          done
+                          echo
+                          echo "</details>"
+                      fi
+                  } > "$body"
+                  # A body past GitHub's limit is cut, with the full list in the run summary.
+                  cat "$body" >> "$GITHUB_STEP_SUMMARY"
+                  head -c 60000 "$body" > "$body.cut"
+                  title="test(docs): visual baselines for $BASE ($modified changed, $added new)"
+                  existing=$(gh pr list --head "$HEAD_BRANCH" --base "$BASE" --state open --json number --jq '.[0].number')
+                  if [ -n "$existing" ]; then
+                      gh pr edit "$existing" --title "$title" --body-file "$body.cut"
+                  else
+                      gh pr create --base "$BASE" --head "$HEAD_BRANCH" --title "$title" --body-file "$body.cut"
+                  fi

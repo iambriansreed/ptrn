@@ -1,0 +1,58 @@
+// The dialog box's height follows its content, so a percentage max-height on the modal has nothing to resolve against.
+// As a flex column the box shrinks the modal to the box's own max-height, and the content scrolls in [data-modal-main].
+// Below that the modal is as tall as its content, whenever the content changes.
+[data-dialog-box]:has(> [data-ptrn='modal']) {
+    display: flex;
+    flex-direction: column;
+}
+
+[data-ptrn='modal'] {
+    // Lets the box shrink the modal below its content's height.
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-1);
+    padding: var(--usa-spacing-205);
+
+    @media (width < 640px) {
+        padding: var(--usa-spacing-2);
+    }
+
+    > [data-modal-header] {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--usa-spacing-2);
+
+        [data-modal-title] {
+            font: 600 var(--usa-font-size-sans-8) / 28px var(--usa-font-family-heading);
+            flex: 1;
+        }
+    }
+
+    [data-modal-main] {
+        flex: 1;
+        overflow-y: auto;
+        max-height: fit-content;
+    }
+
+    > [data-modal-footer] {
+        display: flex;
+        gap: var(--usa-spacing-2);
+    }
+
+    [data-button-format='horizontal'] {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+    }
+
+    [data-button-format='vertical'] {
+        flex-direction: column;
+
+        @media (width >= 640px) {
+            flex-direction: row-reverse;
+            justify-content: flex-start;
+        }
+    }
+}

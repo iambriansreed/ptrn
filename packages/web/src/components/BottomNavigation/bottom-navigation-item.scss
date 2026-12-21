@@ -1,0 +1,99 @@
+@use '../../styles/reset';
+@use '../../styles/tab-list';
+@include tab-list.tab;
+
+// The destinations of packages/react/src/components/BottomNavigation/bottom-navigation.scss. The host is the tab, as
+// the li is in React; the padding sits on [data-tab] inside it, which a page's reset cannot reach.
+
+$height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+
+:host {
+    flex: 1;
+    position: relative;
+    height: $height;
+    color: var(--theme-color-base-dark);
+    overflow: hidden;
+}
+
+// The label's type, at every size, as React's li sets it.
+:host,
+:host([data-size='large']) {
+    --font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
+}
+
+[data-tab] {
+    flex-direction: column;
+    gap: var(--usa-spacing-1);
+}
+
+:host(:first-child) [data-tab] {
+    padding-left: var(--usa-spacing-1);
+}
+
+:host(:last-child) [data-tab] {
+    padding-right: var(--usa-spacing-1);
+}
+
+:host(:focus-visible) {
+    outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+    isolation: isolate;
+}
+
+:host([selected]) {
+    color: var(--theme-color-primary-dark);
+}
+
+:host([selected]) [data-tab]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: var(--usa-spacing-3);
+    height: 2px;
+    border-radius: 0 0 var(--usa-spacing-2px) var(--usa-spacing-2px);
+    background-color: var(--theme-color-primary-dark);
+}
+
+:host([disabled]) {
+    color: var(--theme-color-disabled-dark);
+}
+
+:host(:not([disabled]):hover) {
+    background-color: var(--usa-color-black-transparent-10);
+}
+
+:host(:not([disabled]):active) {
+    background-color: var(--usa-color-black-transparent-20);
+}
+
+[data-icon] {
+    display: flex;
+}
+
+// React's Badge, primary, small (the size a large tab gives it).
+[data-badge] {
+    --size: var(--usa-spacing-3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--usa-radius-pill);
+    height: var(--size);
+    width: fit-content;
+    min-width: var(--size);
+    font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
+    padding: 0 var(--usa-spacing-1);
+    background-color: var(--theme-color-primary-medium);
+    color: var(--usa-color-white);
+}
+
+@media (width >= 640px) {
+    [data-tab] {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    // The selected destination's indicator widens.
+    :host([selected]) [data-tab]::after {
+        width: var(--usa-spacing-6);
+    }
+}

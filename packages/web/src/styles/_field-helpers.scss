@@ -1,0 +1,69 @@
+// The React CharacterCount and ValidationChecklist (character-count.scss, validation-checklist.scss) that Input,
+// Textarea and Password render under the control.
+
+[data-ptrn-utility='character-count'],
+[data-ptrn-utility='validation-checklist'] {
+    [data-sr-only] {
+        height: 1px;
+        overflow: hidden;
+        position: absolute !important;
+        width: 1px;
+        clip: rect(1px, 1px, 1px, 1px);
+    }
+}
+
+[data-ptrn-utility='character-count'] {
+    width: 100%;
+    font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+    color: var(--theme-color-base-dark);
+    margin: 0;
+
+    &[data-over] [data-character-count-message] {
+        font-weight: 700;
+        color: var(--theme-color-error-dark);
+    }
+}
+
+[data-ptrn-utility='validation-checklist'] {
+    width: 100%;
+    margin-top: var(--usa-spacing-1);
+    font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+    color: var(--theme-color-base-dark);
+
+    [data-validation-checklist-heading] {
+        margin: 0 0 var(--usa-spacing-05);
+        font-weight: 500;
+        font-family: var(--usa-font-family-ui);
+        color: var(--theme-body-text-color);
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-05);
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+
+        svg {
+            flex: none;
+            width: 20px;
+            height: 20px;
+            fill: currentcolor;
+        }
+
+        &[data-met] {
+            color: var(--theme-body-text-color);
+
+            svg {
+                color: var(--theme-color-success-dark);
+            }
+        }
+    }
+}

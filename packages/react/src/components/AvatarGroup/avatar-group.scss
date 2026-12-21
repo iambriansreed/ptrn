@@ -1,0 +1,46 @@
+[data-ptrn='avatar-group'] {
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    [data-wrap] {
+        min-width: fit-content;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+
+    [data-ptrn='avatar'] {
+        z-index: 1;
+
+        &:hover {
+            z-index: 2;
+        }
+
+        &[data-ptrn-owner='avatar-overflow'] {
+            --avatar-border: solid 1px var(--theme-color-base-lighter);
+
+            background-color: var(--theme-body-background-color);
+        }
+    }
+
+    &[data-variant='spread'] {
+        --avatar-border: none;
+
+        [data-ptrn='avatar'] + [data-ptrn='avatar'] {
+            margin-left: var(--usa-spacing-1);
+        }
+    }
+
+    &[data-variant='stacked'] {
+        --avatar-border: solid 1px var(--theme-color-base-lighter);
+
+        [data-ptrn='avatar'] + [data-ptrn='avatar'] {
+            margin-left: calc(var(--usa-spacing-1) * -1);
+        }
+    }
+}

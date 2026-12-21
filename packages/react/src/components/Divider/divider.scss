@@ -1,0 +1,43 @@
+[data-ptrn='divider'] {
+    /*! --inset: is set via inline style */
+
+    display: flex;
+    background-color: var(--theme-color-base-lighter);
+    align-self: stretch;
+    place-content: stretch stretch;
+    margin: 0;
+    padding: 0;
+    content: '';
+
+    --length: calc(100% - var(--inset) * 2);
+
+    &,
+    &[data-thickness='light'] {
+        --line-thickness: 1px;
+        --padding: var(--usa-spacing-1);
+    }
+
+    &[data-thickness='heavy'] {
+        --line-thickness: 2px;
+        --padding: var(--usa-spacing-2);
+
+        border-radius: var(--usa-radius-pill);
+    }
+
+    &, /* default */
+  &[data-orientation='horizontal'] {
+        min-height: var(--line-thickness);
+        min-width: var(--length);
+        margin: var(--padding) var(--inset);
+    }
+
+    &[data-orientation='vertical'] {
+        min-width: var(--line-thickness);
+        min-height: var(--length);
+        margin: var(--inset) var(--padding);
+    }
+
+    &[data-hide-padding] {
+        --padding: 0;
+    }
+}

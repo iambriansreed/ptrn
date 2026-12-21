@@ -1,0 +1,655 @@
+/*
+ * Figma file: USWDS Design Kit Beta (Community)
+ * Figma file key: muTYpHpVZzjAA3wuqomblA, version 2434039416971904455 (last modified 2026-12-17T18:34:31Z)
+ * Exported by ptrn Export Tokens on December 17, 2026 at 1:28 PM (UTC-05:00)
+ * Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.
+ *
+ * The "berry" mode of "USWDS Theme", complete.
+ * Load tokens.css first, then this file. It sets :root and [data-uswds-theme="berry"].
+ */
+
+:where(:root), [data-uswds-theme="berry"] {
+    /* USWDS Theme */
+    /* #-theme/body/background-color */
+    --theme-body-background-color: var(--theme-color-ink-reverse);
+    /* #-theme/body/font-size */
+    --theme-body-font-size: var(--theme-font-size-body-sm);
+    /* #-theme/body/text-color */
+    --theme-body-text-color: var(--theme-color-ink);
+    /* #-theme/site/margins/width */
+    --theme-site-margins-width: var(--usa-spacing-4);
+    /* #-theme/site/margins/mobile-width */
+    --theme-site-margins-mobile-width: var(--usa-spacing-2);
+    /* #-theme/border-radius/sm */
+    --theme-border-radius-sm: var(--usa-spacing-05);
+    /* #-theme/border-radius/md */
+    --theme-border-radius-md: var(--usa-spacing-1);
+    /* #-theme/border-radius/lg */
+    --theme-border-radius-lg: var(--usa-spacing-2);
+    /* #-theme/color/ink */
+    --theme-color-ink: var(--theme-color-base-darkest);
+    /* #-theme/color/ink-reverse */
+    --theme-color-ink-reverse: var(--general-usa-color-white);
+    /* #-theme/color/base/lightest */
+    --theme-color-base-lightest: var(--usa-color-gray-warm-5);
+    /* #-theme/color/base/lighter */
+    --theme-color-base-lighter: var(--usa-color-gray-warm-10);
+    /* #-theme/color/base/light */
+    --theme-color-base-light: var(--usa-color-gray-warm-30);
+    /* #-theme/color/base/medium */
+    --theme-color-base-medium: var(--usa-color-gray-warm-50);
+    /* #-theme/color/base/dark */
+    --theme-color-base-dark: var(--usa-color-gray-warm-60);
+    /* #-theme/color/base/darker */
+    --theme-color-base-darker: var(--usa-color-gray-warm-70);
+    /* #-theme/color/base/darkest */
+    --theme-color-base-darkest: var(--usa-color-gray-warm-90);
+    /* #-theme/color/primary/lightest */
+    --theme-color-primary-lightest: var(--general-usa-color-none);
+    /* #-theme/color/primary/lighter */
+    --theme-color-primary-lighter: var(--usa-color-magenta-10);
+    /* #-theme/color/primary/light */
+    --theme-color-primary-light: var(--usa-color-magenta-30);
+    /* #-theme/color/primary/medium */
+    --theme-color-primary-medium: var(--usa-color-magenta-60v);
+    /* #-theme/color/primary/vivid */
+    --theme-color-primary-vivid: var(--usa-color-magenta-60v);
+    /* #-theme/color/primary/dark */
+    --theme-color-primary-dark: var(--usa-color-magenta-70v);
+    /* #-theme/color/primary/darker */
+    --theme-color-primary-darker: var(--usa-color-magenta-80v);
+    /* #-theme/color/primary/darkest */
+    --theme-color-primary-darkest: var(--general-usa-color-none);
+    /* #-theme/color/secondary/lightest */
+    --theme-color-secondary-lightest: var(--general-usa-color-none);
+    /* #-theme/color/secondary/lighter */
+    --theme-color-secondary-lighter: var(--usa-color-violet-warm-10v);
+    /* #-theme/color/secondary/light */
+    --theme-color-secondary-light: var(--usa-color-violet-warm-30);
+    /* #-theme/color/secondary/medium */
+    --theme-color-secondary-medium: var(--usa-color-violet-warm-50);
+    /* #-theme/color/secondary/vivid */
+    --theme-color-secondary-vivid: var(--usa-color-violet-warm-50v);
+    /* #-theme/color/secondary/dark */
+    --theme-color-secondary-dark: var(--usa-color-violet-warm-60);
+    /* #-theme/color/secondary/darker */
+    --theme-color-secondary-darker: var(--usa-color-violet-warm-70v);
+    /* #-theme/color/secondary/darkest */
+    --theme-color-secondary-darkest: var(--general-usa-color-none);
+    /* #-theme/color/accent-cool/lightest */
+    --theme-color-accent-cool-lightest: var(--general-usa-color-none);
+    /* #-theme/color/accent-cool/lighter */
+    --theme-color-accent-cool-lighter: var(--usa-color-mint-cool-5v);
+    /* #-theme/color/accent-cool/light */
+    --theme-color-accent-cool-light: var(--usa-color-mint-cool-20v);
+    /* #-theme/color/accent-cool/medium */
+    --theme-color-accent-cool-medium: var(--usa-color-mint-cool-30v);
+    /* #-theme/color/accent-cool/vivid */
+    --theme-color-accent-cool-vivid: var(--general-usa-color-none);
+    /* #-theme/color/accent-cool/dark */
+    --theme-color-accent-cool-dark: var(--usa-color-mint-cool-40v);
+    /* #-theme/color/accent-cool/darker */
+    --theme-color-accent-cool-darker: var(--usa-color-mint-cool-60v);
+    /* #-theme/color/accent-cool/darkest */
+    --theme-color-accent-cool-darkest: var(--general-usa-color-none);
+    /* #-theme/color/accent-warm/lightest */
+    --theme-color-accent-warm-lightest: var(--general-usa-color-none);
+    /* #-theme/color/accent-warm/lighter */
+    --theme-color-accent-warm-lighter: var(--usa-color-orange-warm-10);
+    /* #-theme/color/accent-warm/light */
+    --theme-color-accent-warm-light: var(--usa-color-orange-warm-20v);
+    /* #-theme/color/accent-warm/medium */
+    --theme-color-accent-warm-medium: var(--usa-color-orange-warm-30v);
+    /* #-theme/color/accent-warm/vivid */
+    --theme-color-accent-warm-vivid: var(--general-usa-color-none);
+    /* #-theme/color/accent-warm/dark */
+    --theme-color-accent-warm-dark: var(--usa-color-orange-warm-50v);
+    /* #-theme/color/accent-warm/darker */
+    --theme-color-accent-warm-darker: var(--usa-color-orange-warm-60);
+    /* #-theme/color/accent-warm/darkest */
+    --theme-color-accent-warm-darkest: var(--general-usa-color-none);
+    /* #-theme/color/info/lightest */
+    --theme-color-info-lightest: var(--usa-color-none);
+    /* #-theme/color/info/lighter */
+    --theme-color-info-lighter: var(--usa-color-cyan-5);
+    /* #-theme/color/info/light */
+    --theme-color-info-light: var(--usa-color-cyan-20);
+    /* #-theme/color/info/medium */
+    --theme-color-info-medium: var(--usa-color-cyan-30);
+    /* #-theme/color/info/dark */
+    --theme-color-info-dark: var(--usa-color-cyan-40v);
+    /* #-theme/color/info/darker */
+    --theme-color-info-darker: var(--usa-color-cyan-60);
+    /* #-theme/color/info/darkest */
+    --theme-color-info-darkest: var(--usa-color-none);
+    /* #-theme/color/success/lightest */
+    --theme-color-success-lightest: var(--general-usa-color-none);
+    /* #-theme/color/success/lighter */
+    --theme-color-success-lighter: var(--general-usa-color-green-cool-5);
+    /* #-theme/color/success/light */
+    --theme-color-success-light: var(--general-usa-color-green-cool-20v);
+    /* #-theme/color/success/medium */
+    --theme-color-success-medium: var(--usa-color-green-cool-40v);
+    /* #-theme/color/success/dark */
+    --theme-color-success-dark: var(--usa-color-green-cool-50v);
+    /* #-theme/color/success/darker */
+    --theme-color-success-darker: var(--usa-color-green-cool-60v);
+    /* #-theme/color/success/darkest */
+    --theme-color-success-darkest: var(--general-usa-color-none);
+    /* #-theme/color/warning/lightest */
+    --theme-color-warning-lightest: var(--general-usa-color-none);
+    /* #-theme/color/warning/lighter */
+    --theme-color-warning-lighter: var(--general-usa-color-yellow-5);
+    /* #-theme/color/warning/light */
+    --theme-color-warning-light: var(--general-usa-color-yellow-10v);
+    /* #-theme/color/warning/medium */
+    --theme-color-warning-medium: var(--general-usa-color-gold-20v);
+    /* #-theme/color/warning/dark */
+    --theme-color-warning-dark: var(--usa-color-gold-30v);
+    /* #-theme/color/warning/darker */
+    --theme-color-warning-darker: var(--usa-color-gold-60v);
+    /* #-theme/color/warning/darkest */
+    --theme-color-warning-darkest: var(--general-usa-color-none);
+    /* #-theme/color/error/lightest */
+    --theme-color-error-lightest: var(--general-usa-color-none);
+    /* #-theme/color/error/lighter */
+    --theme-color-error-lighter: var(--usa-color-red-warm-10);
+    /* #-theme/color/error/light */
+    --theme-color-error-light: var(--usa-color-red-warm-30v);
+    /* #-theme/color/error/medium */
+    --theme-color-error-medium: var(--usa-color-red-warm-50v);
+    /* #-theme/color/error/dark */
+    --theme-color-error-dark: var(--usa-color-red-60v);
+    /* #-theme/color/error/darker */
+    --theme-color-error-darker: var(--general-usa-color-red-70);
+    /* #-theme/color/error/darkest */
+    --theme-color-error-darkest: var(--general-usa-color-none);
+    /* #-theme/color/emergency/medium */
+    --theme-color-emergency-medium: var(--general-usa-color-red-warm-60v);
+    /* #-theme/color/emergency/dark */
+    --theme-color-emergency-dark: var(--usa-color-red-warm-80);
+    /* #-theme/color/disabled/lightest */
+    --theme-color-disabled-lightest: var(--general-usa-color-none);
+    /* #-theme/color/disabled/lighter */
+    --theme-color-disabled-lighter: var(--usa-color-gray-20);
+    /* #-theme/color/disabled/light */
+    --theme-color-disabled-light: var(--usa-color-gray-40);
+    /* #-theme/color/disabled/medium */
+    --theme-color-disabled-medium: var(--usa-color-gray-50);
+    /* #-theme/color/disabled/dark */
+    --theme-color-disabled-dark: var(--usa-color-gray-70);
+    /* #-theme/color/disabled/darker */
+    --theme-color-disabled-darker: var(--usa-color-gray-90);
+    /* #-theme/color/disabled/darkest */
+    --theme-color-disabled-darkest: var(--general-usa-color-none);
+    /* #-theme/font-size/sans/3xs */
+    --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
+    /* #-theme/font-size/sans/2xs */
+    --theme-font-size-sans-2xs: var(--usa-font-size-sans-3);
+    /* #-theme/font-size/sans/xs */
+    --theme-font-size-sans-xs: var(--usa-font-size-sans-4);
+    /* #-theme/font-size/sans/sm */
+    --theme-font-size-sans-sm: var(--usa-font-size-sans-5);
+    /* #-theme/font-size/sans/md */
+    --theme-font-size-sans-md: var(--usa-font-size-sans-6);
+    /* #-theme/font-size/sans/lg */
+    --theme-font-size-sans-lg: var(--usa-font-size-sans-9);
+    /* #-theme/font-size/sans/xl */
+    --theme-font-size-sans-xl: var(--usa-font-size-sans-12);
+    /* #-theme/font-size/sans/2xl */
+    --theme-font-size-sans-2xl: var(--usa-font-size-sans-14);
+    /* #-theme/font-size/sans/3xl */
+    --theme-font-size-sans-3xl: var(--usa-font-size-sans-15);
+    /* #-theme/font-size/serif/3xs */
+    --theme-font-size-serif-3xs: var(--usa-font-size-serif-2);
+    /* #-theme/font-size/serif/2xs */
+    --theme-font-size-serif-2xs: var(--usa-font-size-serif-3);
+    /* #-theme/font-size/serif/xs */
+    --theme-font-size-serif-xs: var(--usa-font-size-serif-4);
+    /* #-theme/font-size/serif/sm */
+    --theme-font-size-serif-sm: var(--usa-font-size-serif-5);
+    /* #-theme/font-size/serif/md */
+    --theme-font-size-serif-md: var(--usa-font-size-serif-6);
+    /* #-theme/font-size/serif/lg */
+    --theme-font-size-serif-lg: var(--usa-font-size-serif-9);
+    /* #-theme/font-size/serif/xl */
+    --theme-font-size-serif-xl: var(--usa-font-size-serif-12);
+    /* #-theme/font-size/serif/2xl */
+    --theme-font-size-serif-2xl: var(--usa-font-size-serif-14);
+    /* #-theme/font-size/serif/3xl */
+    --theme-font-size-serif-3xl: var(--usa-font-size-serif-15);
+    /* #-theme/font-size/mono/3xs */
+    --theme-font-size-mono-3xs: var(--usa-font-size-mono-2);
+    /* #-theme/font-size/mono/2xs */
+    --theme-font-size-mono-2xs: var(--usa-font-size-mono-3);
+    /* #-theme/font-size/mono/xs */
+    --theme-font-size-mono-xs: var(--usa-font-size-mono-4);
+    /* #-theme/font-size/mono/sm */
+    --theme-font-size-mono-sm: var(--usa-font-size-mono-5);
+    /* #-theme/font-size/mono/md */
+    --theme-font-size-mono-md: var(--usa-font-size-mono-6);
+    /* #-theme/font-size/mono/lg */
+    --theme-font-size-mono-lg: var(--usa-font-size-mono-9);
+    /* #-theme/font-size/mono/xl */
+    --theme-font-size-mono-xl: var(--usa-font-size-mono-12);
+    /* #-theme/font-size/mono/2xl */
+    --theme-font-size-mono-2xl: var(--usa-font-size-mono-14);
+    /* #-theme/font-size/mono/3xl */
+    --theme-font-size-mono-3xl: var(--usa-font-size-mono-15);
+    /* #-theme/font-size/proto/3xs */
+    --theme-font-size-proto-3xs: var(--usa-font-size-proto-2);
+    /* #-theme/font-size/proto/2xs */
+    --theme-font-size-proto-2xs: var(--usa-font-size-proto-3);
+    /* #-theme/font-size/proto/xs */
+    --theme-font-size-proto-xs: var(--usa-font-size-proto-4);
+    /* #-theme/font-size/proto/sm */
+    --theme-font-size-proto-sm: var(--usa-font-size-proto-5);
+    /* #-theme/font-size/proto/md */
+    --theme-font-size-proto-md: var(--usa-font-size-proto-6);
+    /* #-theme/font-size/proto/lg */
+    --theme-font-size-proto-lg: var(--usa-font-size-proto-9);
+    /* #-theme/font-size/proto/xl */
+    --theme-font-size-proto-xl: var(--usa-font-size-proto-12);
+    /* #-theme/font-size/proto/2xl */
+    --theme-font-size-proto-2xl: var(--usa-font-size-proto-14);
+    /* #-theme/font-size/proto/3xl */
+    --theme-font-size-proto-3xl: var(--usa-font-size-proto-15);
+    /* #-theme/font-weight/thin */
+    --theme-font-weight-thin: 300;
+    /* #-theme/font-weight/light */
+    --theme-font-weight-light: 300;
+    /* #-theme/font-weight/normal */
+    --theme-font-weight-normal: 400;
+    /* #-theme/font-weight/semibold */
+    --theme-font-weight-semibold: 700;
+    /* #-theme/font-weight/bold */
+    --theme-font-weight-bold: 700;
+    /* #-theme/font-weight/heavy */
+    --theme-font-weight-heavy: 700;
+    /* #-theme/page/background-color */
+    --theme-page-background-color: var(--theme-color-ink-reverse);
+    /* #-theme/page/text-color */
+    --theme-page-text-color: var(--theme-color-base-darkest);
+    /* #-theme/page/text-color-on-dark */
+    --theme-page-text-color-on-dark: var(--general-usa-color-white);
+    /* #-theme/page/margins/breakpoint */
+    --theme-page-margins-breakpoint: var(--spacing-usa-spacing-desktop);
+    /* #-theme/page/margins/mobile-width */
+    --theme-page-margins-mobile-width: var(--spacing-usa-spacing-2);
+    /* #-theme/page/margins/width */
+    --theme-page-margins-width: var(--spacing-usa-spacing-4);
+    /* #-theme/global/focus-color */
+    --theme-global-focus-color: var(--usa-color-magenta-40v);
+    /* #-theme/global/focus-width */
+    --theme-global-focus-width: var(--usa-spacing-05);
+    /* #-theme/global/focus-style */
+    --theme-global-focus-style: solid;
+    /* @-component/accordion/background-color */
+    --component-accordion-background-color: var(--theme-body-background-color);
+    /* @-component/accordion/font-family */
+    --component-accordion-font-family: var(--usa-font-family-body);
+    /* @-component/accordion/font-size */
+    --component-accordion-font-size: var(--theme-font-size-body-sm);
+    /* @-component/accordion/border/color */
+    --component-accordion-border-color: var(--component-accordion-button-background-color);
+    /* @-component/accordion/border/width */
+    --component-accordion-border-width: var(--spacing-usa-spacing-05);
+    /* @-component/accordion/button/background-color */
+    --component-accordion-button-background-color: var(--theme-color-base-lightest);
+    /* @-component/accordion/button/text-color */
+    --component-accordion-button-text-color: var(--theme-color-ink);
+    /* @-component/accordion/button/padding-y */
+    --component-accordion-button-padding-y: var(--spacing-usa-spacing-2);
+    /* @-component/accordion/button/padding-y-thin */
+    --component-accordion-button-padding-y-thin: var(--spacing-usa-spacing-1);
+    /* @-component/accordion/details/text-color */
+    --component-accordion-details-text-color: var(--theme-color-ink);
+    /* @-component/alert/bar-width */
+    --component-alert-bar-width: var(--spacing-usa-spacing-1);
+    /* @-component/alert/font-family */
+    --component-alert-font-family: var(--usa-font-family-ui);
+    /* @-component/alert/icon-size */
+    --component-alert-icon-size: var(--spacing-usa-spacing-4);
+    /* @-component/alert/padding-x */
+    --component-alert-padding-x: var(--usa-spacing-205);
+    /* @-component/alert/padding-y */
+    --component-alert-padding-y: var(--spacing-usa-spacing-2);
+    /* @-component/alert/text-color */
+    --component-alert-text-color: var(--theme-page-text-color);
+    /* @-component/alert/link-color */
+    --component-alert-link-color: var(--component-link-color);
+    /* @-component/banner/background-color */
+    --component-banner-background-color: var(--theme-color-base-lightest);
+    /* @-component/banner/font-family */
+    --component-banner-font-family: var(--usa-font-family-sans);
+    /* @-component/banner/link-color */
+    --component-banner-link-color: var(--component-link-color);
+    /* @-component/banner/max-width */
+    --component-banner-max-width: var(--spacing-usa-spacing-desktop);
+    /* @-component/banner/font-size */
+    --component-banner-font-size: var(--usa-font-size-sans-1);
+    /* @-component/banner/details-font-size */
+    --component-banner-details-font-size: var(--usa-font-size-sans-4);
+    /* @-component/banner/_security-color */
+    --component-banner-security-color: var(--usa-color-green-40v);
+    /* @-component/banner/_domain-color */
+    --component-banner-domain-color: var(--usa-color-blue-50);
+    /* @-component/breadcrumb/background-color */
+    --component-breadcrumb-background-color: var(--usa-color-none);
+    /* @-component/breadcrumb/font-family */
+    --component-breadcrumb-font-family: var(--usa-font-family-body);
+    /* @-component/breadcrumb/font-size */
+    --component-breadcrumb-font-size: var(--theme-font-size-body-sm);
+    /* @-component/breadcrumb/link-color */
+    --component-breadcrumb-link-color: var(--component-link-color);
+    /* @-component/breadcrumb/min-width */
+    --component-breadcrumb-min-width: var(--usa-spacing-mobile-lg);
+    /* @-component/breadcrumb/padding-bottom */
+    --component-breadcrumb-padding-bottom: var(--usa-spacing-2);
+    /* @-component/breadcrumb/padding-top */
+    --component-breadcrumb-padding-top: var(--usa-spacing-2);
+    /* @-component/breadcrumb/padding-x */
+    --component-breadcrumb-padding-x: var(--usa-spacing-0);
+    /* @-component/breadcrumb/separator-color */
+    --component-breadcrumb-separator-color: var(--theme-color-base-medium);
+    /* @-component/breadcrumb/_gap */
+    --component-breadcrumb-gap: var(--usa-spacing-1);
+    /* @-component/breadcrumb/_separator-size */
+    --component-breadcrumb-separator-size: var(--usa-spacing-2);
+    /* @-component/button/padding-x */
+    --component-button-padding-x: var(--usa-spacing-205);
+    /* @-component/button/padding-y */
+    --component-button-padding-y: var(--usa-spacing-105);
+    /* @-component/button/padding */
+    --component-button-padding: medium;
+    /* @-component/button/size */
+    --component-button-size: medium;
+    /* @-component/button/radius */
+    --component-button-radius: var(--theme-border-radius-md);
+    /* @-component/button/border-width */
+    --component-button-border-width: var(--usa-spacing-2px);
+    /* @-component/button/icon-gap */
+    --component-button-icon-gap: var(--usa-spacing-1);
+    /* @-component/button/small/padding-x */
+    --component-button-small-padding-x: var(--usa-spacing-105);
+    /* @-component/button/small/padding-y */
+    --component-button-small-padding-y: var(--usa-spacing-05);
+    /* @-component/button/large/padding -x */
+    --component-button-large-padding-x: var(--usa-spacing-3);
+    /* @-component/button/large/padding-y */
+    --component-button-large-padding-y: var(--usa-spacing-2);
+    /* @-component/card/header-font-family */
+    --component-card-header-font-family: var(--usa-font-family-heading);
+    /* @-component/card/header-font-size */
+    --component-card-header-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/card/font-family */
+    --component-card-font-family: var(--usa-font-family-body);
+    /* @-component/card/font-size */
+    --component-card-font-size: var(--theme-font-size-body-sm);
+    /* @-component/card/border-color */
+    --component-card-border-color: var(--theme-color-base-lighter);
+    /* @-component/card/border-radius */
+    --component-card-border-radius: var(--theme-border-radius-lg);
+    /* @-component/card/border-width */
+    --component-card-border-width: var(--usa-spacing-2px);
+    /* @-component/card/padding-perimeter */
+    --component-card-padding-perimeter: var(--usa-spacing-3);
+    /* @-component/card/padding-y */
+    --component-card-padding-y: var(--usa-spacing-2);
+    /* @-component/card/padding-y-half */
+    --component-card-padding-y-half: var(--usa-spacing-1);
+    /* @-component/card/flag-image-width */
+    --component-card-flag-image-width: var(--usa-spacing-card-lg);
+    /* @-component/checkbox/border-radius */
+    --component-checkbox-border-radius: var(--theme-border-radius-sm);
+    /* @-component/collection/font-family */
+    --component-collection-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-family */
+    --component-collection-header-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-size */
+    --component-collection-header-font-size: var(--theme-font-size-ui-md);
+    /* @-component/collection/font-size */
+    --component-collection-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/footer/font-family */
+    --component-footer-font-family: var(--usa-font-family-body);
+    /* @-component/footer/max-width */
+    --component-footer-max-width: var(--usa-spacing-desktop);
+    /* @-component/form/font-family */
+    --component-form-font-family: var(--usa-font-family-ui);
+    /* @-component/form/font-size */
+    --component-form-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/header/font-family */
+    --component-header-font-family: var(--usa-font-family-ui);
+    /* @-component/header/logo/text-width */
+    --component-header-logo-text-width: 33px;
+    /* @-component/header/max-width */
+    --component-header-max-width: var(--usa-spacing-desktop);
+    /* @-component/header/min-width */
+    --component-header-min-width: var(--usa-spacing-desktop);
+    /* @-component/icon-list/font-family */
+    --component-icon-list-font-family: var(--usa-font-family-body);
+    /* @-component/icon-list/header-font-family */
+    --component-icon-list-header-font-family: var(--usa-font-family-heading);
+    /* @-component/identifier/background-color */
+    --component-identifier-background-color: var(--theme-color-ink);
+    /* @-component/identifier/font-family */
+    --component-identifier-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-size */
+    --component-identifier-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/identifier/identity-domain-color */
+    --component-identifier-identity-domain-color: var(--theme-color-base-light);
+    /* @-component/identifier/max-width */
+    --component-identifier-max-width: var(--usa-spacing-desktop);
+    /* @-component/identifier/primary-link-color */
+    --component-identifier-primary-link-color: var(--usa-color-white);
+    /* @-component/identifier/secondary-link-color */
+    --component-identifier-secondary-link-color: var(--theme-color-base-light);
+    /* @-component/identifier/_link-gap */
+    --component-identifier-link-gap: var(--usa-spacing-105);
+    /* @-component/identifier/_link-gap-desktop */
+    --component-identifier-link-gap-desktop: var(--usa-spacing-1);
+    /* @-component/identifier/_links-gap */
+    --component-identifier-links-gap: var(--spacing-usa-spacing-4);
+    /* @-component/identifier/_logo-height */
+    --component-identifier-logo-height: var(--usa-spacing-6);
+    /* @-component/identifier/_section-margin-y */
+    --component-identifier-section-margin-y: var(--usa-spacing-2);
+    /* @-component/identifier/_section-margin-y-small */
+    --component-identifier-section-margin-y-small: var(--usa-spacing-1);
+    /* @-component/in-page-navigation/background-color */
+    --component-in-page-navigation-background-color: var(--theme-body-background-color);
+    /* @-component/in-page-navigation/background-padding */
+    --component-in-page-navigation-background-padding: var(--usa-spacing-2);
+    /* @-component/in-page-navigation/background-radius */
+    --component-in-page-navigation-background-radius: var(--theme-border-radius-lg);
+    /* @-component/in-page-navigation/bar-color */
+    --component-in-page-navigation-bar-color: var(--theme-color-ink);
+    /* @-component/in-page-navigation/bar-width */
+    --component-in-page-navigation-bar-width: var(--usa-spacing-05);
+    /* @-component/in-page-navigation/font-family */
+    --component-in-page-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/in-page-navigation/link-color */
+    --component-in-page-navigation-link-color: var(--component-link-color);
+    /* @-component/input/min-height */
+    --component-input-min-height: var(--usa-spacing-5);
+    /* @-component/input/error-background-color */
+    --component-input-error-background-color: var(--usa-color-white);
+    /* @-component/input/border-radius */
+    --component-input-border-radius: var(--usa-radius-none);
+    /* @-component/input/background-color */
+    --component-input-background-color: var(--theme-body-background-color);
+    /* @-component/input/max-width */
+    --component-input-max-width: var(--usa-spacing-mobile-lg);
+    /* @-component/input/select-size */
+    --component-input-select-size: var(--usa-spacing-205);
+    /* @-component/input/select-border-width */
+    --component-input-select-border-width: var(--usa-spacing-2px);
+    /* @-component/input/state-border-width */
+    --component-input-state-border-width: var(--usa-spacing-05);
+    /* @-component/input/tile-border-radius */
+    --component-input-tile-border-radius: var(--theme-border-radius-md);
+    /* @-component/input/tile-border-width */
+    --component-input-tile-border-width: var(--usa-spacing-2px);
+    /* @-component/link/color */
+    --component-link-color: var(--theme-color-primary-medium);
+    /* @-component/link/hover-color */
+    --component-link-hover-color: var(--theme-color-primary-dark);
+    /* @-component/link/active-color */
+    --component-link-active-color: var(--theme-color-primary-darker);
+    /* @-component/link/visited-color */
+    --component-link-visited-color: var(--theme-color-primary-darker);
+    /* @-component/link/reverse-color */
+    --component-link-reverse-color: var(--theme-color-base-light);
+    /* @-component/link/reverse-hover-color */
+    --component-link-reverse-hover-color: var(--theme-color-base-lightest);
+    /* @-component/link/reverse-active-color */
+    --component-link-reverse-active-color: var(--usa-color-white);
+    /* @-component/megamenu/columns */
+    --component-megamenu-columns: 3px;
+    /* @-component/modal/border-radius */
+    --component-modal-border-radius: var(--theme-border-radius-lg);
+    /* @-component/modal/lg-content-max-width */
+    --component-modal-lg-content-max-width: var(--usa-spacing-tablet);
+    /* @-component/modal/lg-max-width */
+    --component-modal-lg-max-width: var(--usa-spacing-tablet-lg);
+    /* @-component/navigation/font-family */
+    --component-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/pagination/background-color */
+    --component-pagination-background-color: var(--theme-body-background-color);
+    /* @-component/pagination/button-border-radius */
+    --component-pagination-button-border-radius: var(--theme-border-radius-md);
+    /* @-component/pagination/button-border-width */
+    --component-pagination-button-border-width: var(--usa-spacing-1px);
+    /* @-component/pagination/font-family */
+    --component-pagination-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-family */
+    --component-process-list-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-size */
+    --component-process-list-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/process-list/connector/color */
+    --component-process-list-connector-color: var(--theme-color-primary-lighter);
+    /* @-component/process-list/connector/width */
+    --component-process-list-connector-width: var(--usa-spacing-1);
+    /* @-component/process-list/counter/background-color */
+    --component-process-list-counter-background-color: var(--usa-color-white);
+    /* @-component/process-list/counter/border-color */
+    --component-process-list-counter-border-color: var(--theme-color-ink);
+    /* @-component/process-list/counter/border-width */
+    --component-process-list-counter-border-width: var(--usa-spacing-05);
+    /* @-component/process-list/counter/font-family */
+    --component-process-list-counter-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/counter/font-size */
+    --component-process-list-counter-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/process-list/counter/gap-color */
+    --component-process-list-counter-gap-color: var(--usa-color-white);
+    /* @-component/process-list/counter/gap-width */
+    --component-process-list-counter-gap-width: var(--usa-spacing-05);
+    /* @-component/process-list/counter/size */
+    --component-process-list-counter-size: var(--usa-spacing-5);
+    /* @-component/process-list/counter/text-color */
+    --component-process-list-counter-text-color: var(--theme-color-ink);
+    /* @-component/process-list/heading/color */
+    --component-process-list-heading-color: var(--theme-color-ink);
+    /* @-component/process-list/heading/font-family */
+    --component-process-list-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/heading/font-size */
+    --component-process-list-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/prose/h1-font-size */
+    --component-prose-h1-font-size: var(--theme-font-size-heading-2xl);
+    /* @-component/prose/h2-font-size */
+    --component-prose-h2-font-size: var(--theme-font-size-heading-xl);
+    /* @-component/prose/h3-font-size */
+    --component-prose-h3-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/prose/h4-font-size */
+    --component-prose-h4-font-size: var(--theme-font-size-heading-sm);
+    /* @-component/prose/h5-font-size */
+    --component-prose-h5-font-size: var(--theme-font-size-heading-xs);
+    /* @-component/prose/h6-font-size */
+    --component-prose-h6-font-size: var(--theme-font-size-heading-3xs);
+    /* @-component/prose/small-font-size */
+    --component-prose-small-font-size: var(--theme-font-size-body-2xs);
+    /* @-component/prose/display-font-size */
+    --component-prose-display-font-size: var(--theme-font-size-heading-3xl);
+    /* @-component/sidenav/current-border-width */
+    --component-sidenav-current-border-width: var(--usa-spacing-05);
+    /* @-component/sidenav/font-family */
+    --component-sidenav-font-family: var(--usa-font-family-ui);
+    /* @-component/site-alert/max-width */
+    --component-site-alert-max-width: var(--usa-spacing-desktop);
+    /* @-component/step-indicator/background-color */
+    --component-step-indicator-background-color: var(--usa-color-white);
+    /* @-component/step-indicator/font-family */
+    --component-step-indicator-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/min-width */
+    --component-step-indicator-min-width: var(--usa-spacing-tablet);
+    /* @-component/step-indicator/text-pending-color */
+    --component-step-indicator-text-pending-color: var(--theme-color-base-dark);
+    /* @-component/step-indicator/counter/gap */
+    --component-step-indicator-counter-gap: var(--usa-spacing-05);
+    /* @-component/step-indicator/counter/border-width */
+    --component-step-indicator-counter-border-width: var(--usa-spacing-05);
+    /* @-component/step-indicator/heading/color */
+    --component-step-indicator-heading-color: var(--theme-color-ink);
+    /* @-component/step-indicator/heading/font-family */
+    --component-step-indicator-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-size */
+    --component-step-indicator-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/step-indicator/heading/font-size-small */
+    --component-step-indicator-heading-font-size-small: var(--theme-font-size-ui-md);
+    /* @-component/step-indicator/label/font-size */
+    --component-step-indicator-label-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/step-indicator/segment/color-pending */
+    --component-step-indicator-segment-color-pending: var(--usa-color-gray-40);
+    /* @-component/step-indicator/segment/color-complete */
+    --component-step-indicator-segment-color-complete: var(--theme-color-primary-darker);
+    /* @-component/step-indicator/segment/color-current */
+    --component-step-indicator-segment-color-current: var(--theme-color-primary-medium);
+    /* @-component/step-indicator/segment/gap */
+    --component-step-indicator-segment-gap: var(--usa-spacing-2px);
+    /* @-component/step-indicator/segment/height */
+    --component-step-indicator-segment-height: var(--usa-spacing-1);
+    /* @-component/summary-box/border-color */
+    --component-summary-box-border-color: var(--theme-color-info-medium);
+    /* @-component/summary-box/background-color */
+    --component-summary-box-background-color: var(--theme-color-info-lighter);
+    /* @-component/summary-box/border-width */
+    --component-summary-box-border-width: var(--usa-spacing-1px);
+    /* @-component/summary-box/border-radius */
+    --component-summary-box-border-radius: var(--theme-border-radius-md);
+    /* @-component/summary-box/font-family */
+    --component-summary-box-font-family: var(--usa-font-family-ui);
+    /* @-component/summary-box/link-color */
+    --component-summary-box-link-color: var(--component-link-color);
+    /* @-component/summary-box/text-color */
+    --component-summary-box-text-color: var(--theme-body-text-color);
+    /* @-component/tooltip/background-color */
+    --component-tooltip-background-color: var(--theme-color-ink);
+    /* @-component/tooltip/font-color */
+    --component-tooltip-font-color: var(--theme-color-base-lightest);
+    /* @-component/tooltip/font-size */
+    --component-tooltip-font-size: var(--theme-font-size-ui-xs);
+    /* @-component/table/background-color */
+    --component-table-background-color: var(--theme-body-background-color);
+    /* @-component/table/border-color */
+    --component-table-border-color: var(--theme-color-ink);
+    /* @-component/table/header-background-color */
+    --component-table-header-background-color: var(--theme-color-base-lighter);
+    /* @-component/table/header-text-color */
+    --component-table-header-text-color: var(--theme-color-ink);
+    /* @-component/table/sorted-background-color */
+    --component-table-sorted-background-color: var(--theme-color-accent-cool-lighter);
+    /* @-component/table/sorted-header-background-color */
+    --component-table-sorted-header-background-color: var(--theme-color-accent-cool-light);
+    /* @-component/table/sorted-icon-color */
+    --component-table-sorted-icon-color: var(--theme-color-ink);
+    /* @-component/table/sorted-stripe-background-color */
+    --component-table-sorted-stripe-background-color: var(--usa-color-blue-cool-10v);
+    /* @-component/table/stripe-background-color */
+    --component-table-stripe-background-color: var(--theme-color-base-lightest);
+    /* @-component/table/stripe-text-color */
+    --component-table-stripe-text-color: var(--theme-color-ink);
+    /* @-component/table/text-color */
+    --component-table-text-color: var(--theme-color-ink);
+    /* @-component/table/unsorted-icon-color */
+    --component-table-unsorted-icon-color: var(--theme-color-base-medium);
+}

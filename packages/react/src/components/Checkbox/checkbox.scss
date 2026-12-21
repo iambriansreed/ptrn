@@ -1,0 +1,89 @@
+[data-ptrn='checkbox'] {
+    display: block;
+    position: relative;
+    width: var(--usa-spacing-3);
+    aspect-ratio: 1/1;
+    padding: var(--usa-spacing-2px);
+
+    input[type='checkbox'] {
+        position: absolute;
+        opacity: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+
+    span {
+        --stroke: var(--theme-color-base-medium);
+        --inner: none;
+        --background: none;
+        --color: var(--usa-color-white);
+
+        display: flex;
+        width: 20px;
+        aspect-ratio: 1/1;
+        cursor: pointer;
+        border-radius: var(--usa-spacing-2px);
+        border: var(--usa-spacing-2px) solid var(--stroke);
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        background: var(--background);
+
+        svg[data-checked] {
+            width: 14px;
+        }
+
+        svg[data-indeterminate] {
+            width: 12px;
+        }
+
+        color: var(--color);
+    }
+
+    input[type='checkbox']:not(:checked, :indeterminate, [disabled], [readOnly]) {
+        &:hover + span {
+            background-color: var(--usa-color-black-transparent-10);
+        }
+
+        &:active + span {
+            background-color: var(--usa-color-black-transparent-20);
+        }
+    }
+
+    input[type='checkbox']:checked + span,
+    input[type='checkbox']:indeterminate + span {
+        --stroke: var(--theme-color-primary-medium);
+        --background: var(--theme-color-primary-medium);
+    }
+
+    input[type='checkbox'][disabled],
+    input[type='checkbox'][readOnly] {
+        cursor: not-allowed;
+
+        & + span {
+            --stroke: var(--theme-color-disabled-light);
+        }
+
+        &:is(:checked, :indeterminate) + span {
+            --stroke: transparent;
+            --background: var(--usa-color-black-transparent-10);
+            --color: var(--theme-color-disabled-dark);
+        }
+    }
+
+    input[type='checkbox'][aria-invalid]:not([disabled], [readOnly]) {
+        &:checked + span,
+        &:indeterminate + span {
+            --background: var(--theme-color-error-medium);
+        }
+
+        & + span {
+            --stroke: var(--theme-color-error-medium);
+        }
+    }
+}

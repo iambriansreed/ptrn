@@ -1,0 +1,106 @@
+[data-ptrn='calendar'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);
+    width: 360px;
+    max-width: 100%;
+    color: var(--theme-body-text-color);
+    gap: var(--usa-spacing-05);
+    background: var(--theme-body-background-color);
+    border-radius: var(--theme-border-radius-lg);
+    padding: var(--usa-spacing-1);
+
+    [data-header] {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+
+        [data-title] {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            [data-ptrn='button'] {
+                font: inherit;
+
+                &[data-month],
+                &[data-year] {
+                    padding: 0;
+                    min-width: var(--usa-spacing-6);
+                }
+            }
+        }
+
+        [data-ptrn='button'] {
+            border-radius: var(--theme-border-radius-md);
+        }
+    }
+
+    table {
+        display: flex;
+        flex-direction: column;
+
+        tr {
+            display: contents;
+        }
+
+        td,
+        th {
+            height: var(--usa-spacing-6);
+            line-height: var(--usa-spacing-6);
+            text-align: center;
+            border-radius: var(--theme-border-radius-md);
+            font-weight: inherit;
+        }
+
+        thead {
+            display: grid;
+            grid-template-columns: repeat(7, calc(100% / 7));
+            text-align: center;
+
+            th {
+                color: var(--theme-color-base-dark);
+            }
+        }
+
+        tbody {
+            display: grid;
+            grid-template-columns: repeat(7, calc(100% / 7));
+
+            [data-non-month-day] {
+                color: var(--theme-color-base-dark);
+            }
+
+            td {
+                &:hover,
+                &:focus-visible {
+                    cursor: pointer;
+                    outline: var(--usa-spacing-2px) solid var(--theme-global-focus-color);
+                    outline-offset: calc(-1 * var(--usa-spacing-2px));
+                }
+
+                &[data-in-range] {
+                    background: var(--theme-color-primary-lighter);
+                    color: var(--theme-color-ink);
+                }
+
+                &[data-selected] {
+                    background: var(--theme-color-primary-medium);
+                    color: var(--usa-color-white);
+                    outline-offset: var(--usa-spacing-2px);
+                }
+
+                &[data-disabled] {
+                    cursor: not-allowed;
+                    color: var(--theme-color-base-light);
+                    text-decoration: line-through;
+                    background: none;
+                }
+            }
+        }
+    }
+}

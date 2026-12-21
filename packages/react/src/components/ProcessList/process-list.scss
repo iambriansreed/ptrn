@@ -1,0 +1,107 @@
+// The USWDS process list (usa-process-list): numbered circles on a line that runs down the left of the steps. The last
+// step's line is transparent, so the line ends at the last circle.
+
+[data-ptrn='process-list'] {
+    --process-list-counter-size: var(--usa-spacing-5);
+    --process-list-connector-width: var(--usa-spacing-1);
+    --process-list-counter-border: var(--usa-spacing-05);
+    --process-list-counter-gap: var(--usa-spacing-05);
+    --process-list-connector-color: var(--theme-color-primary-lighter);
+    --process-list-heading-size: var(--theme-font-size-sans-lg);
+    --process-list-text-size: var(--theme-font-size-sans-sm);
+    --process-list-item-space: var(--usa-spacing-4);
+
+    position: relative;
+    margin: 0;
+    padding: var(--usa-spacing-205) 0 0
+        calc(var(--process-list-counter-size) / 2 - var(--process-list-connector-width) / 2);
+    color: var(--theme-color-ink);
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--process-list-text-size);
+    line-height: 1.5;
+    list-style: none;
+    counter-reset: process-list;
+
+    &[data-size='large'] {
+        --process-list-heading-size: var(--theme-font-size-sans-xl);
+        --process-list-text-size: var(--theme-font-size-sans-lg);
+    }
+
+    [data-process-list-item] {
+        max-width: 68ex;
+        margin: 0;
+        padding: 0 0 var(--process-list-item-space)
+            calc((var(--process-list-counter-size) / 2 - var(--usa-spacing-05)) * 2);
+        border-left: var(--process-list-connector-width) solid var(--process-list-connector-color);
+        counter-increment: process-list;
+
+        &:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+
+        &::before {
+            position: absolute;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: var(--process-list-counter-size);
+            height: var(--process-list-counter-size);
+            margin-top: -0.4rem;
+            border: var(--process-list-counter-border) solid var(--theme-color-ink);
+            border-radius: 50%;
+            background-color: var(--theme-body-background-color);
+            box-shadow: 0 0 0 var(--process-list-counter-gap) var(--theme-body-background-color);
+            color: var(--theme-color-ink);
+            content: counter(process-list, decimal);
+            font-family: var(--usa-font-family-ui);
+            font-size: var(--theme-font-size-sans-lg);
+            font-weight: 700;
+            line-height: 1;
+        }
+    }
+
+    [data-process-list-heading] {
+        margin: 0;
+        color: var(--theme-color-ink);
+        font-family: var(--usa-font-family-ui);
+        font-size: var(--process-list-heading-size);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    [data-process-list-content] {
+        margin-top: var(--usa-spacing-05);
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            list-style-type: disc;
+
+            li {
+                margin-bottom: var(--usa-spacing-05);
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    &[data-size='large'] [data-process-list-heading] {
+        line-height: 1;
+    }
+
+    &[data-size='large'] [data-process-list-content] {
+        margin-top: var(--usa-spacing-1);
+        font-weight: 300;
+    }
+}

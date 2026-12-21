@@ -1,0 +1,52 @@
+
+# Dependencies
+node_modules/
+
+# Build output (each package also ignores its own generated files)
+dist/
+*.tgz
+packages/react/types.json
+packages/mcp/data/
+docs/src/meta/*
+!docs/src/meta/README.md
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Logs and scratch
+*.log
+tmp/
+
+# Editors and OS
+*.swp
+
+# Local-only files
+
+# License files copied into each package by scripts/copy-license.mjs while packing
+packages/*/LICENSE
+packages/*/NOTICE.md
+
+# DESIGN.md and catalog.json, rendered from the MCP catalog by packages/mcp/scripts while @ptrn/react packs
+packages/react/DESIGN.md
+packages/react/catalog.json
+
+# Ignore all dotfiles and dot folders
+.*
+
+# Dotfiles and dot folders the repo tracks
+!.changeset
+!.github
+!.husky
+!.railway
+!.scripts
+!.editorconfig
+!.gitignore
+!.nvmrc
+!.prettierignore
+!.prettierrc
+!.stylelintignore
+!.stylelintrc.json

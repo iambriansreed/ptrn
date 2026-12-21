@@ -1,0 +1,14 @@
+$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+allowCompoundWords: true
+dictionaryDefinitions:
+    - name: dictionary
+      path: './cspell-dictionary.txt'
+      addWords: true
+dictionaries:
+    - dictionary
+ignorePaths:
+    - '**/node_modules/**'
+    - '**/dist/**'
+    - '**/dist-ssr/**'
+    - package-lock.json

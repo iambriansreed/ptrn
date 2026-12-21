@@ -1,0 +1,58 @@
+@use '../../styles/reset';
+@use '../../styles/internal-button';
+@use '../../styles/list-item';
+@use '../../styles/menu-surface' as menu;
+@use '../../styles/menu-button';
+
+// The rules of packages/react/src/components/MenuLanguage/menu-language.scss, on the React Button, Menu and ListItem
+// this element draws in its shadow root.
+
+:host {
+    display: inline-block;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[data-toggle] {
+    @include internal-button.button;
+}
+
+@include menu-button.trigger;
+
+[role='menu'] {
+    @include menu.menu-popover;
+
+    // Menu's default 332px width, as in React, within the range the React rule sets.
+    min-width: var(--usa-spacing-card);
+    max-width: min(var(--usa-spacing-mobile), 100vw);
+
+    [data-list-item] {
+        @include list-item.list-item;
+
+        font: inherit;
+        cursor: pointer;
+    }
+
+    // Every row keeps the check's width, so the names line up whichever language is current.
+    [data-check-space] {
+        display: block;
+        width: var(--usa-spacing-3);
+    }
+
+    [data-leading] svg {
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+    }
+
+    [aria-checked='true'] [data-text] {
+        font-weight: 700;
+    }
+
+    // base-dark, not base-medium: on the highlighted row base-medium falls under 4.5:1.
+    [data-description] {
+        color: var(--theme-color-base-dark);
+        font-size: var(--usa-font-size-sans-3);
+    }
+}

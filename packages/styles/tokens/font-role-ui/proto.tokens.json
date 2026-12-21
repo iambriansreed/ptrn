@@ -1,0 +1,297 @@
+{
+    "font-role-ui": {
+        "usa": {
+            "font-family": {
+                "ui": {
+                    "$value": "{font-type-proto.usa.font-family.proto}",
+                    "$extensions": {
+                        "ptrn": {
+                            "css": "--usa-font-family-ui",
+                            "figma": "!-usa/font-family/ui"
+                        }
+                    }
+                }
+            },
+            "font-size": {
+                "ui": {
+                    "1": {
+                        "$value": "{font-type-proto.usa.font-size.proto.1}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-1",
+                                "figma": "!-usa/font-size/ui/1"
+                            }
+                        }
+                    },
+                    "2": {
+                        "$value": "{font-type-proto.usa.font-size.proto.2}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-2",
+                                "figma": "!-usa/font-size/ui/2"
+                            }
+                        }
+                    },
+                    "3": {
+                        "$value": "{font-type-proto.usa.font-size.proto.3}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-3",
+                                "figma": "!-usa/font-size/ui/3"
+                            }
+                        }
+                    },
+                    "4": {
+                        "$value": "{font-type-proto.usa.font-size.proto.4}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-4",
+                                "figma": "!-usa/font-size/ui/4"
+                            }
+                        }
+                    },
+                    "5": {
+                        "$value": "{font-type-proto.usa.font-size.proto.5}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-5",
+                                "figma": "!-usa/font-size/ui/5"
+                            }
+                        }
+                    },
+                    "6": {
+                        "$value": "{font-type-proto.usa.font-size.proto.6}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-6",
+                                "figma": "!-usa/font-size/ui/6"
+                            }
+                        }
+                    },
+                    "7": {
+                        "$value": "{font-type-proto.usa.font-size.proto.7}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-7",
+                                "figma": "!-usa/font-size/ui/7"
+                            }
+                        }
+                    },
+                    "8": {
+                        "$value": "{font-type-proto.usa.font-size.proto.8}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-8",
+                                "figma": "!-usa/font-size/ui/8"
+                            }
+                        }
+                    },
+                    "9": {
+                        "$value": "{font-type-proto.usa.font-size.proto.9}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-9",
+                                "figma": "!-usa/font-size/ui/9"
+                            }
+                        }
+                    },
+                    "10": {
+                        "$value": "{font-type-proto.usa.font-size.proto.10}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-10",
+                                "figma": "!-usa/font-size/ui/10"
+                            }
+                        }
+                    },
+                    "11": {
+                        "$value": "{font-type-proto.usa.font-size.proto.11}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-11",
+                                "figma": "!-usa/font-size/ui/11"
+                            }
+                        }
+                    },
+                    "12": {
+                        "$value": "{font-type-proto.usa.font-size.proto.12}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-12",
+                                "figma": "!-usa/font-size/ui/12"
+                            }
+                        }
+                    },
+                    "13": {
+                        "$value": "{font-type-proto.usa.font-size.proto.13}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-13",
+                                "figma": "!-usa/font-size/ui/13"
+                            }
+                        }
+                    },
+                    "14": {
+                        "$value": "{font-type-proto.usa.font-size.proto.14}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-14",
+                                "figma": "!-usa/font-size/ui/14"
+                            }
+                        }
+                    },
+                    "15": {
+                        "$value": "{font-type-proto.usa.font-size.proto.15}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-15",
+                                "figma": "!-usa/font-size/ui/15"
+                            }
+                        }
+                    },
+                    "16": {
+                        "$value": "{font-type-proto.usa.font-size.proto.16}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-16",
+                                "figma": "!-usa/font-size/ui/16"
+                            }
+                        }
+                    },
+                    "17": {
+                        "$value": "{font-type-proto.usa.font-size.proto.17}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-17",
+                                "figma": "!-usa/font-size/ui/17"
+                            }
+                        }
+                    },
+                    "18": {
+                        "$value": "{font-type-proto.usa.font-size.proto.18}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-18",
+                                "figma": "!-usa/font-size/ui/18"
+                            }
+                        }
+                    },
+                    "19": {
+                        "$value": "{font-type-proto.usa.font-size.proto.19}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-19",
+                                "figma": "!-usa/font-size/ui/19"
+                            }
+                        }
+                    },
+                    "20": {
+                        "$value": "{font-type-proto.usa.font-size.proto.20}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-20",
+                                "figma": "!-usa/font-size/ui/20"
+                            }
+                        }
+                    },
+                    "micro": {
+                        "$value": "{font-type-proto.usa.font-size.proto.micro}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-ui-micro",
+                                "figma": "!-usa/font-size/ui/micro"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "theme": {
+            "font-size": {
+                "ui": {
+                    "3xs": {
+                        "$value": "{uswds-theme.theme.font-size.proto.3xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-3xs",
+                                "figma": "#-theme/font-size/ui/3xs"
+                            }
+                        }
+                    },
+                    "2xs": {
+                        "$value": "{uswds-theme.theme.font-size.proto.2xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-2xs",
+                                "figma": "#-theme/font-size/ui/2xs"
+                            }
+                        }
+                    },
+                    "xs": {
+                        "$value": "{uswds-theme.theme.font-size.proto.xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-xs",
+                                "figma": "#-theme/font-size/ui/xs"
+                            }
+                        }
+                    },
+                    "sm": {
+                        "$value": "{uswds-theme.theme.font-size.proto.sm}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-sm",
+                                "figma": "#-theme/font-size/ui/sm"
+                            }
+                        }
+                    },
+                    "md": {
+                        "$value": "{uswds-theme.theme.font-size.proto.md}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-md",
+                                "figma": "#-theme/font-size/ui/md"
+                            }
+                        }
+                    },
+                    "lg": {
+                        "$value": "{uswds-theme.theme.font-size.proto.lg}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-lg",
+                                "figma": "#-theme/font-size/ui/lg"
+                            }
+                        }
+                    },
+                    "xl": {
+                        "$value": "{uswds-theme.theme.font-size.proto.xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-xl",
+                                "figma": "#-theme/font-size/ui/xl"
+                            }
+                        }
+                    },
+                    "2xl": {
+                        "$value": "{uswds-theme.theme.font-size.proto.2xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-2xl",
+                                "figma": "#-theme/font-size/ui/2xl"
+                            }
+                        }
+                    },
+                    "3xl": {
+                        "$value": "{uswds-theme.theme.font-size.proto.3xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-ui-3xl",
+                                "figma": "#-theme/font-size/ui/3xl"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

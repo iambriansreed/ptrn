@@ -1,0 +1,231 @@
+// Editorial typography for the docs: the setting of the site's own words, loaded after root.scss. Body text gets a
+// little more leading, section headings step down clearly from the page title, inline code sits on a tint, and markdown
+// tables and quotes get a printed setting. The page titles themselves (the serif), the side navigation's labels and the
+// footer are set in root.scss; the home page in home/home.scss and docs/welcome.scss.
+
+// None of this reaches a component demo. Demos show what ptrn ships, and the visual baselines hold them to it, so
+// every selector here stops at the demo boxes ($demo), and the body of a component page (its article) keeps the line
+// heights of root.scss.
+
+$demo: '[data-example-render], [data-preview], [data-option-render], [data-code-editor], [data-type-props]';
+
+// Prose the docs wrote (a markdown page, a component's description), not prose shown as an example.
+$prose: '[data-page] [data-prose]:not(:is(#{$demo}, article) *, #{$demo})';
+
+:root {
+    --docs-font-display: var(--usa-font-family-serif);
+    --docs-leading: 1.625;
+}
+
+// A label: small, capitalized and letterspaced, in the quieter text color.
+@mixin label {
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--usa-font-size-sans-1);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--theme-color-base-dark);
+}
+
+// Section headings: a clear step down from the title, so the title is the only large thing on the page.
+:is(#{$prose}) > h2,
+[data-page] [data-flow]:not(article, article *) > h2,
+[data-page][data-flow] > h2:not(:first-child) {
+    font-size: var(--usa-font-size-sans-11);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+}
+
+:is(#{$prose}) > h3,
+[data-page] [data-flow]:not(article, article *) > h3,
+[data-page][data-flow] > h3:not(:first-child) {
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.3;
+    letter-spacing: -0.006em;
+}
+
+:is(#{$prose}) > h4 {
+    font-size: var(--usa-font-size-sans-5);
+    line-height: 1.4;
+}
+
+:is(#{$prose}) > :is(h5, h6) {
+    @include label;
+}
+
+:is(#{$prose}) > * + h3 {
+    margin-top: var(--usa-spacing-5);
+}
+
+:is(#{$prose}) > :is(h2, h3, h4) + * {
+    margin-top: var(--usa-spacing-2);
+}
+
+// Body text
+:is(#{$prose}) > :is(p, ul, ol, dl, blockquote),
+[data-page][data-flow] > p,
+[data-page] [data-flow]:not(article, article *) > p {
+    line-height: var(--docs-leading);
+}
+
+:is(#{$prose}) > :is(ul, ol) {
+    li {
+        margin-bottom: 0.4em;
+    }
+
+    li::marker {
+        color: var(--theme-color-base-dark);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+:is(#{$prose}) a:not([data-ptrn]) {
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+}
+
+// Code in a sentence: a size down so the mono sits at the sans's x-height, on a tint so it reads as a literal.
+:is(#{$prose}) :is(p, li, td, dd) > code,
+:is(#{$prose}) :is(p, li, td, dd) > :is(a, strong, em) > code,
+[data-page][data-flow] > p > code,
+[data-page] [data-flow]:not(article, article *) > p > code {
+    font-family: var(--usa-font-family-mono);
+    padding: 0.1em 0.35em;
+    border-radius: var(--theme-border-radius-sm);
+    background: var(--docs-surface);
+    font-size: 0.875em;
+    font-variant-ligatures: none;
+}
+
+:is(#{$prose}) > [data-syntax] pre code.hljs {
+    line-height: 1.65;
+}
+
+:is(#{$prose}) > blockquote {
+    padding-left: var(--usa-spacing-3);
+    border-left: 2px solid var(--theme-body-text-color);
+    font-family: var(--docs-font-display);
+    font-size: var(--usa-font-size-sans-7);
+    font-style: italic;
+    line-height: 1.55;
+}
+
+// An aside a reader opens when they want the reason (`<details>` in a markdown page): a quiet card whose summary is
+// the row to click, with a chevron that turns when it opens. Its blocks sit inside the details, out of reach of
+// prose.css's spacing for the page's own blocks, so they are spaced here.
+:is(#{$prose}) > details {
+    margin: var(--usa-spacing-3) 0;
+    border: var(--usa-spacing-1px) solid var(--docs-hairline);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--docs-surface);
+
+    > summary {
+        // Block, not flex: the summary's words and code are separate nodes, and a flex gap would space them apart.
+        display: block;
+        padding: var(--usa-spacing-105) var(--usa-spacing-2);
+        border-radius: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 0.45em;
+            height: 0.45em;
+            margin: 0 0.6em 0.15em 0.1em;
+            vertical-align: middle;
+            border-right: 2px solid currentcolor;
+            border-bottom: 2px solid currentcolor;
+            transform: rotate(-45deg);
+            transition: transform var(--docs-motion-fast) var(--docs-motion-ease);
+        }
+
+        > code {
+            font-family: var(--usa-font-family-mono);
+            font-size: 0.875em;
+            font-variant-ligatures: none;
+        }
+    }
+
+    &[open] > summary {
+        border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
+        border-radius: var(--theme-border-radius-md) var(--theme-border-radius-md) 0 0;
+
+        &::before {
+            transform: rotate(45deg);
+        }
+    }
+
+    > :not(summary) {
+        margin: var(--usa-spacing-2) var(--usa-spacing-2) 0;
+        line-height: var(--docs-leading);
+    }
+
+    > :last-child {
+        margin-bottom: var(--usa-spacing-2);
+    }
+
+    > :is(ul, ol) {
+        padding-left: var(--usa-spacing-3);
+
+        li + li {
+            margin-top: 0.4em;
+        }
+    }
+
+    // Inside the card, inline code sits on the page color, since the card already has the tint.
+    :is(p, li) > code {
+        background: var(--theme-page-background-color);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(#{$prose}) > details > summary::before {
+        transition: none;
+    }
+}
+
+// Tables in a markdown page: rules between rows only, labels for column heads, and figures that line up.
+:is(#{$prose}) > table {
+    margin: var(--usa-spacing-4) 0;
+    font-size: var(--usa-font-size-sans-4);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+
+    :is(th, td) {
+        padding: var(--usa-spacing-105) var(--usa-spacing-4) var(--usa-spacing-105) 0;
+        border-width: 0 0 1px;
+        border-color: var(--theme-color-base-lighter);
+        background: none;
+        color: inherit;
+    }
+
+    :is(th, td):last-child {
+        padding-right: 0;
+    }
+
+    thead th {
+        @include label;
+
+        padding-top: 0;
+        padding-bottom: var(--usa-spacing-1);
+        border-bottom: 2px solid var(--theme-body-text-color);
+        background: none;
+        vertical-align: bottom;
+    }
+
+    tbody td:first-child {
+        font-weight: 600;
+    }
+}
+
+[data-nav-contents] nav a {
+    font-size: var(--usa-font-size-sans-3);
+    line-height: 1.4;
+}

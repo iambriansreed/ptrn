@@ -1,0 +1,27 @@
+@use 'internal-button';
+
+// The button of @ptrn/react's MenuButton and MenuLanguage (`[data-menu-trigger]` from src/utils/menu-button.ts): a
+// Button whose arrow turns over while the menu is open, and still under prefers-reduced-motion.
+@mixin trigger {
+    [data-menu-trigger] {
+        @include internal-button.button;
+
+        &[data-width='fill'] {
+            width: 100%;
+        }
+
+        [data-menu-button-arrow] svg {
+            transition: transform 0.15s ease-in-out;
+        }
+
+        &[data-open] [data-menu-button-arrow] svg {
+            transform: rotate(180deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-menu-button-arrow] svg {
+                transition: none;
+            }
+        }
+    }
+}

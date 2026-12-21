@@ -1,0 +1,16 @@
+[data-ptrn='chip-group'] {
+    display: flex;
+    gap: var(--usa-spacing-1);
+    width: 100%;
+    flex-flow: row wrap;
+    padding-bottom: var(--usa-spacing-05);
+
+    &:empty {
+        display: none;
+    }
+
+    &[data-scroll] {
+        overflow: auto;
+        flex-wrap: nowrap;
+    }
+}

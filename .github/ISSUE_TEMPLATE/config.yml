@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Documentation
+      url: https://ptrn.iambrian.com
+      about: Component docs, tokens, icons and getting-started guides.

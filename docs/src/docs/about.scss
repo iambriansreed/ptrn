@@ -1,0 +1,716 @@
+// The About page's figures: drawn in HTML with USWDS tokens rather than images, so a theme or the dark mode repaints
+// them, and a screen reader reads them as the lists they are. Labels use the home page's mono capitals; plates are
+// hairline boxes, never filled cards.
+
+[data-page][data-about] {
+    --about-hairline: var(--theme-color-base-lighter);
+    --about-muted: var(--theme-color-base-dark);
+    --about-ink: var(--theme-body-text-color);
+    --about-label-font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+    --about-paper: var(--theme-body-background-color);
+    --about-accent: var(--theme-color-primary-dark);
+}
+
+// Text a screen reader reads that the drawing already shows.
+@mixin sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@mixin label {
+    margin: 0;
+    font: var(--about-label-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--about-muted);
+}
+
+[data-about-figure] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-105);
+    margin: var(--usa-spacing-6) 0 var(--usa-spacing-8);
+    container-type: inline-size;
+
+    figcaption {
+        @include label;
+    }
+
+    [data-about-figure-number] {
+        margin-right: var(--usa-spacing-1);
+        color: var(--about-ink);
+    }
+
+    ul,
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    code {
+        font: 400 var(--usa-font-size-mono-3) / 1.5 var(--usa-font-family-mono);
+        overflow-wrap: anywhere;
+    }
+}
+
+[data-about-label] {
+    @include label;
+}
+
+[data-about-sr] {
+    @include sr-only;
+}
+
+// Fig. 1: the diff a reviewer reads. Each guessed line is struck and pinned with a numbered note, the line that
+// replaces it follows, and validate_code stamps the result.
+[data-about-diff] {
+    border: var(--usa-spacing-1px) solid var(--about-ink);
+    border-radius: var(--theme-border-radius-md);
+    overflow: hidden;
+}
+
+[data-about-diff-head] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--usa-spacing-1) var(--usa-spacing-2);
+    padding: var(--usa-spacing-105) var(--usa-spacing-2);
+    border-bottom: var(--usa-spacing-1px) solid var(--about-ink);
+    font: var(--about-label-font);
+    letter-spacing: 0.04em;
+}
+
+[data-about-diff-dots] {
+    display: flex;
+    gap: var(--usa-spacing-05);
+
+    i {
+        width: var(--usa-spacing-1);
+        height: var(--usa-spacing-1);
+        border: var(--usa-spacing-1px) solid var(--about-muted);
+        border-radius: 50%;
+    }
+}
+
+[data-about-diff-file] {
+    font-weight: 700;
+}
+
+[data-about-diff-prompt] {
+    margin-left: auto;
+    color: var(--about-muted);
+}
+
+[data-about-diff-pairs] li + li {
+    border-top: var(--usa-spacing-1px) solid var(--about-hairline);
+}
+
+[data-about-diff-line] {
+    display: grid;
+    grid-template-columns: var(--usa-spacing-4) minmax(0, 1fr);
+    gap: var(--usa-spacing-05) var(--usa-spacing-1);
+    padding: var(--usa-spacing-1) var(--usa-spacing-2) var(--usa-spacing-1) 0;
+
+    code {
+        align-self: center;
+    }
+}
+
+[data-about-diff-sign] {
+    justify-self: center;
+    font: 700 var(--usa-font-size-mono-3) / 1.5 var(--usa-font-family-mono);
+}
+
+[data-about-diff-note] {
+    grid-column: 2;
+    display: flex;
+    align-items: baseline;
+    gap: var(--usa-spacing-1);
+    color: var(--about-muted);
+    font: 400 var(--usa-font-size-sans-3) / 1.45 var(--usa-font-family-body);
+}
+
+[data-about-diff-line='guessed'] {
+    background: color-mix(in srgb, var(--theme-color-error-lighter) 45%, transparent);
+
+    [data-about-diff-sign] {
+        color: var(--theme-color-error-dark);
+    }
+
+    code {
+        text-decoration: line-through var(--usa-spacing-2px) var(--theme-color-error-dark);
+    }
+}
+
+[data-about-diff-line='looked-up'] {
+    background: color-mix(in srgb, var(--theme-color-success-lighter) 40%, transparent);
+
+    // The darker green: the lighter one falls short of 4.5:1 on the tint.
+    [data-about-diff-sign],
+    [data-about-diff-note] {
+        color: var(--theme-color-success-darker);
+    }
+
+    [data-about-diff-note] {
+        // Lines the note up with the guessed note's text, past its pin.
+        padding-left: calc(var(--usa-spacing-205) + var(--usa-spacing-1));
+    }
+}
+
+// The proofreader's pin: a numbered ring beside each mistake.
+[data-about-diff-pin] {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--usa-spacing-205);
+    height: var(--usa-spacing-205);
+    border: var(--usa-spacing-2px) solid var(--theme-color-error-dark);
+    border-radius: 50%;
+    color: var(--theme-color-error-dark);
+    font: 700 var(--usa-font-size-mono-1) / 1 var(--usa-font-family-mono);
+    translate: 0 0.15em;
+}
+
+[data-about-diff-foot] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--usa-spacing-2);
+    margin: 0;
+    padding: var(--usa-spacing-205) var(--usa-spacing-2);
+    border-top: var(--usa-spacing-1px) solid var(--about-ink);
+}
+
+[data-about-stamp] {
+    padding: var(--usa-spacing-05) var(--usa-spacing-105);
+    border: var(--usa-spacing-2px) solid var(--theme-color-success-dark);
+    border-radius: var(--theme-border-radius-sm);
+    color: var(--theme-color-success-dark);
+    font: 700 var(--usa-font-size-mono-3) / 1.3 var(--usa-font-family-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    rotate: -4deg;
+}
+
+// Fig. 2: two sources wired into the build, and the build wired out to everything generated. Wide, it reads left to
+// right with drawn wires; narrow, it hangs down a single stem. Every output carries a square for component code and a
+// circle for tokens, filled where that source feeds it, so the drawing never has to be hovered to be read.
+@mixin feed-mark($shape) {
+    display: inline-block;
+    flex: none;
+    width: var(--usa-spacing-105);
+    height: var(--usa-spacing-105);
+    border: var(--usa-spacing-2px) solid currentcolor;
+
+    @if $shape == circle {
+        border-radius: 50%;
+    }
+}
+
+[data-about-flow] {
+    --about-wire: var(--theme-color-base-light);
+    --about-stem: var(--usa-spacing-4);
+
+    display: flex;
+    flex-direction: column;
+
+    ul {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+[data-about-sources] ul {
+    gap: var(--usa-spacing-105);
+    margin-top: var(--usa-spacing-1);
+}
+
+[data-about-source] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-05);
+    padding: var(--usa-spacing-2) var(--usa-spacing-205);
+    border: var(--usa-spacing-1px) solid var(--about-ink);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--about-paper);
+    transition: border-color var(--docs-motion-base) var(--docs-motion-ease);
+
+    strong {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+        font: 600 var(--usa-font-size-sans-5) / 1.3 var(--usa-font-family-ui);
+
+        &::before {
+            content: '';
+
+            @include feed-mark(square);
+
+            background: currentcolor;
+        }
+    }
+
+    > span {
+        color: var(--about-muted);
+        font: 400 var(--usa-font-size-sans-3) / 1.5 var(--usa-font-family-body);
+    }
+}
+
+[data-about-source='tokens'] strong::before {
+    border-radius: 50%;
+}
+
+// A few lines of the real thing, set like a printer's specimen.
+[data-about-sample] {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--usa-spacing-1);
+    padding-top: var(--usa-spacing-1);
+    border-top: var(--usa-spacing-1px) dashed var(--about-hairline);
+    color: var(--about-muted);
+
+    [data-about-figure] & {
+        font-size: var(--usa-font-size-mono-2);
+    }
+
+    span {
+        white-space: pre-wrap;
+    }
+}
+
+[data-about-wires] {
+    display: none;
+    overflow: visible;
+
+    path {
+        fill: none;
+        stroke: var(--about-wire);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+        transition:
+            stroke var(--docs-motion-base) var(--docs-motion-ease),
+            opacity var(--docs-motion-base) var(--docs-motion-ease);
+    }
+}
+
+// The build: a solid disc, the one heavy mark in the figure.
+[data-about-build] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: flex-start;
+    width: calc(var(--about-stem) * 2);
+    aspect-ratio: 1;
+    margin-top: var(--about-stem);
+    border-radius: 50%;
+    background: var(--about-ink);
+    color: var(--about-paper);
+    font: var(--about-label-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    // The stem down from the sources.
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: calc(50% - var(--usa-spacing-1px));
+        width: var(--usa-spacing-2px);
+        height: var(--about-stem);
+        background: var(--about-wire);
+    }
+}
+
+[data-about-outputs] {
+    // Narrow, the outputs hang off one trunk that runs down from the build.
+    --about-trunk: var(--about-stem);
+
+    > [data-about-label] {
+        position: relative;
+        padding: var(--usa-spacing-2) 0 var(--usa-spacing-1) calc(var(--about-trunk) + var(--usa-spacing-3));
+    }
+
+    li,
+    > [data-about-label] {
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: calc(var(--about-trunk) - var(--usa-spacing-1px));
+            width: var(--usa-spacing-2px);
+            height: 100%;
+            background: var(--about-wire);
+        }
+    }
+
+    li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--usa-spacing-2);
+        padding: var(--usa-spacing-1) 0 var(--usa-spacing-1) calc(var(--about-trunk) + var(--usa-spacing-3));
+        font: 400 var(--usa-font-size-sans-4) / 1.4 var(--usa-font-family-body);
+        transition:
+            color var(--docs-motion-base) var(--docs-motion-ease),
+            opacity var(--docs-motion-base) var(--docs-motion-ease);
+
+        &:last-child::before {
+            height: 50%;
+        }
+
+        // The branch off the trunk, ending in a dot.
+        &::after {
+            content: '';
+            position: absolute;
+            top: calc(50% - var(--usa-spacing-1px));
+            left: var(--about-trunk);
+            width: var(--usa-spacing-2);
+            height: var(--usa-spacing-2px);
+            background: var(--about-wire);
+            box-shadow: var(--usa-spacing-1) 0 0 0 var(--about-paper);
+        }
+    }
+}
+
+[data-about-feeds] {
+    display: flex;
+    flex: none;
+    gap: var(--usa-spacing-05);
+    color: var(--about-muted);
+}
+
+[data-about-feed] {
+    @include feed-mark(square);
+
+    opacity: 0.35;
+
+    &[data-on] {
+        opacity: 1;
+        background: currentcolor;
+    }
+}
+
+[data-about-feed='tokens'] {
+    border-radius: 50%;
+}
+
+@container (width >= 40rem) {
+    [data-about-flow] {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1.5fr) minmax(var(--usa-spacing-4), 0.6fr) 4.5rem minmax(var(--usa-spacing-4), 0.6fr)
+            minmax(0, 1.5fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 0;
+    }
+
+    [data-about-sources],
+    [data-about-outputs] {
+        display: contents;
+    }
+
+    [data-about-sources] {
+        > [data-about-label] {
+            grid-area: 1 / 1;
+        }
+
+        ul {
+            grid-area: 2 / 1;
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            margin-top: var(--usa-spacing-1);
+        }
+    }
+
+    [data-about-wires] {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    [data-about-wires='in'] {
+        grid-area: 2 / 2;
+    }
+
+    [data-about-wires='out'] {
+        grid-area: 2 / 4;
+    }
+
+    [data-about-build] {
+        grid-area: 2 / 3;
+        align-self: center;
+        width: 100%;
+        margin: 0;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    [data-about-outputs] {
+        > [data-about-label] {
+            grid-area: 1 / 5;
+            padding: 0 0 0 var(--usa-spacing-2);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        ul {
+            grid-area: 2 / 5;
+            display: grid;
+            grid-template-rows: repeat(5, 1fr);
+        }
+
+        li {
+            padding: var(--usa-spacing-1) 0 var(--usa-spacing-1) var(--usa-spacing-2);
+            border-bottom: var(--usa-spacing-1px) solid var(--about-hairline);
+
+            &::before {
+                display: none;
+            }
+
+            // The wire's end: a dot on the row's left edge.
+            &::after {
+                top: calc(50% - var(--usa-spacing-05));
+                left: calc(-1 * var(--usa-spacing-05));
+                width: var(--usa-spacing-1);
+                height: var(--usa-spacing-1);
+                border-radius: 50%;
+                background: var(--about-ink);
+                box-shadow: none;
+            }
+        }
+    }
+
+    // Hovering a source lights its own wires and outputs and quiets the rest.
+    @each $source in code, tokens {
+        [data-about-flow]:has([data-about-source='#{$source}']:hover) {
+            [data-about-source='#{$source}'] {
+                border-color: var(--about-accent);
+            }
+
+            path[data-from~='#{$source}'] {
+                stroke: var(--about-accent);
+            }
+
+            path:not([data-from~='#{$source}']) {
+                opacity: 0.3;
+            }
+
+            li[data-from]:not([data-from~='#{$source}']) {
+                opacity: 0.4;
+            }
+
+            li[data-from~='#{$source}'] {
+                color: var(--about-accent);
+            }
+        }
+    }
+}
+
+// Fig. 3: one line with a stop for each check, drawn like a transit map. Narrow, the line runs down the left edge;
+// wide, it runs across with the stops' names set above and below it in turn. The review, the person, is the terminus.
+[data-about-steps] {
+    --about-dot: var(--usa-spacing-205);
+    --about-rail: var(--usa-spacing-05);
+
+    position: relative;
+
+    li {
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--usa-spacing-6) minmax(0, 1fr);
+        padding-bottom: var(--usa-spacing-205);
+
+        // The line to the next stop.
+        &:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            top: calc(var(--about-dot) / 2);
+            left: calc((var(--usa-spacing-6) - var(--about-rail)) / 2);
+            width: var(--about-rail);
+            height: 100%;
+            background: var(--about-ink);
+        }
+    }
+
+    [data-about-stop-text] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-05);
+
+        strong {
+            font: 600 var(--usa-font-size-sans-4) / 1.3 var(--usa-font-family-ui);
+        }
+
+        > span:last-child {
+            color: var(--about-muted);
+            font: 400 var(--usa-font-size-sans-3) / 1.45 var(--usa-font-family-body);
+        }
+    }
+
+    [data-about-step-number] {
+        font: var(--about-label-font);
+        letter-spacing: 0.08em;
+        color: var(--about-muted);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+// A stop: an open ring on the line.
+[data-about-dot] {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: var(--about-dot);
+    height: var(--about-dot);
+    border: var(--usa-spacing-05) solid var(--about-ink);
+    border-radius: 50%;
+    background: var(--about-paper);
+}
+
+[data-about-stop='start'] [data-about-dot] {
+    background: var(--about-ink);
+}
+
+// The terminus: bigger, in the accent, with a ring of paper and a ring of ink around it.
+[data-about-stop='person'] {
+    [data-about-dot] {
+        --about-dot: var(--usa-spacing-4);
+
+        border: none;
+        background: var(--about-accent);
+        box-shadow:
+            0 0 0 var(--usa-spacing-05) var(--about-paper),
+            0 0 0 var(--usa-spacing-1) var(--about-accent);
+    }
+
+    strong {
+        color: var(--about-accent);
+        font-size: var(--usa-font-size-sans-6);
+    }
+
+    // Narrow, the name drops to sit level with the bigger disc.
+    [data-about-stop-text] {
+        padding-top: var(--usa-spacing-05);
+    }
+}
+
+@container (width >= 40rem) {
+    [data-about-steps] {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.5fr);
+        grid-template-rows: auto var(--usa-spacing-6) auto;
+
+        // The line itself, from the first stop to the terminus, and the fill that runs along it.
+        &::before,
+        &::after {
+            content: '';
+            grid-area: 2 / 1 / 3 / 7;
+            align-self: center;
+            height: var(--about-rail);
+            margin-left: calc(var(--about-dot) / 2);
+            margin-right: calc(-1 * var(--about-dot) / 2);
+            background: var(--about-ink);
+        }
+
+        &::after {
+            background: var(--about-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        // Placed by hand: the line's pseudo-elements sit in the grid too, and would push auto-placed stops aside.
+        @for $stop from 1 through 7 {
+            li:nth-child(#{$stop}) {
+                grid-column: $stop;
+            }
+        }
+
+        li {
+            grid-row: 1 / 4;
+            grid-template-columns: none;
+            grid-template-rows: subgrid;
+            padding: 0;
+
+            &:not(:last-child)::before {
+                display: none;
+            }
+        }
+
+        [data-about-dot] {
+            grid-area: 2 / 1;
+            place-self: center start;
+        }
+
+        // Names hang from a tick that rises (or drops) from the stop, so each one can run under its neighbor.
+        [data-about-stop-text] {
+            width: 190%;
+            margin-left: calc(var(--about-dot) / 2 - var(--usa-spacing-1px) / 2);
+            padding-left: var(--usa-spacing-105);
+            border-left: var(--usa-spacing-1px) solid var(--about-hairline);
+        }
+
+        li:nth-child(odd) [data-about-stop-text] {
+            grid-row: 1 / 3;
+            justify-content: flex-end;
+            padding-bottom: calc(var(--usa-spacing-6) / 2 + var(--usa-spacing-2));
+            margin-bottom: calc(var(--usa-spacing-6) / 2);
+        }
+
+        li:nth-child(even) [data-about-stop-text] {
+            grid-row: 2 / 4;
+            padding-top: calc(var(--usa-spacing-6) / 2 + var(--usa-spacing-2));
+            margin-top: calc(var(--usa-spacing-6) / 2);
+        }
+
+        [data-about-stop='person'] {
+            [data-about-dot] {
+                margin: 0;
+            }
+
+            [data-about-stop-text] {
+                width: 100%;
+                margin-left: calc(var(--usa-spacing-4) / 2);
+                border-left-color: var(--about-accent);
+            }
+        }
+    }
+
+    // Hovering the figure sends a change down the line: the fill runs, and each stop lights as it arrives. Only for
+    // readers who haven't asked for reduced motion; for them the figure stays still.
+    @media (prefers-reduced-motion: no-preference) {
+        [data-about-figure='checks']:hover [data-about-steps] {
+            &::after {
+                animation: about-run 2.4s linear forwards;
+            }
+
+            [data-about-stop='check'] [data-about-dot] {
+                animation: about-arrive var(--docs-motion-base) var(--docs-motion-ease) forwards;
+                animation-delay: calc(var(--about-i) * 2.4s / 6);
+            }
+        }
+    }
+}
+
+@keyframes about-run {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes about-arrive {
+    to {
+        border-color: var(--about-accent);
+        background: var(--about-accent);
+    }
+}

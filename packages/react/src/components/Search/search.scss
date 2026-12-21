@@ -1,0 +1,36 @@
+[data-ptrn='search'] {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 100px;
+    margin: 0;
+
+    // The field gives way to the button in a narrow column.
+    > [data-ptrn='input'] {
+        flex: 1;
+        min-width: 0;
+    }
+
+    // The field and the submit button are joined, as in USWDS: the field keeps its left corners, the button its right.
+    &:not([data-hide-submit]) {
+        [data-ptrn='input'] {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        [data-search-submit] {
+            flex-shrink: 0;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+}
+
+[data-ptrn='no-items-found'] {
+    display: flex;
+    flex-direction: column;
+    padding: var(--usa-spacing-4) var(--usa-spacing-2);
+    align-items: center;
+    justify-content: center;
+    gap: var(--usa-spacing-105);
+}

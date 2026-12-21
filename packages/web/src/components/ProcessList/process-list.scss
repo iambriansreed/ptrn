@@ -1,0 +1,49 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/ProcessList/process-list.scss for the list and the box of each step. The
+// element is the list; the slotted ptrn-process-list-item elements are its steps, and the size reaches their shadow
+// roots through inherited custom properties.
+
+:host {
+    --process-list-counter-size: var(--usa-spacing-5);
+    --process-list-connector-width: var(--usa-spacing-1);
+    --process-list-counter-border: var(--usa-spacing-05);
+    --process-list-counter-gap: var(--usa-spacing-05);
+    --process-list-connector-color: var(--theme-color-primary-lighter);
+    --process-list-heading-size: var(--theme-font-size-sans-lg);
+    --process-list-heading-line-height: 1.2;
+    --process-list-text-size: var(--theme-font-size-sans-sm);
+    --process-list-text-weight: inherit;
+    --process-list-content-space: var(--usa-spacing-05);
+    --process-list-item-space: var(--usa-spacing-4);
+
+    display: block;
+    color: var(--theme-color-ink);
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--process-list-text-size);
+    line-height: 1.5;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+:host([size='large']) {
+    --process-list-heading-size: var(--theme-font-size-sans-xl);
+    --process-list-heading-line-height: 1;
+    --process-list-text-size: var(--theme-font-size-sans-lg);
+    --process-list-text-weight: 300;
+    --process-list-content-space: var(--usa-spacing-1);
+}
+
+// The box lives in the shadow root, so a page's own reset on the element (padding: 0) cannot undo it. The same goes
+// for each step's line and spacing, which ptrn-process-list-item draws in its own shadow root.
+[data-list] {
+    position: relative;
+    padding: var(--usa-spacing-205) 0 0
+        calc(var(--process-list-counter-size) / 2 - var(--process-list-connector-width) / 2);
+}
+
+::slotted(*) {
+    display: block;
+}

@@ -1,0 +1,184 @@
+[data-page-icons] {
+    [data-filters] {
+        display: flex;
+        flex-flow: row wrap;
+        place-items: center center;
+        gap: var(--usa-spacing-2) var(--usa-spacing-6);
+        font-size: var(--usa-spacing-6);
+        margin-bottom: var(--usa-spacing-1);
+    }
+
+    [data-icons] {
+        width: auto;
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05)), 1fr)
+        );
+        gap: var(--usa-spacing-1);
+        margin-bottom: var(--usa-spacing-9);
+
+        [data-icon] {
+            background: none;
+            margin: 0;
+            color: var(--theme-body-text-color);
+
+            // No border: the gap sets the tiles apart, and the hover background shows which one is under the pointer.
+            border: none;
+            border-radius: var(--theme-border-radius-md);
+            cursor: pointer;
+            overflow: hidden;
+
+            // The name sits right under its icon, both centered, so each name reads as part of its own tile.
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--usa-spacing-1);
+            padding: var(--usa-spacing-3) var(--usa-spacing-1) var(--usa-spacing-2);
+            font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+
+            [data-svg] {
+                display: flex;
+            }
+
+            [data-title] {
+                font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
+                text-align: center;
+            }
+
+            &:hover {
+                background-color: var(--docs-surface);
+            }
+        }
+    }
+}
+
+[data-selected-icon] {
+    header {
+        display: flex;
+        flex-direction: row;
+        align-items: end;
+        justify-content: space-between;
+        padding: var(--usa-spacing-205);
+        width: 100%;
+
+        [data-title] {
+            font: 600 var(--usa-font-size-sans-12) / 40px var(--usa-font-family-heading);
+        }
+    }
+
+    [data-preview] {
+        display: flex;
+        flex-direction: row;
+        align-items: start;
+        gap: var(--usa-spacing-205);
+        padding: 0 var(--usa-spacing-205) var(--usa-spacing-205);
+
+        [data-preview-large] {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+
+            [data-checkered] {
+                width: 200;
+                height: 200;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: var(--usa-spacing-205);
+            }
+
+            label {
+                width: fit-content;
+            }
+        }
+
+        [data-sizes-color] {
+            display: flex;
+            flex-direction: column;
+            gap: var(--usa-spacing-205);
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+
+            [data-sizes] {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: var(--usa-spacing-1);
+
+                [data-checkered] {
+                    padding: var(--usa-spacing-1);
+                    aspect-ratio: 1 / 1;
+                    width: var(--size);
+                    height: var(--size);
+                }
+            }
+
+            [data-colors] {
+                display: grid;
+                grid-template-columns: 1fr repeat(2, auto);
+                gap: var(--usa-spacing-1);
+                align-items: center;
+                justify-content: end;
+                text-align: right;
+
+                [data-color-variant] {
+                    padding: var(--usa-spacing-1);
+                    aspect-ratio: 1 / 1;
+                    width: 38px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+            }
+        }
+    }
+
+    [data-search-terms] {
+        font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        padding: 0 var(--usa-spacing-205) var(--usa-spacing-205);
+        color: var(--theme-color-base-medium);
+
+        span {
+            color: var(--theme-color-base-dark);
+        }
+    }
+}
+
+[data-checkered] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--usa-spacing-1);
+    background-color: var(--background1);
+    background-image:
+        linear-gradient(45deg, var(--background2) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--background2) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--background2) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--background2) 75%);
+    background-size: 32px 32px;
+    background-position:
+        0 0,
+        0 16px,
+        16px -16px,
+        -16px 0;
+}
+
+[data-color='original'] {
+    --foreground: var(--theme-body-text-color);
+    --background: var(--theme-body-background-color);
+}
+
+// The same pairs the components' color variants use (packages/react/src/styles/_color-variants.scss).
+[data-color='primary'] {
+    --foreground: var(--theme-color-primary-darker);
+    --background: var(--theme-color-primary-lighter);
+}
+
+[data-color='secondary'] {
+    --foreground: var(--theme-color-secondary-darker);
+    --background: var(--theme-color-secondary-lighter);
+}

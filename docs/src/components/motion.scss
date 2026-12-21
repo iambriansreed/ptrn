@@ -1,0 +1,220 @@
+// Interaction and motion for the docs chrome: the side navigation, the top bar, the contents menu, code blocks, search
+// and in-page jumps. The demos are left alone: a component moves here as it ships, except under reduced motion.
+
+// The rules the whole file follows:
+
+// - Every transition answers something the reader just did. Nothing runs on page load, so a static screenshot of any
+//   page is unchanged.
+// - A hover or press shows at once and eases away when it ends. Easing a state in makes a control feel late; easing
+//   it out leaves a short trail behind the pointer.
+// - Something that appears eases out (fast, then settling). Small things take --docs-motion-fast, a surface the size
+//   of a menu or the search box takes --docs-motion-base, and a full-height drawer takes --docs-motion-slow.
+// - Only opacity, transform and color are animated, so nothing here moves the layout.
+// - Readers who ask for reduced motion get every state with no movement (the block at the end).
+
+:root {
+    --docs-motion-fast: 120ms;
+    --docs-motion-base: 180ms;
+    --docs-motion-slow: 280ms;
+
+    // A short ease-out: the thing starts moving at once and settles without a bounce.
+    --docs-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+// A fill that shows at once on hover and eases away afterward.
+@mixin fill-on-hover {
+    transition: background-color var(--docs-motion-base) var(--docs-motion-ease);
+
+    &:hover,
+    &:active {
+        transition-duration: 0s;
+    }
+}
+
+// The side navigation. A row fills on hover and darkens while pressed, in place of the link underline, which read as
+// body text rather than as a menu. The fills are surface tokens, so they hold in every theme, light and dark. The
+// selector starts at the body so that it outweighs the subtle link's own hover underline.
+body[data-ptrn] [data-navigation] div[role='menu'] a[data-link] {
+    @include fill-on-hover;
+
+    &:hover {
+        background-color: var(--docs-surface);
+        text-decoration: none;
+    }
+
+    &:active {
+        background-color: var(--theme-color-base-lighter);
+        text-decoration: none;
+    }
+
+    // The focus ring is the one the buttons draw, inside the row: the browser's default ring was cut off by the
+    // edge of the scrolling column.
+    &:focus-visible {
+        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+        outline-offset: calc(var(--usa-spacing-2px) * -1);
+    }
+
+    // The bar that marks the current page. Every row has one, collapsed, so that on a page change the bar grows in on
+    // the new row while it shrinks on the old one.
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--usa-spacing-05);
+        height: 100%;
+        background-color: var(--theme-color-primary-medium);
+        border-top-right-radius: var(--theme-border-radius-md);
+        border-bottom-right-radius: var(--theme-border-radius-md);
+        opacity: 0;
+        transform: scaleY(0.4);
+        transition:
+            opacity var(--docs-motion-fast) var(--docs-motion-ease),
+            transform var(--docs-motion-fast) var(--docs-motion-ease);
+    }
+
+    &[data-selected]::before {
+        opacity: 1;
+        transform: scaleY(1);
+        transition-duration: var(--docs-motion-base);
+    }
+}
+
+// The top bar's buttons (dark mode, search) and the menu button share the hover timing.
+[data-navbar] [data-ptrn='button'] {
+    @include fill-on-hover;
+}
+
+// The contents menu grows out of the button that opens it, from that corner.
+[data-nav-contents] {
+    transform-origin: top right;
+    animation: docs-menu-in var(--docs-motion-base) var(--docs-motion-ease);
+
+    // The underline is always drawn and only its color changes, so it can fade in without the text moving.
+    nav a {
+        text-decoration: underline transparent;
+        text-underline-offset: 0.2em;
+        transition: text-decoration-color var(--docs-motion-base) var(--docs-motion-ease);
+
+        &:hover,
+        &:focus-visible {
+            text-decoration-color: currentcolor;
+            transition-duration: 0s;
+        }
+    }
+}
+
+@keyframes docs-menu-in {
+    from {
+        opacity: 0;
+        scale: 0.96;
+        translate: 0 calc(var(--usa-spacing-05) * -1);
+    }
+}
+
+// The copy button on a code block. It fades in with the pointer, and it also has to be there for readers who have no
+// pointer over the block: it shows on keyboard focus (it was a focused but invisible button), on touch screens, where
+// nothing hovers, and for as long as it says "Copied", so the confirmation is not lost when the pointer leaves.
+[data-syntax] [data-copy-code] {
+    transition:
+        opacity var(--docs-motion-base) var(--docs-motion-ease),
+        color var(--docs-motion-fast) var(--docs-motion-ease);
+
+    &:hover,
+    &:focus-visible,
+    &[aria-label='Copied'] {
+        opacity: 1;
+    }
+
+    &[aria-label='Copied'] {
+        color: var(--theme-color-success-dark);
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+    }
+}
+
+[data-syntax]:hover [data-copy-code] {
+    transition-duration: var(--docs-motion-fast);
+}
+
+// The link beside a heading appears with the same timing, and shows on keyboard focus only (not after a click).
+[data-nav-target] [data-nav-link] {
+    transition: opacity var(--docs-motion-base) var(--docs-motion-ease);
+}
+
+[data-nav-target]:hover [data-nav-link] {
+    transition-duration: var(--docs-motion-fast);
+}
+
+// A jump to a heading on the same page glides (Nav.tsx), and the heading it lands on is marked for a moment, since it
+// stops a little below the top bar and is otherwise one heading among several. The mark is a wash that holds for as
+// long as the longest glide takes, then fades; the shadow widens it past the text without moving anything.
+[data-nav-arrived] {
+    border-radius: var(--theme-border-radius-sm);
+    animation: docs-arrived 2.2s ease-out;
+}
+
+@keyframes docs-arrived {
+    0%,
+    60% {
+        background-color: var(--theme-color-primary-lighter);
+        box-shadow: 0 0 0 var(--usa-spacing-1) var(--theme-color-primary-lighter);
+    }
+
+    100% {
+        background-color: transparent;
+        box-shadow: 0 0 0 var(--usa-spacing-1) transparent;
+    }
+}
+
+// Search opens from a key press, so it has to feel immediate: the dialog's half second and the scrim's full second
+// are cut to the docs timings. The navigation drawer on small screens slides the same way, faster. Dialogs inside
+// demos keep the component's own timing.
+[data-ptrn='dialog'][data-search-modal] [data-dialog-box] {
+    animation-duration: var(--docs-motion-base);
+    animation-timing-function: var(--docs-motion-ease);
+}
+
+[data-ptrn='dialog']:has([data-navigation]) [data-dialog-box] {
+    animation-duration: var(--docs-motion-slow);
+    animation-timing-function: var(--docs-motion-ease);
+}
+
+body:has(> [data-ptrn='dialog'][data-search-modal], > [data-ptrn='dialog'] [data-navigation])
+    > [data-ptrn='scrim'][data-ptrn-owner='dialog'] {
+    animation-duration: var(--docs-motion-base);
+}
+
+// Search results. The row under the pointer takes a quieter fill than the row the arrow keys are on, so a resting
+// pointer and the keyboard never show two rows that look selected.
+[data-search-results] [data-search-result]:hover:not([data-active]) {
+    background-color: var(--docs-surface);
+
+    [data-search-result-name] {
+        color: var(--theme-body-text-color);
+    }
+}
+
+// Reduced motion: every transition and animation on the docs finishes at once, and Nav.tsx jumps to a heading instead
+// of gliding. Durations drop to a sliver rather than zero so that any `transitionend` or `animationend` listener still
+// fires.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    // The mark on a heading is a color wash, not movement, and it matters more when the jump itself is instant: it
+    // stays, held and then removed, rather than fading.
+    [data-nav-arrived] {
+        animation: none !important;
+        background-color: var(--theme-color-primary-lighter);
+        box-shadow: 0 0 0 var(--usa-spacing-1) var(--theme-color-primary-lighter);
+    }
+}

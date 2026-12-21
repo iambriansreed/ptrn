@@ -1,0 +1,124 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/ButtonGroup/button-group.scss. The element is the list and the slotted
+// ptrn-button elements are its items. A button's own width and corners live in its shadow root, so the group reaches
+// them through two inherited custom properties that ptrn-button reads: --button-group-width and --button-group-corners.
+
+:host {
+    display: block;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+// The row lives in the shadow root, so a page's own reset on the element (padding: 0) cannot undo the docked bar.
+[data-list] {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--usa-spacing-1);
+}
+
+::slotted(*) {
+    --button-group-width: 100%;
+}
+
+@media (width >= 480px) {
+    [data-list] {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    ::slotted(*) {
+        --button-group-width: fit-content;
+    }
+}
+
+// End, spread and fill place the buttons along the row, so the group takes the row's width.
+:host([align='end']),
+:host([align='spread']),
+:host([width='fill']) {
+    width: 100%;
+}
+
+:host([align='end']) [data-list] {
+    justify-content: flex-end;
+}
+
+:host([align='spread']) [data-list] {
+    justify-content: space-between;
+}
+
+:host([width='fill']) [data-list] {
+    flex-direction: row;
+}
+
+:host([width='fill']) ::slotted(*) {
+    --button-group-width: 100%;
+
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:host([variant='segmented']) [data-list] {
+    flex-direction: row;
+    gap: 0;
+}
+
+:host([variant='segmented']) ::slotted(*) {
+    position: relative;
+}
+
+:host([variant='segmented']) ::slotted(:not(:first-child)) {
+    margin-inline-start: calc(-1 * var(--usa-spacing-1px));
+}
+
+:host([variant='segmented']) ::slotted(:hover) {
+    z-index: 1;
+}
+
+:host([variant='segmented']) ::slotted(:focus-within) {
+    z-index: 2;
+}
+
+:host([variant='segmented']) ::slotted(:not(:first-child, :last-child)) {
+    --button-group-corners: 0;
+}
+
+:host([variant='segmented']) ::slotted(:first-child:not(:last-child)) {
+    --button-group-corners: var(--theme-border-radius-md) 0 0 var(--theme-border-radius-md);
+}
+
+:host([variant='segmented']) ::slotted(:last-child:not(:first-child)) {
+    --button-group-corners: 0 var(--theme-border-radius-md) var(--theme-border-radius-md) 0;
+}
+
+// Below 480px the segments share the row, as USWDS's do; from there up they fit their labels.
+:host([variant='segmented']:not([width='fill'])) ::slotted(*) {
+    flex: 1 1 auto;
+
+    --button-group-width: 100%;
+}
+
+@media (width >= 480px) {
+    :host([variant='segmented']:not([width='fill'])) ::slotted(*) {
+        flex: 0 0 auto;
+
+        --button-group-width: fit-content;
+    }
+}
+
+:host([docked]) {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-index-dock, 1150);
+    width: auto;
+    background: var(--theme-body-background-color);
+    box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+}
+
+:host([docked]) [data-list] {
+    padding: var(--usa-spacing-1) var(--usa-spacing-2);
+}

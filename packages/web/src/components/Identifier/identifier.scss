@@ -1,0 +1,115 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/Identifier/identifier.scss.
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+::slotted([slot='logo']) {
+    display: inline-flex;
+    width: var(--component-identifier-logo-height);
+    height: var(--component-identifier-logo-height);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+[data-ptrn='identifier'] {
+    --identifier-margin: var(--theme-site-margins-mobile-width);
+
+    container-type: inline-size;
+    width: 100%;
+    background-color: var(--component-identifier-background-color);
+    color: var(--component-identifier-secondary-link-color);
+    font-family: var(--component-identifier-font-family);
+    font-size: var(--component-identifier-font-size);
+    line-height: 1.5;
+
+    > * {
+        padding-inline: var(--identifier-margin);
+    }
+
+    @container (width >= 40rem) {
+        > * {
+            --identifier-margin: var(--theme-site-margins-width);
+        }
+    }
+
+    p {
+        margin: 0;
+        font: inherit;
+    }
+
+    a {
+        color: var(--component-identifier-primary-link-color);
+        text-underline-offset: 0.15em;
+
+        &:hover {
+            text-decoration-thickness: var(--usa-spacing-2px);
+        }
+
+        &:focus-visible {
+            outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
+            outline-offset: var(--usa-spacing-2px);
+        }
+    }
+
+    [data-masthead] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--usa-spacing-2) var(--usa-spacing-3);
+        padding-block: var(--usa-spacing-4) var(--usa-spacing-3);
+    }
+
+    [data-logos] {
+        display: flex;
+        gap: var(--usa-spacing-1);
+    }
+
+    [data-identity] {
+        flex: 1 1 20rem;
+    }
+
+    [data-domain] {
+        color: var(--component-identifier-identity-domain-color);
+    }
+
+    [data-official] {
+        color: var(--component-identifier-primary-link-color);
+        font-weight: 700;
+    }
+
+    [data-disclaimer] {
+        font-weight: 400;
+    }
+
+    [data-links] {
+        padding-block: var(--usa-spacing-3);
+        border-block: var(--usa-spacing-1px) solid var(--component-identifier-identity-domain-color);
+
+        ul {
+            display: grid;
+            gap: var(--component-identifier-link-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            @container (width >= 40rem) {
+                grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+                gap: var(--component-identifier-link-gap) var(--usa-spacing-4);
+            }
+        }
+    }
+
+    [data-usagov] {
+        padding-block: var(--usa-spacing-3) var(--usa-spacing-4);
+    }
+}

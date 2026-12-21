@@ -1,0 +1,3247 @@
+/*
+ * Figma file: USWDS Design Kit Beta (Community)
+ * Figma file key: muTYpHpVZzjAA3wuqomblA, version 2434039416971904455 (last modified 2026-12-17T18:34:31Z)
+ * Exported by ptrn Export Tokens on December 17, 2026 at 1:28 PM (UTC-05:00)
+ * Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.
+ *
+ * Every Figma variable and style is a CSS custom property. The comment above each one
+ * holds its exact name in Figma.
+ *
+ * Modes
+ * A collection with several modes is switched with its own attribute. Put the attribute on any
+ * element, such as <html> or a <div>, and that collection changes for everything inside it.
+ * The first value listed for each attribute is its default.
+ *
+ *   [data-uswds-theme]        default (default), default-dark, project-theme, project-theme-dark,
+ *                             forest, forest-dark, lagoon, lagoon-dark, plum, plum-dark, berry,
+ *                             berry-dark, clay, clay-dark
+ *   [data-font-type-serif]    merriweather (default), georgia, garamond, proto
+ *   [data-font-type-mono]     roboto-mono (default), ibm-plex-mono, proto
+ *   [data-font-type-sans]     public-sans (default), source-sans-pro, system, proto
+ *   [data-font-role-body]     sans (default), serif, proto
+ *   [data-font-role-code]     mono (default), proto
+ *   [data-font-role-heading]  sans (default), serif, proto
+ *   [data-font-role-ui]       sans (default), mono, proto
+ *   [data-font-role-alt]      sans (default), serif, mono, proto
+ *
+ * Some tokens depend on more than one collection: a token in one collection can point at a
+ * token in another. Put both attributes on the same element so they apply together, for example:
+ *
+ *   <div data-uswds-theme="default-dark" data-font-type-serif="georgia">
+ *
+ * If they are on different nested elements, those tokens can keep the outer element's value.
+ *
+ * Themes
+ * The modes of "USWDS Theme" ([data-uswds-theme]) are not in this file. Each one is a complete
+ * stylesheet of its own. Load this file first, then one of:
+ *
+ *   themes/default.css
+ *   themes/default-dark.css
+ *   themes/project-theme.css
+ *   themes/project-theme-dark.css
+ *   themes/forest.css
+ *   themes/forest-dark.css
+ *   themes/lagoon.css
+ *   themes/lagoon-dark.css
+ *   themes/plum.css
+ *   themes/plum-dark.css
+ *   themes/berry.css
+ *   themes/berry-dark.css
+ *   themes/clay.css
+ *   themes/clay-dark.css
+ *
+ * Each theme file also sets :root, so with several loaded the last one is the page default. A
+ * data-uswds-theme attribute always wins over that, on <html> or on any element inside it.
+ */
+
+:root {
+    /* Color */
+    /* !-usa/color/red/5 */
+    --usa-color-red-5: rgb(249 238 238);
+    /* !-usa/color/red/10 */
+    --usa-color-red-10: rgb(248 225 222);
+    /* !-usa/color/red/20 */
+    --usa-color-red-20: rgb(247 187 177);
+    /* !-usa/color/red/30 */
+    --usa-color-red-30: rgb(242 147 140);
+    /* !-usa/color/red/40 */
+    --usa-color-red-40: rgb(233 105 95);
+    /* !-usa/color/red/50 */
+    --usa-color-red-50: rgb(216 57 51);
+    /* !-usa/color/red/60 */
+    --usa-color-red-60: rgb(162 55 55);
+    /* !-usa/color/red/70 */
+    --usa-color-red-70: rgb(111 51 49);
+    /* !-usa/color/red/80 */
+    --usa-color-red-80: rgb(62 41 39);
+    /* !-usa/color/red/90 */
+    --usa-color-red-90: rgb(27 22 22);
+    /* !-usa/color/red/5v */
+    --usa-color-red-5v: rgb(255 243 242);
+    /* !-usa/color/red/10v */
+    --usa-color-red-10v: rgb(253 224 219);
+    /* !-usa/color/red/20v */
+    --usa-color-red-20v: rgb(253 184 174);
+    /* !-usa/color/red/30v */
+    --usa-color-red-30v: rgb(255 141 123);
+    /* !-usa/color/red/40v */
+    --usa-color-red-40v: rgb(251 90 71);
+    /* !-usa/color/red/50v */
+    --usa-color-red-50v: rgb(229 34 7);
+    /* !-usa/color/red/60v */
+    --usa-color-red-60v: rgb(181 9 9);
+    /* !-usa/color/red/70v */
+    --usa-color-red-70v: rgb(139 10 3);
+    /* !-usa/color/red/80v */
+    --usa-color-red-80v: rgb(92 17 17);
+    /* !-usa/color/red-cool/5 */
+    --usa-color-red-cool-5: rgb(248 239 241);
+    /* !-usa/color/red-cool/10 */
+    --usa-color-red-cool-10: rgb(243 225 228);
+    /* !-usa/color/red-cool/20 */
+    --usa-color-red-cool-20: rgb(236 190 198);
+    /* !-usa/color/red-cool/30 */
+    --usa-color-red-cool-30: rgb(224 154 166);
+    /* !-usa/color/red-cool/40 */
+    --usa-color-red-cool-40: rgb(225 107 128);
+    /* !-usa/color/red-cool/50 */
+    --usa-color-red-cool-50: rgb(205 66 91);
+    /* !-usa/color/red-cool/60 */
+    --usa-color-red-cool-60: rgb(158 57 75);
+    /* !-usa/color/red-cool/70 */
+    --usa-color-red-cool-70: rgb(104 54 63);
+    /* !-usa/color/red-cool/80 */
+    --usa-color-red-cool-80: rgb(64 40 44);
+    /* !-usa/color/red-cool/90 */
+    --usa-color-red-cool-90: rgb(30 21 23);
+    /* !-usa/color/red-cool/5v */
+    --usa-color-red-cool-5v: rgb(255 240 243);
+    /* !-usa/color/red-cool/10v */
+    --usa-color-red-cool-10v: rgb(248 222 225);
+    /* !-usa/color/red-cool/20v */
+    --usa-color-red-cool-20v: rgb(248 185 197);
+    /* !-usa/color/red-cool/30v */
+    --usa-color-red-cool-30v: rgb(253 139 160);
+    /* !-usa/color/red-cool/40v */
+    --usa-color-red-cool-40v: rgb(244 93 121);
+    /* !-usa/color/red-cool/50v */
+    --usa-color-red-cool-50v: rgb(228 27 60);
+    /* !-usa/color/red-cool/60v */
+    --usa-color-red-cool-60v: rgb(180 29 57);
+    /* !-usa/color/red-cool/70v */
+    --usa-color-red-cool-70v: rgb(131 33 51);
+    /* !-usa/color/red-cool/80v */
+    --usa-color-red-cool-80v: rgb(79 28 36);
+    /* !-usa/color/red-warm/5 */
+    --usa-color-red-warm-5: rgb(246 239 234);
+    /* !-usa/color/red-warm/10 */
+    --usa-color-red-warm-10: rgb(244 227 219);
+    /* !-usa/color/red-warm/20 */
+    --usa-color-red-warm-20: rgb(236 192 167);
+    /* !-usa/color/red-warm/30 */
+    --usa-color-red-warm-30: rgb(220 160 129);
+    /* !-usa/color/red-warm/40 */
+    --usa-color-red-warm-40: rgb(210 122 86);
+    /* !-usa/color/red-warm/50 */
+    --usa-color-red-warm-50: rgb(195 81 44);
+    /* !-usa/color/red-warm/60 */
+    --usa-color-red-warm-60: rgb(128 80 57);
+    /* !-usa/color/red-warm/70 */
+    --usa-color-red-warm-70: rgb(82 66 54);
+    /* !-usa/color/red-warm/80 */
+    --usa-color-red-warm-80: rgb(51 45 41);
+    /* !-usa/color/red-warm/90 */
+    --usa-color-red-warm-90: rgb(31 28 24);
+    /* !-usa/color/red-warm/5v */
+    --usa-color-red-warm-5v: rgb(255 245 238);
+    /* !-usa/color/red-warm/10v */
+    --usa-color-red-warm-10v: rgb(252 225 212);
+    /* !-usa/color/red-warm/20v */
+    --usa-color-red-warm-20v: rgb(246 189 156);
+    /* !-usa/color/red-warm/30v */
+    --usa-color-red-warm-30v: rgb(243 146 104);
+    /* !-usa/color/red-warm/40v */
+    --usa-color-red-warm-40v: rgb(239 94 37);
+    /* !-usa/color/red-warm/50v */
+    --usa-color-red-warm-50v: rgb(213 67 9);
+    /* !-usa/color/red-warm/60v */
+    --usa-color-red-warm-60v: rgb(156 61 16);
+    /* !-usa/color/red-warm/70v */
+    --usa-color-red-warm-70v: rgb(99 52 15);
+    /* !-usa/color/red-warm/80v */
+    --usa-color-red-warm-80v: rgb(62 42 30);
+    /* !-usa/color/orange/5 */
+    --usa-color-orange-5: rgb(246 239 233);
+    /* !-usa/color/orange/10 */
+    --usa-color-orange-10: rgb(242 228 212);
+    /* !-usa/color/orange/20 */
+    --usa-color-orange-20: rgb(243 191 144);
+    /* !-usa/color/orange/30 */
+    --usa-color-orange-30: rgb(240 152 96);
+    /* !-usa/color/orange/40 */
+    --usa-color-orange-40: rgb(221 117 51);
+    /* !-usa/color/orange/50 */
+    --usa-color-orange-50: rgb(168 100 55);
+    /* !-usa/color/orange/60 */
+    --usa-color-orange-60: rgb(119 85 64);
+    /* !-usa/color/orange/70 */
+    --usa-color-orange-70: rgb(82 66 54);
+    /* !-usa/color/orange/80 */
+    --usa-color-orange-80: rgb(51 45 39);
+    /* !-usa/color/orange/90 */
+    --usa-color-orange-90: rgb(27 22 20);
+    /* !-usa/color/orange/5v */
+    --usa-color-orange-5v: rgb(254 242 228);
+    /* !-usa/color/orange/10v */
+    --usa-color-orange-10v: rgb(252 226 197);
+    /* !-usa/color/orange/20v */
+    --usa-color-orange-20v: rgb(255 188 120);
+    /* !-usa/color/orange/30v */
+    --usa-color-orange-30v: rgb(250 148 65);
+    /* !-usa/color/orange/40v */
+    --usa-color-orange-40v: rgb(230 111 14);
+    /* !-usa/color/orange/50v */
+    --usa-color-orange-50v: rgb(192 86 0);
+    /* !-usa/color/orange/60v */
+    --usa-color-orange-60v: rgb(140 71 28);
+    /* !-usa/color/orange/70v */
+    --usa-color-orange-70v: rgb(95 54 23);
+    /* !-usa/color/orange/80v */
+    --usa-color-orange-80v: rgb(53 35 19);
+    /* !-usa/color/orange-warm/5 */
+    --usa-color-orange-warm-5: rgb(250 238 229);
+    /* !-usa/color/orange-warm/10 */
+    --usa-color-orange-warm-10: rgb(251 224 208);
+    /* !-usa/color/orange-warm/20 */
+    --usa-color-orange-warm-20: rgb(247 188 162);
+    /* !-usa/color/orange-warm/30 */
+    --usa-color-orange-warm-30: rgb(243 150 109);
+    /* !-usa/color/orange-warm/40 */
+    --usa-color-orange-warm-40: rgb(225 113 65);
+    /* !-usa/color/orange-warm/50 */
+    --usa-color-orange-warm-50: rgb(189 87 39);
+    /* !-usa/color/orange-warm/60 */
+    --usa-color-orange-warm-60: rgb(145 71 52);
+    /* !-usa/color/orange-warm/70 */
+    --usa-color-orange-warm-70: rgb(99 58 50);
+    /* !-usa/color/orange-warm/80 */
+    --usa-color-orange-warm-80: rgb(61 41 37);
+    /* !-usa/color/orange-warm/90 */
+    --usa-color-orange-warm-90: rgb(28 22 21);
+    /* !-usa/color/orange-warm/5v */
+    --usa-color-orange-warm-5v: rgb(255 243 234);
+    /* !-usa/color/orange-warm/10v */
+    --usa-color-orange-warm-10v: rgb(255 226 209);
+    /* !-usa/color/orange-warm/20v */
+    --usa-color-orange-warm-20v: rgb(251 186 167);
+    /* !-usa/color/orange-warm/30v */
+    --usa-color-orange-warm-30v: rgb(252 144 109);
+    /* !-usa/color/orange-warm/40v */
+    --usa-color-orange-warm-40v: rgb(255 88 10);
+    /* !-usa/color/orange-warm/50v */
+    --usa-color-orange-warm-50v: rgb(207 73 0);
+    /* !-usa/color/orange-warm/60v */
+    --usa-color-orange-warm-60v: rgb(167 47 16);
+    /* !-usa/color/orange-warm/70v */
+    --usa-color-orange-warm-70v: rgb(120 35 18);
+    /* !-usa/color/orange-warm/80v */
+    --usa-color-orange-warm-80v: rgb(61 35 29);
+    /* !-usa/color/gold/5 */
+    --usa-color-gold-5: rgb(245 240 230);
+    /* !-usa/color/gold/10 */
+    --usa-color-gold-10: rgb(241 229 205);
+    /* !-usa/color/gold/20 */
+    --usa-color-gold-20: rgb(222 198 154);
+    /* !-usa/color/gold/30 */
+    --usa-color-gold-30: rgb(199 169 123);
+    /* !-usa/color/gold/40 */
+    --usa-color-gold-40: rgb(173 139 101);
+    /* !-usa/color/gold/50 */
+    --usa-color-gold-50: rgb(142 112 79);
+    /* !-usa/color/gold/60 */
+    --usa-color-gold-60: rgb(107 89 71);
+    /* !-usa/color/gold/70 */
+    --usa-color-gold-70: rgb(77 68 56);
+    /* !-usa/color/gold/80 */
+    --usa-color-gold-80: rgb(50 45 38);
+    /* !-usa/color/gold/90 */
+    --usa-color-gold-90: rgb(25 23 20);
+    /* !-usa/color/gold/5v */
+    --usa-color-gold-5v: rgb(254 240 200);
+    /* !-usa/color/gold/10v */
+    --usa-color-gold-10v: rgb(255 227 150);
+    /* !-usa/color/gold/20v */
+    --usa-color-gold-20v: rgb(255 190 46);
+    /* !-usa/color/gold/30v */
+    --usa-color-gold-30v: rgb(229 160 0);
+    /* !-usa/color/gold/40v */
+    --usa-color-gold-40v: rgb(194 133 12);
+    /* !-usa/color/gold/50v */
+    --usa-color-gold-50v: rgb(147 111 56);
+    /* !-usa/color/gold/60v */
+    --usa-color-gold-60v: rgb(122 89 26);
+    /* !-usa/color/gold/70v */
+    --usa-color-gold-70v: rgb(92 65 10);
+    /* !-usa/color/gold/80v */
+    --usa-color-gold-80v: rgb(59 43 21);
+    /* !-usa/color/yellow/5 */
+    --usa-color-yellow-5: rgb(250 243 209);
+    /* !-usa/color/yellow/10 */
+    --usa-color-yellow-10: rgb(245 230 175);
+    /* !-usa/color/yellow/20 */
+    --usa-color-yellow-20: rgb(230 199 76);
+    /* !-usa/color/yellow/30 */
+    --usa-color-yellow-30: rgb(201 171 72);
+    /* !-usa/color/yellow/40 */
+    --usa-color-yellow-40: rgb(168 143 72);
+    /* !-usa/color/yellow/50 */
+    --usa-color-yellow-50: rgb(138 114 55);
+    /* !-usa/color/yellow/60 */
+    --usa-color-yellow-60: rgb(107 90 57);
+    /* !-usa/color/yellow/70 */
+    --usa-color-yellow-70: rgb(80 67 50);
+    /* !-usa/color/yellow/80 */
+    --usa-color-yellow-80: rgb(51 45 39);
+    /* !-usa/color/yellow/90 */
+    --usa-color-yellow-90: rgb(26 22 20);
+    /* !-usa/color/yellow/5v */
+    --usa-color-yellow-5v: rgb(255 245 194);
+    /* !-usa/color/yellow/10v */
+    --usa-color-yellow-10v: rgb(254 230 133);
+    /* !-usa/color/yellow/20v */
+    --usa-color-yellow-20v: rgb(250 206 0);
+    /* !-usa/color/yellow/30v */
+    --usa-color-yellow-30v: rgb(221 170 1);
+    /* !-usa/color/yellow/40v */
+    --usa-color-yellow-40v: rgb(179 140 0);
+    /* !-usa/color/yellow/50v */
+    --usa-color-yellow-50v: rgb(148 113 0);
+    /* !-usa/color/yellow/60v */
+    --usa-color-yellow-60v: rgb(119 96 23);
+    /* !-usa/color/yellow/70v */
+    --usa-color-yellow-70v: rgb(92 72 9);
+    /* !-usa/color/yellow/80v */
+    --usa-color-yellow-80v: rgb(66 45 25);
+    /* !-usa/color/green/5 */
+    --usa-color-green-5: rgb(234 244 221);
+    /* !-usa/color/green/10 */
+    --usa-color-green-10: rgb(223 234 205);
+    /* !-usa/color/green/20 */
+    --usa-color-green-20: rgb(184 210 147);
+    /* !-usa/color/green/30 */
+    --usa-color-green-30: rgb(155 182 114);
+    /* !-usa/color/green/40 */
+    --usa-color-green-40: rgb(125 155 78);
+    /* !-usa/color/green/50 */
+    --usa-color-green-50: rgb(96 127 53);
+    /* !-usa/color/green/60 */
+    --usa-color-green-60: rgb(76 100 36);
+    /* !-usa/color/green/70 */
+    --usa-color-green-70: rgb(60 74 41);
+    /* !-usa/color/green/80 */
+    --usa-color-green-80: rgb(41 48 33);
+    /* !-usa/color/green/90 */
+    --usa-color-green-90: rgb(22 24 20);
+    /* !-usa/color/green/5v */
+    --usa-color-green-5v: rgb(221 249 199);
+    /* !-usa/color/green/10v */
+    --usa-color-green-10v: rgb(197 238 147);
+    /* !-usa/color/green/20v */
+    --usa-color-green-20v: rgb(152 208 53);
+    /* !-usa/color/green/30v */
+    --usa-color-green-30v: rgb(127 177 53);
+    /* !-usa/color/green/40v */
+    --usa-color-green-40v: rgb(113 159 42);
+    /* !-usa/color/green/50v */
+    --usa-color-green-50v: rgb(83 130 0);
+    /* !-usa/color/green/60v */
+    --usa-color-green-60v: rgb(70 108 4);
+    /* !-usa/color/green/70v */
+    --usa-color-green-70v: rgb(47 74 11);
+    /* !-usa/color/green/80v */
+    --usa-color-green-80v: rgb(36 52 19);
+    /* !-usa/color/green-cool/5 */
+    --usa-color-green-cool-5: rgb(236 243 236);
+    /* !-usa/color/green-cool/10 */
+    --usa-color-green-cool-10: rgb(219 235 222);
+    /* !-usa/color/green-cool/20 */
+    --usa-color-green-cool-20: rgb(180 208 185);
+    /* !-usa/color/green-cool/30 */
+    --usa-color-green-cool-30: rgb(134 185 142);
+    /* !-usa/color/green-cool/40 */
+    --usa-color-green-cool-40: rgb(94 159 105);
+    /* !-usa/color/green-cool/50 */
+    --usa-color-green-cool-50: rgb(77 128 85);
+    /* !-usa/color/green-cool/60 */
+    --usa-color-green-cool-60: rgb(68 100 67);
+    /* !-usa/color/green-cool/70 */
+    --usa-color-green-cool-70: rgb(55 73 59);
+    /* !-usa/color/green-cool/80 */
+    --usa-color-green-cool-80: rgb(40 49 42);
+    /* !-usa/color/green-cool/90 */
+    --usa-color-green-cool-90: rgb(26 31 26);
+    /* !-usa/color/green-cool/5v */
+    --usa-color-green-cool-5v: rgb(227 245 225);
+    /* !-usa/color/green-cool/10v */
+    --usa-color-green-cool-10v: rgb(183 245 189);
+    /* !-usa/color/green-cool/20v */
+    --usa-color-green-cool-20v: rgb(112 225 123);
+    /* !-usa/color/green-cool/30v */
+    --usa-color-green-cool-30v: rgb(33 200 52);
+    /* !-usa/color/green-cool/40v */
+    --usa-color-green-cool-40v: rgb(0 169 28);
+    /* !-usa/color/green-cool/50v */
+    --usa-color-green-cool-50v: rgb(0 136 23);
+    /* !-usa/color/green-cool/60v */
+    --usa-color-green-cool-60v: rgb(33 110 31);
+    /* !-usa/color/green-cool/70v */
+    --usa-color-green-cool-70v: rgb(21 76 33);
+    /* !-usa/color/green-cool/80v */
+    --usa-color-green-cool-80v: rgb(25 49 30);
+    /* !-usa/color/green-warm/5 */
+    --usa-color-green-warm-5: rgb(241 244 215);
+    /* !-usa/color/green-warm/10 */
+    --usa-color-green-warm-10: rgb(231 234 183);
+    /* !-usa/color/green-warm/20 */
+    --usa-color-green-warm-20: rgb(203 209 122);
+    /* !-usa/color/green-warm/30 */
+    --usa-color-green-warm-30: rgb(166 181 87);
+    /* !-usa/color/green-warm/40 */
+    --usa-color-green-warm-40: rgb(138 152 75);
+    /* !-usa/color/green-warm/50 */
+    --usa-color-green-warm-50: rgb(111 122 65);
+    /* !-usa/color/green-warm/60 */
+    --usa-color-green-warm-60: rgb(90 95 56);
+    /* !-usa/color/green-warm/70 */
+    --usa-color-green-warm-70: rgb(69 71 47);
+    /* !-usa/color/green-warm/80 */
+    --usa-color-green-warm-80: rgb(45 47 33);
+    /* !-usa/color/green-warm/90 */
+    --usa-color-green-warm-90: rgb(23 23 18);
+    /* !-usa/color/green-warm/5v */
+    --usa-color-green-warm-5v: rgb(245 251 193);
+    /* !-usa/color/green-warm/10v */
+    --usa-color-green-warm-10v: rgb(231 244 52);
+    /* !-usa/color/green-warm/20v */
+    --usa-color-green-warm-20v: rgb(197 211 10);
+    /* !-usa/color/green-warm/30v */
+    --usa-color-green-warm-30v: rgb(163 183 44);
+    /* !-usa/color/green-warm/40v */
+    --usa-color-green-warm-40v: rgb(126 156 29);
+    /* !-usa/color/green-warm/50v */
+    --usa-color-green-warm-50v: rgb(106 125 0);
+    /* !-usa/color/green-warm/60v */
+    --usa-color-green-warm-60v: rgb(90 102 19);
+    /* !-usa/color/green-warm/70v */
+    --usa-color-green-warm-70v: rgb(75 78 16);
+    /* !-usa/color/green-warm/80v */
+    --usa-color-green-warm-80v: rgb(56 56 11);
+    /* !-usa/color/mint/5 */
+    --usa-color-mint-5: rgb(219 246 237);
+    /* !-usa/color/mint/10 */
+    --usa-color-mint-10: rgb(199 239 226);
+    /* !-usa/color/mint/20 */
+    --usa-color-mint-20: rgb(146 217 187);
+    /* !-usa/color/mint/30 */
+    --usa-color-mint-30: rgb(90 191 149);
+    /* !-usa/color/mint/40 */
+    --usa-color-mint-40: rgb(52 163 126);
+    /* !-usa/color/mint/50 */
+    --usa-color-mint-50: rgb(46 131 103);
+    /* !-usa/color/mint/60 */
+    --usa-color-mint-60: rgb(40 104 70);
+    /* !-usa/color/mint/70 */
+    --usa-color-mint-70: rgb(32 78 52);
+    /* !-usa/color/mint/80 */
+    --usa-color-mint-80: rgb(25 51 36);
+    /* !-usa/color/mint/90 */
+    --usa-color-mint-90: rgb(13 26 18);
+    /* !-usa/color/mint/5v */
+    --usa-color-mint-5v: rgb(201 251 235);
+    /* !-usa/color/mint/10v */
+    --usa-color-mint-10v: rgb(131 252 212);
+    /* !-usa/color/mint/20v */
+    --usa-color-mint-20v: rgb(12 237 166);
+    /* !-usa/color/mint/30v */
+    --usa-color-mint-30v: rgb(4 197 133);
+    /* !-usa/color/mint/40v */
+    --usa-color-mint-40v: rgb(0 168 113);
+    /* !-usa/color/mint/50v */
+    --usa-color-mint-50v: rgb(0 134 89);
+    /* !-usa/color/mint/60v */
+    --usa-color-mint-60v: rgb(20 105 71);
+    /* !-usa/color/mint/70v */
+    --usa-color-mint-70v: rgb(12 78 41);
+    /* !-usa/color/mint/80v */
+    --usa-color-mint-80v: rgb(13 53 30);
+    /* !-usa/color/mint-cool/5 */
+    --usa-color-mint-cool-5: rgb(224 247 246);
+    /* !-usa/color/mint-cool/10 */
+    --usa-color-mint-cool-10: rgb(196 238 235);
+    /* !-usa/color/mint-cool/20 */
+    --usa-color-mint-cool-20: rgb(155 212 207);
+    /* !-usa/color/mint-cool/30 */
+    --usa-color-mint-cool-30: rgb(111 186 179);
+    /* !-usa/color/mint-cool/40 */
+    --usa-color-mint-cool-40: rgb(79 158 153);
+    /* !-usa/color/mint-cool/50 */
+    --usa-color-mint-cool-50: rgb(64 128 126);
+    /* !-usa/color/mint-cool/60 */
+    --usa-color-mint-cool-60: rgb(55 100 98);
+    /* !-usa/color/mint-cool/70 */
+    --usa-color-mint-cool-70: rgb(42 75 69);
+    /* !-usa/color/mint-cool/80 */
+    --usa-color-mint-cool-80: rgb(32 49 49);
+    /* !-usa/color/mint-cool/90 */
+    --usa-color-mint-cool-90: rgb(17 24 24);
+    /* !-usa/color/mint-cool/5v */
+    --usa-color-mint-cool-5v: rgb(213 251 243);
+    /* !-usa/color/mint-cool/10v */
+    --usa-color-mint-cool-10v: rgb(126 251 225);
+    /* !-usa/color/mint-cool/20v */
+    --usa-color-mint-cool-20v: rgb(41 225 203);
+    /* !-usa/color/mint-cool/30v */
+    --usa-color-mint-cool-30v: rgb(29 194 174);
+    /* !-usa/color/mint-cool/40v */
+    --usa-color-mint-cool-40v: rgb(0 163 152);
+    /* !-usa/color/mint-cool/50v */
+    --usa-color-mint-cool-50v: rgb(0 132 128);
+    /* !-usa/color/mint-cool/60v */
+    --usa-color-mint-cool-60v: rgb(15 100 96);
+    /* !-usa/color/mint-cool/70v */
+    --usa-color-mint-cool-70v: rgb(11 75 63);
+    /* !-usa/color/mint-cool/80v */
+    --usa-color-mint-cool-80v: rgb(18 49 49);
+    /* !-usa/color/cyan/5 */
+    --usa-color-cyan-5: rgb(231 246 248);
+    /* !-usa/color/cyan/10 */
+    --usa-color-cyan-10: rgb(204 236 242);
+    /* !-usa/color/cyan/20 */
+    --usa-color-cyan-20: rgb(153 222 234);
+    /* !-usa/color/cyan/30 */
+    --usa-color-cyan-30: rgb(93 192 209);
+    /* !-usa/color/cyan/40 */
+    --usa-color-cyan-40: rgb(68 157 172);
+    /* !-usa/color/cyan/50 */
+    --usa-color-cyan-50: rgb(22 128 146);
+    /* !-usa/color/cyan/60 */
+    --usa-color-cyan-60: rgb(42 100 109);
+    /* !-usa/color/cyan/70 */
+    --usa-color-cyan-70: rgb(44 74 78);
+    /* !-usa/color/cyan/80 */
+    --usa-color-cyan-80: rgb(32 49 51);
+    /* !-usa/color/cyan/90 */
+    --usa-color-cyan-90: rgb(17 24 25);
+    /* !-usa/color/cyan/5v */
+    --usa-color-cyan-5v: rgb(229 250 255);
+    /* !-usa/color/cyan/10v */
+    --usa-color-cyan-10v: rgb(168 242 255);
+    /* !-usa/color/cyan/20v */
+    --usa-color-cyan-20v: rgb(82 218 242);
+    /* !-usa/color/cyan/30v */
+    --usa-color-cyan-30v: rgb(0 189 227);
+    /* !-usa/color/cyan/40v */
+    --usa-color-cyan-40v: rgb(0 158 193);
+    /* !-usa/color/cyan/50v */
+    --usa-color-cyan-50v: rgb(0 129 161);
+    /* !-usa/color/cyan/60v */
+    --usa-color-cyan-60v: rgb(0 104 125);
+    /* !-usa/color/cyan/70v */
+    --usa-color-cyan-70v: rgb(14 79 92);
+    /* !-usa/color/cyan/80v */
+    --usa-color-cyan-80v: rgb(9 59 68);
+    /* !-usa/color/blue/5 */
+    --usa-color-blue-5: rgb(239 246 251);
+    /* !-usa/color/blue/10 */
+    --usa-color-blue-10: rgb(217 232 246);
+    /* !-usa/color/blue/20 */
+    --usa-color-blue-20: rgb(170 205 236);
+    /* !-usa/color/blue/30 */
+    --usa-color-blue-30: rgb(115 179 231);
+    /* !-usa/color/blue/40 */
+    --usa-color-blue-40: rgb(79 151 209);
+    /* !-usa/color/blue/50 */
+    --usa-color-blue-50: rgb(35 120 195);
+    /* !-usa/color/blue/60 */
+    --usa-color-blue-60: rgb(44 96 138);
+    /* !-usa/color/blue/70 */
+    --usa-color-blue-70: rgb(39 72 99);
+    /* !-usa/color/blue/80 */
+    --usa-color-blue-80: rgb(31 48 62);
+    /* !-usa/color/blue/90 */
+    --usa-color-blue-90: rgb(17 24 29);
+    /* !-usa/color/blue/5v */
+    --usa-color-blue-5v: rgb(232 245 255);
+    /* !-usa/color/blue/10v */
+    --usa-color-blue-10v: rgb(207 232 255);
+    /* !-usa/color/blue/20v */
+    --usa-color-blue-20v: rgb(161 211 255);
+    /* !-usa/color/blue/30v */
+    --usa-color-blue-30v: rgb(88 180 255);
+    /* !-usa/color/blue/40v */
+    --usa-color-blue-40v: rgb(36 145 255);
+    /* !-usa/color/blue/50v */
+    --usa-color-blue-50v: rgb(0 118 214);
+    /* !-usa/color/blue/60v */
+    --usa-color-blue-60v: rgb(0 94 162);
+    /* !-usa/color/blue/70v */
+    --usa-color-blue-70v: rgb(11 71 120);
+    /* !-usa/color/blue/80v */
+    --usa-color-blue-80v: rgb(17 47 78);
+    /* !-usa/color/blue-cool/5 */
+    --usa-color-blue-cool-5: rgb(231 242 245);
+    /* !-usa/color/blue-cool/10 */
+    --usa-color-blue-cool-10: rgb(218 233 238);
+    /* !-usa/color/blue-cool/20 */
+    --usa-color-blue-cool-20: rgb(173 207 220);
+    /* !-usa/color/blue-cool/30 */
+    --usa-color-blue-cool-30: rgb(130 180 201);
+    /* !-usa/color/blue-cool/40 */
+    --usa-color-blue-cool-40: rgb(100 153 175);
+    /* !-usa/color/blue-cool/50 */
+    --usa-color-blue-cool-50: rgb(58 125 149);
+    /* !-usa/color/blue-cool/60 */
+    --usa-color-blue-cool-60: rgb(46 98 118);
+    /* !-usa/color/blue-cool/70 */
+    --usa-color-blue-cool-70: rgb(34 74 88);
+    /* !-usa/color/blue-cool/80 */
+    --usa-color-blue-cool-80: rgb(20 51 61);
+    /* !-usa/color/blue-cool/90 */
+    --usa-color-blue-cool-90: rgb(15 25 28);
+    /* !-usa/color/blue-cool/5v */
+    --usa-color-blue-cool-5v: rgb(225 243 248);
+    /* !-usa/color/blue-cool/10v */
+    --usa-color-blue-cool-10v: rgb(195 235 250);
+    /* !-usa/color/blue-cool/20v */
+    --usa-color-blue-cool-20v: rgb(151 212 234);
+    /* !-usa/color/blue-cool/30v */
+    --usa-color-blue-cool-30v: rgb(89 185 222);
+    /* !-usa/color/blue-cool/40v */
+    --usa-color-blue-cool-40v: rgb(40 160 203);
+    /* !-usa/color/blue-cool/50v */
+    --usa-color-blue-cool-50v: rgb(13 126 162);
+    /* !-usa/color/blue-cool/60v */
+    --usa-color-blue-cool-60v: rgb(7 100 141);
+    /* !-usa/color/blue-cool/70v */
+    --usa-color-blue-cool-70v: rgb(7 75 105);
+    /* !-usa/color/blue-cool/80v */
+    --usa-color-blue-cool-80v: rgb(0 45 63);
+    /* !-usa/color/blue-warm/5 */
+    --usa-color-blue-warm-5: rgb(236 241 247);
+    /* !-usa/color/blue-warm/10 */
+    --usa-color-blue-warm-10: rgb(225 231 241);
+    /* !-usa/color/blue-warm/20 */
+    --usa-color-blue-warm-20: rgb(187 202 228);
+    /* !-usa/color/blue-warm/30 */
+    --usa-color-blue-warm-30: rgb(152 175 210);
+    /* !-usa/color/blue-warm/40 */
+    --usa-color-blue-warm-40: rgb(114 146 199);
+    /* !-usa/color/blue-warm/50 */
+    --usa-color-blue-warm-50: rgb(74 119 180);
+    /* !-usa/color/blue-warm/60 */
+    --usa-color-blue-warm-60: rgb(52 93 150);
+    /* !-usa/color/blue-warm/70 */
+    --usa-color-blue-warm-70: rgb(47 70 104);
+    /* !-usa/color/blue-warm/80 */
+    --usa-color-blue-warm-80: rgb(37 47 62);
+    /* !-usa/color/blue-warm/90 */
+    --usa-color-blue-warm-90: rgb(19 23 31);
+    /* !-usa/color/blue-warm/5v */
+    --usa-color-blue-warm-5v: rgb(237 245 255);
+    /* !-usa/color/blue-warm/10v */
+    --usa-color-blue-warm-10v: rgb(212 229 255);
+    /* !-usa/color/blue-warm/20v */
+    --usa-color-blue-warm-20v: rgb(173 205 255);
+    /* !-usa/color/blue-warm/30v */
+    --usa-color-blue-warm-30v: rgb(129 174 252);
+    /* !-usa/color/blue-warm/40v */
+    --usa-color-blue-warm-40v: rgb(89 148 246);
+    /* !-usa/color/blue-warm/50v */
+    --usa-color-blue-warm-50v: rgb(38 114 222);
+    /* !-usa/color/blue-warm/60v */
+    --usa-color-blue-warm-60v: rgb(0 80 216);
+    /* !-usa/color/blue-warm/70v */
+    --usa-color-blue-warm-70v: rgb(26 68 128);
+    /* !-usa/color/blue-warm/80v */
+    --usa-color-blue-warm-80v: rgb(22 46 81);
+    /* !-usa/color/indigo/5 */
+    --usa-color-indigo-5: rgb(239 239 248);
+    /* !-usa/color/indigo/10 */
+    --usa-color-indigo-10: rgb(229 228 250);
+    /* !-usa/color/indigo/20 */
+    --usa-color-indigo-20: rgb(197 197 243);
+    /* !-usa/color/indigo/30 */
+    --usa-color-indigo-30: rgb(165 168 235);
+    /* !-usa/color/indigo/40 */
+    --usa-color-indigo-40: rgb(136 137 219);
+    /* !-usa/color/indigo/50 */
+    --usa-color-indigo-50: rgb(103 108 200);
+    /* !-usa/color/indigo/60 */
+    --usa-color-indigo-60: rgb(77 82 175);
+    /* !-usa/color/indigo/70 */
+    --usa-color-indigo-70: rgb(61 64 118);
+    /* !-usa/color/indigo/80 */
+    --usa-color-indigo-80: rgb(43 44 64);
+    /* !-usa/color/indigo/90 */
+    --usa-color-indigo-90: rgb(22 23 31);
+    /* !-usa/color/indigo/5v */
+    --usa-color-indigo-5v: rgb(240 240 255);
+    /* !-usa/color/indigo/10v */
+    --usa-color-indigo-10v: rgb(224 224 255);
+    /* !-usa/color/indigo/20v */
+    --usa-color-indigo-20v: rgb(204 206 255);
+    /* !-usa/color/indigo/30v */
+    --usa-color-indigo-30v: rgb(163 167 250);
+    /* !-usa/color/indigo/40v */
+    --usa-color-indigo-40v: rgb(130 137 255);
+    /* !-usa/color/indigo/50v */
+    --usa-color-indigo-50v: rgb(101 107 215);
+    /* !-usa/color/indigo/60v */
+    --usa-color-indigo-60v: rgb(74 80 196);
+    /* !-usa/color/indigo/70v */
+    --usa-color-indigo-70v: rgb(51 51 163);
+    /* !-usa/color/indigo/80v */
+    --usa-color-indigo-80v: rgb(33 36 99);
+    /* !-usa/color/indigo-cool/5 */
+    --usa-color-indigo-cool-5: rgb(238 240 249);
+    /* !-usa/color/indigo-cool/10 */
+    --usa-color-indigo-cool-10: rgb(225 230 249);
+    /* !-usa/color/indigo-cool/20 */
+    --usa-color-indigo-cool-20: rgb(187 200 245);
+    /* !-usa/color/indigo-cool/30 */
+    --usa-color-indigo-cool-30: rgb(150 171 238);
+    /* !-usa/color/indigo-cool/40 */
+    --usa-color-indigo-cool-40: rgb(107 142 232);
+    /* !-usa/color/indigo-cool/50 */
+    --usa-color-indigo-cool-50: rgb(73 111 216);
+    /* !-usa/color/indigo-cool/60 */
+    --usa-color-indigo-cool-60: rgb(63 87 166);
+    /* !-usa/color/indigo-cool/70 */
+    --usa-color-indigo-cool-70: rgb(55 66 116);
+    /* !-usa/color/indigo-cool/80 */
+    --usa-color-indigo-cool-80: rgb(41 45 66);
+    /* !-usa/color/indigo-cool/90 */
+    --usa-color-indigo-cool-90: rgb(21 22 34);
+    /* !-usa/color/indigo-cool/5v */
+    --usa-color-indigo-cool-5v: rgb(237 240 255);
+    /* !-usa/color/indigo-cool/10v */
+    --usa-color-indigo-cool-10v: rgb(222 229 255);
+    /* !-usa/color/indigo-cool/20v */
+    --usa-color-indigo-cool-20v: rgb(184 200 255);
+    /* !-usa/color/indigo-cool/30v */
+    --usa-color-indigo-cool-30v: rgb(148 173 255);
+    /* !-usa/color/indigo-cool/40v */
+    --usa-color-indigo-cool-40v: rgb(98 142 244);
+    /* !-usa/color/indigo-cool/50v */
+    --usa-color-indigo-cool-50v: rgb(72 102 255);
+    /* !-usa/color/indigo-cool/60v */
+    --usa-color-indigo-cool-60v: rgb(62 77 237);
+    /* !-usa/color/indigo-cool/70v */
+    --usa-color-indigo-cool-70v: rgb(34 47 191);
+    /* !-usa/color/indigo-cool/80v */
+    --usa-color-indigo-cool-80v: rgb(27 43 133);
+    /* !-usa/color/indigo-warm/5 */
+    --usa-color-indigo-warm-5: rgb(241 239 247);
+    /* !-usa/color/indigo-warm/10 */
+    --usa-color-indigo-warm-10: rgb(231 227 250);
+    /* !-usa/color/indigo-warm/20 */
+    --usa-color-indigo-warm-20: rgb(203 196 242);
+    /* !-usa/color/indigo-warm/30 */
+    --usa-color-indigo-warm-30: rgb(175 165 232);
+    /* !-usa/color/indigo-warm/40 */
+    --usa-color-indigo-warm-40: rgb(146 135 216);
+    /* !-usa/color/indigo-warm/50 */
+    --usa-color-indigo-warm-50: rgb(118 101 209);
+    /* !-usa/color/indigo-warm/60 */
+    --usa-color-indigo-warm-60: rgb(94 81 158);
+    /* !-usa/color/indigo-warm/70 */
+    --usa-color-indigo-warm-70: rgb(69 60 123);
+    /* !-usa/color/indigo-warm/80 */
+    --usa-color-indigo-warm-80: rgb(46 44 64);
+    /* !-usa/color/indigo-warm/90 */
+    --usa-color-indigo-warm-90: rgb(24 22 29);
+    /* !-usa/color/indigo-warm/5v */
+    --usa-color-indigo-warm-5v: rgb(245 242 255);
+    /* !-usa/color/indigo-warm/10v */
+    --usa-color-indigo-warm-10v: rgb(228 222 255);
+    /* !-usa/color/indigo-warm/20v */
+    --usa-color-indigo-warm-20v: rgb(207 196 253);
+    /* !-usa/color/indigo-warm/30v */
+    --usa-color-indigo-warm-30v: rgb(182 159 255);
+    /* !-usa/color/indigo-warm/40v */
+    --usa-color-indigo-warm-40v: rgb(150 126 251);
+    /* !-usa/color/indigo-warm/50v */
+    --usa-color-indigo-warm-50v: rgb(116 95 233);
+    /* !-usa/color/indigo-warm/60v */
+    --usa-color-indigo-warm-60v: rgb(89 66 210);
+    /* !-usa/color/indigo-warm/70v */
+    --usa-color-indigo-warm-70v: rgb(61 44 157);
+    /* !-usa/color/indigo-warm/80v */
+    --usa-color-indigo-warm-80v: rgb(38 31 91);
+    /* !-usa/color/violet/5 */
+    --usa-color-violet-5: rgb(244 241 249);
+    /* !-usa/color/violet/10 */
+    --usa-color-violet-10: rgb(235 227 249);
+    /* !-usa/color/violet/20 */
+    --usa-color-violet-20: rgb(208 195 233);
+    /* !-usa/color/violet/30 */
+    --usa-color-violet-30: rgb(184 162 227);
+    /* !-usa/color/violet/40 */
+    --usa-color-violet-40: rgb(157 132 210);
+    /* !-usa/color/violet/50 */
+    --usa-color-violet-50: rgb(129 104 179);
+    /* !-usa/color/violet/60 */
+    --usa-color-violet-60: rgb(102 81 144);
+    /* !-usa/color/violet/70 */
+    --usa-color-violet-70: rgb(76 61 105);
+    /* !-usa/color/violet/80 */
+    --usa-color-violet-80: rgb(49 43 63);
+    /* !-usa/color/violet/90 */
+    --usa-color-violet-90: rgb(24 22 29);
+    /* !-usa/color/violet/5v */
+    --usa-color-violet-5v: rgb(247 242 255);
+    /* !-usa/color/violet/10v */
+    --usa-color-violet-10v: rgb(237 227 255);
+    /* !-usa/color/violet/20v */
+    --usa-color-violet-20v: rgb(213 191 255);
+    /* !-usa/color/violet/30v */
+    --usa-color-violet-30v: rgb(195 157 235);
+    /* !-usa/color/violet/40v */
+    --usa-color-violet-40v: rgb(173 121 233);
+    /* !-usa/color/violet/50v */
+    --usa-color-violet-50v: rgb(147 85 220);
+    /* !-usa/color/violet/60v */
+    --usa-color-violet-60v: rgb(120 60 185);
+    /* !-usa/color/violet/70v */
+    --usa-color-violet-70v: rgb(84 39 143);
+    /* !-usa/color/violet/80v */
+    --usa-color-violet-80v: rgb(57 33 94);
+    /* !-usa/color/violet-warm/5 */
+    --usa-color-violet-warm-5: rgb(248 240 249);
+    /* !-usa/color/violet-warm/10 */
+    --usa-color-violet-warm-10: rgb(246 223 248);
+    /* !-usa/color/violet-warm/20 */
+    --usa-color-violet-warm-20: rgb(226 190 228);
+    /* !-usa/color/violet-warm/30 */
+    --usa-color-violet-warm-30: rgb(210 154 216);
+    /* !-usa/color/violet-warm/40 */
+    --usa-color-violet-warm-40: rgb(191 119 200);
+    /* !-usa/color/violet-warm/50 */
+    --usa-color-violet-warm-50: rgb(176 74 189);
+    /* !-usa/color/violet-warm/60 */
+    --usa-color-violet-warm-60: rgb(134 67 129);
+    /* !-usa/color/violet-warm/70 */
+    --usa-color-violet-warm-70: rgb(92 57 90);
+    /* !-usa/color/violet-warm/80 */
+    --usa-color-violet-warm-80: rgb(56 41 54);
+    /* !-usa/color/violet-warm/90 */
+    --usa-color-violet-warm-90: rgb(27 21 27);
+    /* !-usa/color/violet-warm/5v */
+    --usa-color-violet-warm-5v: rgb(254 242 255);
+    /* !-usa/color/violet-warm/10v */
+    --usa-color-violet-warm-10v: rgb(251 220 255);
+    /* !-usa/color/violet-warm/20v */
+    --usa-color-violet-warm-20v: rgb(244 178 255);
+    /* !-usa/color/violet-warm/30v */
+    --usa-color-violet-warm-30v: rgb(238 131 255);
+    /* !-usa/color/violet-warm/40v */
+    --usa-color-violet-warm-40v: rgb(216 91 239);
+    /* !-usa/color/violet-warm/50v */
+    --usa-color-violet-warm-50v: rgb(190 50 208);
+    /* !-usa/color/violet-warm/60v */
+    --usa-color-violet-warm-60v: rgb(147 52 140);
+    /* !-usa/color/violet-warm/70v */
+    --usa-color-violet-warm-70v: rgb(113 30 108);
+    /* !-usa/color/violet-warm/80v */
+    --usa-color-violet-warm-80v: rgb(72 20 65);
+    /* !-usa/color/magenta/5 */
+    --usa-color-magenta-5: rgb(249 240 242);
+    /* !-usa/color/magenta/10 */
+    --usa-color-magenta-10: rgb(246 225 232);
+    /* !-usa/color/magenta/20 */
+    --usa-color-magenta-20: rgb(240 187 204);
+    /* !-usa/color/magenta/30 */
+    --usa-color-magenta-30: rgb(232 149 179);
+    /* !-usa/color/magenta/40 */
+    --usa-color-magenta-40: rgb(224 105 159);
+    /* !-usa/color/magenta/50 */
+    --usa-color-magenta-50: rgb(200 66 129);
+    /* !-usa/color/magenta/60 */
+    --usa-color-magenta-60: rgb(139 69 102);
+    /* !-usa/color/magenta/70 */
+    --usa-color-magenta-70: rgb(102 54 75);
+    /* !-usa/color/magenta/80 */
+    --usa-color-magenta-80: rgb(64 39 49);
+    /* !-usa/color/magenta/90 */
+    --usa-color-magenta-90: rgb(27 22 23);
+    /* !-usa/color/magenta/5v */
+    --usa-color-magenta-5v: rgb(255 242 245);
+    /* !-usa/color/magenta/10v */
+    --usa-color-magenta-10v: rgb(255 221 234);
+    /* !-usa/color/magenta/20v */
+    --usa-color-magenta-20v: rgb(255 180 207);
+    /* !-usa/color/magenta/30v */
+    --usa-color-magenta-30v: rgb(255 135 178);
+    /* !-usa/color/magenta/40v */
+    --usa-color-magenta-40v: rgb(253 68 150);
+    /* !-usa/color/magenta/50v */
+    --usa-color-magenta-50v: rgb(215 45 121);
+    /* !-usa/color/magenta/60v */
+    --usa-color-magenta-60v: rgb(171 33 101);
+    /* !-usa/color/magenta/70v */
+    --usa-color-magenta-70v: rgb(115 31 68);
+    /* !-usa/color/magenta/80v */
+    --usa-color-magenta-80v: rgb(79 23 46);
+    /* !-usa/color/gray/1 */
+    --usa-color-gray-1: rgb(252 252 252);
+    /* !-usa/color/gray/2 */
+    --usa-color-gray-2: rgb(249 249 249);
+    /* !-usa/color/gray/3 */
+    --usa-color-gray-3: rgb(246 246 246);
+    /* !-usa/color/gray/4 */
+    --usa-color-gray-4: rgb(243 243 243);
+    /* !-usa/color/gray/5 */
+    --usa-color-gray-5: rgb(240 240 240);
+    /* !-usa/color/gray/10 */
+    --usa-color-gray-10: rgb(230 230 230);
+    /* !-usa/color/gray/20 */
+    --usa-color-gray-20: rgb(201 201 201);
+    /* !-usa/color/gray/30 */
+    --usa-color-gray-30: rgb(173 173 173);
+    /* !-usa/color/gray/40 */
+    --usa-color-gray-40: rgb(145 145 145);
+    /* !-usa/color/gray/50 */
+    --usa-color-gray-50: rgb(117 117 117);
+    /* !-usa/color/gray/60 */
+    --usa-color-gray-60: rgb(92 92 92);
+    /* !-usa/color/gray/70 */
+    --usa-color-gray-70: rgb(69 69 69);
+    /* !-usa/color/gray/80 */
+    --usa-color-gray-80: rgb(46 46 46);
+    /* !-usa/color/gray/90 */
+    --usa-color-gray-90: rgb(27 27 27);
+    /* !-usa/color/gray-cool/1 */
+    --usa-color-gray-cool-1: rgb(251 252 253);
+    /* !-usa/color/gray-cool/2 */
+    --usa-color-gray-cool-2: rgb(247 249 250);
+    /* !-usa/color/gray-cool/3 */
+    --usa-color-gray-cool-3: rgb(245 246 247);
+    /* !-usa/color/gray-cool/4 */
+    --usa-color-gray-cool-4: rgb(241 243 246);
+    /* !-usa/color/gray-cool/5 */
+    --usa-color-gray-cool-5: rgb(237 239 240);
+    /* !-usa/color/gray-cool/10 */
+    --usa-color-gray-cool-10: rgb(223 225 226);
+    /* !-usa/color/gray-cool/20 */
+    --usa-color-gray-cool-20: rgb(198 202 206);
+    /* !-usa/color/gray-cool/30 */
+    --usa-color-gray-cool-30: rgb(169 174 177);
+    /* !-usa/color/gray-cool/40 */
+    --usa-color-gray-cool-40: rgb(141 146 151);
+    /* !-usa/color/gray-cool/50 */
+    --usa-color-gray-cool-50: rgb(113 118 122);
+    /* !-usa/color/gray-cool/60 */
+    --usa-color-gray-cool-60: rgb(86 92 101);
+    /* !-usa/color/gray-cool/70 */
+    --usa-color-gray-cool-70: rgb(61 69 81);
+    /* !-usa/color/gray-cool/80 */
+    --usa-color-gray-cool-80: rgb(45 46 47);
+    /* !-usa/color/gray-cool/90 */
+    --usa-color-gray-cool-90: rgb(28 29 31);
+    /* !-usa/color/gray-warm/1 */
+    --usa-color-gray-warm-1: rgb(252 252 251);
+    /* !-usa/color/gray-warm/2 */
+    --usa-color-gray-warm-2: rgb(249 249 247);
+    /* !-usa/color/gray-warm/3 */
+    --usa-color-gray-warm-3: rgb(246 246 242);
+    /* !-usa/color/gray-warm/4 */
+    --usa-color-gray-warm-4: rgb(245 245 240);
+    /* !-usa/color/gray-warm/5 */
+    --usa-color-gray-warm-5: rgb(240 240 236);
+    /* !-usa/color/gray-warm/10 */
+    --usa-color-gray-warm-10: rgb(230 230 226);
+    /* !-usa/color/gray-warm/20 */
+    --usa-color-gray-warm-20: rgb(202 201 192);
+    /* !-usa/color/gray-warm/30 */
+    --usa-color-gray-warm-30: rgb(175 174 162);
+    /* !-usa/color/gray-warm/40 */
+    --usa-color-gray-warm-40: rgb(146 146 133);
+    /* !-usa/color/gray-warm/50 */
+    --usa-color-gray-warm-50: rgb(118 118 106);
+    /* !-usa/color/gray-warm/60 */
+    --usa-color-gray-warm-60: rgb(93 93 82);
+    /* !-usa/color/gray-warm/70 */
+    --usa-color-gray-warm-70: rgb(69 69 64);
+    /* !-usa/color/gray-warm/80 */
+    --usa-color-gray-warm-80: rgb(46 46 42);
+    /* !-usa/color/gray-warm/90 */
+    --usa-color-gray-warm-90: rgb(23 23 22);
+    /* !-usa/color/white */
+    --usa-color-white: rgb(255 255 255);
+    /* !-usa/color/black */
+    --usa-color-black: rgb(0 0 0);
+    /* !-usa/color/white-transparent/5 */
+    --usa-color-white-transparent-5: rgb(255 255 255 / 1%);
+    /* !-usa/color/white-transparent/10 */
+    --usa-color-white-transparent-10: rgb(255 255 255 / 10%);
+    /* !-usa/color/white-transparent/20 */
+    --usa-color-white-transparent-20: rgb(255 255 255 / 20%);
+    /* !-usa/color/white-transparent/30 */
+    --usa-color-white-transparent-30: rgb(255 255 255 / 30%);
+    /* !-usa/color/white-transparent/40 */
+    --usa-color-white-transparent-40: rgb(255 255 255 / 40%);
+    /* !-usa/color/white-transparent/50 */
+    --usa-color-white-transparent-50: rgb(255 255 255 / 50%);
+    /* !-usa/color/white-transparent/60 */
+    --usa-color-white-transparent-60: rgb(255 255 255 / 60%);
+    /* !-usa/color/white-transparent/70 */
+    --usa-color-white-transparent-70: rgb(255 255 255 / 70%);
+    /* !-usa/color/white-transparent/80 */
+    --usa-color-white-transparent-80: rgb(255 255 255 / 80%);
+    /* !-usa/color/white-transparent/90 */
+    --usa-color-white-transparent-90: rgb(255 255 255 / 90%);
+    /* !-usa/color/black-transparent/5 */
+    --usa-color-black-transparent-5: rgb(0 0 0 / 1%);
+    /* !-usa/color/black-transparent/10 */
+    --usa-color-black-transparent-10: rgb(0 0 0 / 10%);
+    /* !-usa/color/black-transparent/20 */
+    --usa-color-black-transparent-20: rgb(0 0 0 / 20%);
+    /* !-usa/color/black-transparent/30 */
+    --usa-color-black-transparent-30: rgb(0 0 0 / 30%);
+    /* !-usa/color/black-transparent/40 */
+    --usa-color-black-transparent-40: rgb(0 0 0 / 40%);
+    /* !-usa/color/black-transparent/50 */
+    --usa-color-black-transparent-50: rgb(0 0 0 / 50%);
+    /* !-usa/color/black-transparent/60 */
+    --usa-color-black-transparent-60: rgb(0 0 0 / 60%);
+    /* !-usa/color/black-transparent/70 */
+    --usa-color-black-transparent-70: rgb(0 0 0 / 70%);
+    /* !-usa/color/black-transparent/80 */
+    --usa-color-black-transparent-80: rgb(0 0 0 / 80%);
+    /* !-usa/color/black-transparent/90 */
+    --usa-color-black-transparent-90: rgb(0 0 0 / 90%);
+    /* !-usa/color/none */
+    --usa-color-none: rgb(255 255 255 / 0%);
+
+    /* Spacing */
+    /* !-usa/spacing/0 */
+    --usa-spacing-0: 0px;
+    /* !-usa/spacing/1 */
+    --usa-spacing-1: 8px;
+    /* !-usa/spacing/2 */
+    --usa-spacing-2: 16px;
+    /* !-usa/spacing/3 */
+    --usa-spacing-3: 24px;
+    /* !-usa/spacing/4 */
+    --usa-spacing-4: 32px;
+    /* !-usa/spacing/5 */
+    --usa-spacing-5: 40px;
+    /* !-usa/spacing/6 */
+    --usa-spacing-6: 48px;
+    /* !-usa/spacing/7 */
+    --usa-spacing-7: 56px;
+    /* !-usa/spacing/8 */
+    --usa-spacing-8: 64px;
+    /* !-usa/spacing/9 */
+    --usa-spacing-9: 72px;
+    /* !-usa/spacing/10 */
+    --usa-spacing-10: 80px;
+    /* !-usa/spacing/15 */
+    --usa-spacing-15: 120px;
+    /* !-usa/spacing/105 */
+    --usa-spacing-105: 12px;
+    /* !-usa/spacing/205 */
+    --usa-spacing-205: 20px;
+    /* !-usa/spacing/1px */
+    --usa-spacing-1px: 1px;
+    /* !-usa/spacing/2px */
+    --usa-spacing-2px: 2px;
+    /* !-usa/spacing/05 */
+    --usa-spacing-05: 4px;
+    /* !-usa/spacing/card */
+    --usa-spacing-card: 160px;
+    /* !-usa/spacing/card-lg */
+    --usa-spacing-card-lg: 240px;
+    /* !-usa/spacing/mobile */
+    --usa-spacing-mobile: 320px;
+    /* !-usa/spacing/mobile-lg */
+    --usa-spacing-mobile-lg: 480px;
+    /* !-usa/spacing/tablet */
+    --usa-spacing-tablet: 640px;
+    /* !-usa/spacing/tablet-lg */
+    --usa-spacing-tablet-lg: 880px;
+    /* !-usa/spacing/desktop */
+    --usa-spacing-desktop: 1024px;
+    /* !-usa/spacing/desktop-lg */
+    --usa-spacing-desktop-lg: 1200px;
+    /* !-usa/spacing/widescreen */
+    --usa-spacing-widescreen: 1400px;
+    /* !-usa/spacing/touch-minimum */
+    --usa-spacing-touch-minimum: var(--usa-spacing-6);
+    /* !-usa/spacing/pointer-minimum */
+    --usa-spacing-pointer-minimum: var(--usa-spacing-3);
+
+    /* Font */
+    /* !-usa/font-size/1 */
+    --usa-font-size-1: 12px;
+    /* !-usa/font-size/2 */
+    --usa-font-size-2: 13px;
+    /* !-usa/font-size/3 */
+    --usa-font-size-3: 14px;
+    /* !-usa/font-size/4 */
+    --usa-font-size-4: 15px;
+    /* !-usa/font-size/5 */
+    --usa-font-size-5: 16px;
+    /* !-usa/font-size/6 */
+    --usa-font-size-6: 17px;
+    /* !-usa/font-size/7 */
+    --usa-font-size-7: 18px;
+    /* !-usa/font-size/8 */
+    --usa-font-size-8: 20px;
+    /* !-usa/font-size/9 */
+    --usa-font-size-9: 22px;
+    /* !-usa/font-size/10 */
+    --usa-font-size-10: 24px;
+    /* !-usa/font-size/11 */
+    --usa-font-size-11: 28px;
+    /* !-usa/font-size/12 */
+    --usa-font-size-12: 32px;
+    /* !-usa/font-size/13 */
+    --usa-font-size-13: 36px;
+    /* !-usa/font-size/14 */
+    --usa-font-size-14: 40px;
+    /* !-usa/font-size/15 */
+    --usa-font-size-15: 48px;
+    /* !-usa/font-size/16 */
+    --usa-font-size-16: 56px;
+    /* !-usa/font-size/17 */
+    --usa-font-size-17: 64px;
+    /* !-usa/font-size/18 */
+    --usa-font-size-18: 80px;
+    /* !-usa/font-size/19 */
+    --usa-font-size-19: 120px;
+    /* !-usa/font-size/20 */
+    --usa-font-size-20: 140px;
+    /* !-usa/font-size/micro */
+    --usa-font-size-micro: 10px;
+
+    /* Radius */
+    /* !-usa/radius/none */
+    --usa-radius-none: 0px;
+    /* !-usa/radius/pill */
+    --usa-radius-pill: 1000px;
+
+    /* Font type / Proto */
+    /* !-usa/font-family/proto */
+    --usa-font-family-proto: "Comic Sans MS";
+    /* !-usa/font-size/proto/1 */
+    --usa-font-size-proto-1: 11.4px;
+    /* !-usa/font-size/proto/2 */
+    --usa-font-size-proto-2: 12.4px;
+    /* !-usa/font-size/proto/3 */
+    --usa-font-size-proto-3: 13.3px;
+    /* !-usa/font-size/proto/4 */
+    --usa-font-size-proto-4: 14.3px;
+    /* !-usa/font-size/proto/5 */
+    --usa-font-size-proto-5: 15.2px;
+    /* !-usa/font-size/proto/6 */
+    --usa-font-size-proto-6: 16.2px;
+    /* !-usa/font-size/proto/7 */
+    --usa-font-size-proto-7: 17.1px;
+    /* !-usa/font-size/proto/8 */
+    --usa-font-size-proto-8: 19px;
+    /* !-usa/font-size/proto/9 */
+    --usa-font-size-proto-9: 20.9px;
+    /* !-usa/font-size/proto/10 */
+    --usa-font-size-proto-10: 22.8px;
+    /* !-usa/font-size/proto/11 */
+    --usa-font-size-proto-11: 26.6px;
+    /* !-usa/font-size/proto/12 */
+    --usa-font-size-proto-12: 30.4px;
+    /* !-usa/font-size/proto/13 */
+    --usa-font-size-proto-13: 34.2px;
+    /* !-usa/font-size/proto/14 */
+    --usa-font-size-proto-14: 38px;
+    /* !-usa/font-size/proto/15 */
+    --usa-font-size-proto-15: 45.6px;
+    /* !-usa/font-size/proto/16 */
+    --usa-font-size-proto-16: 53.2px;
+    /* !-usa/font-size/proto/17 */
+    --usa-font-size-proto-17: 60.8px;
+    /* !-usa/font-size/proto/18 */
+    --usa-font-size-proto-18: 76px;
+    /* !-usa/font-size/proto/19 */
+    --usa-font-size-proto-19: 114px;
+    /* !-usa/font-size/proto/20 */
+    --usa-font-size-proto-20: 133px;
+    /* !-usa/font-size/proto/micro */
+    --usa-font-size-proto-micro: 9.5px;
+
+    /* Spacing */
+    /* usa/spacing/1 */
+    --spacing-usa-spacing-1: 8px;
+    /* usa/spacing/2 */
+    --spacing-usa-spacing-2: 16px;
+    /* usa/spacing/4 */
+    --spacing-usa-spacing-4: 32px;
+    /* usa/spacing/205 */
+    --spacing-usa-spacing-205: 20px;
+    /* usa/spacing/05 */
+    --spacing-usa-spacing-05: 4px;
+    /* usa/spacing/desktop */
+    --spacing-usa-spacing-desktop: 1024px;
+    /* usa/spacing/2px */
+    --spacing-usa-spacing-2px: 2px;
+
+    /* XX _System */
+    /* local/xx/spacing/4 */
+    --local-xx-spacing-4: 32px;
+
+    /* General */
+    /* usa/color/white */
+    --general-usa-color-white: rgb(255 255 255);
+    /* usa/color/gray/10 */
+    --general-usa-color-gray-10: rgb(230 230 230);
+    /* usa/color/gray/30 */
+    --general-usa-color-gray-30: rgb(173 173 173);
+    /* usa/color/gray/50 */
+    --general-usa-color-gray-50: rgb(117 117 117);
+    /* usa/color/gray/80 */
+    --general-usa-color-gray-80: rgb(46 46 46);
+    /* usa/color/none */
+    --general-usa-color-none: rgb(255 255 255 / 0%);
+    /* usa/color/blue-warm/5 */
+    --general-usa-color-blue-warm-5: rgb(236 241 247);
+    /* usa/color/blue-warm/20 */
+    --general-usa-color-blue-warm-20: rgb(187 202 228);
+    /* usa/color/blue-warm/70 */
+    --general-usa-color-blue-warm-70: rgb(47 70 104);
+    /* usa/color/blue-warm/80 */
+    --general-usa-color-blue-warm-80: rgb(37 47 62);
+    /* usa/color/blue-warm/60v */
+    --general-usa-color-blue-warm-60v: rgb(0 80 216);
+    /* usa/color/blue-warm/50v */
+    --general-usa-color-blue-warm-50v: rgb(38 114 222);
+    /* usa/color/blue-warm/70v */
+    --general-usa-color-blue-warm-70v: rgb(26 68 128);
+    /* usa/color/blue-warm/80v */
+    --general-usa-color-blue-warm-80v: rgb(22 46 81);
+    /* usa/color/blue/10 */
+    --general-usa-color-blue-10: rgb(217 232 246);
+    /* usa/color/blue/30 */
+    --general-usa-color-blue-30: rgb(115 179 231);
+    /* usa/color/blue/60v */
+    --general-usa-color-blue-60v: rgb(0 94 162);
+    /* usa/color/red-cool/10v */
+    --general-usa-color-red-cool-10v: rgb(248 222 225);
+    /* usa/color/red-cool/50v */
+    --general-usa-color-red-cool-50v: rgb(228 27 60);
+    /* usa/color/gold/10 */
+    --general-usa-color-gold-10: rgb(241 229 205);
+    /* usa/color/gold/60 */
+    --general-usa-color-gold-60: rgb(107 89 71);
+    /* usa/color/gold/70 */
+    --general-usa-color-gold-70: rgb(77 68 56);
+    /* usa/color/gold/80 */
+    --general-usa-color-gold-80: rgb(50 45 38);
+    /* usa/color/gold/20v */
+    --general-usa-color-gold-20v: rgb(255 190 46);
+    /* usa/color/gold/50v */
+    --general-usa-color-gold-50v: rgb(147 111 56);
+    /* usa/color/red/20 */
+    --general-usa-color-red-20: rgb(247 187 177);
+    /* usa/color/red/30 */
+    --general-usa-color-red-30: rgb(242 147 140);
+    /* usa/color/red/50 */
+    --general-usa-color-red-50: rgb(216 57 51);
+    /* usa/color/red/60 */
+    --general-usa-color-red-60: rgb(162 55 55);
+    /* usa/color/red/70 */
+    --general-usa-color-red-70: rgb(111 51 49);
+    /* usa/color/red/50v */
+    --general-usa-color-red-50v: rgb(229 34 7);
+    /* usa/color/red/70v */
+    --general-usa-color-red-70v: rgb(139 10 3);
+    /* usa/color/red/80v */
+    --general-usa-color-red-80v: rgb(92 17 17);
+    /* usa/color/mint/5v */
+    --general-usa-color-mint-5v: rgb(201 251 235);
+    /* usa/color/blue-cool/5v */
+    --general-usa-color-blue-cool-5v: rgb(225 243 248);
+    /* usa/color/indigo/5 */
+    --general-usa-color-indigo-5: rgb(239 239 248);
+    /* usa/color/indigo/10 */
+    --general-usa-color-indigo-10: rgb(229 228 250);
+    /* usa/color/indigo/80 */
+    --general-usa-color-indigo-80: rgb(43 44 64);
+    /* usa/color/indigo/70v */
+    --general-usa-color-indigo-70v: rgb(51 51 163);
+    /* usa/color/orange/10 */
+    --general-usa-color-orange-10: rgb(242 228 212);
+    /* usa/color/orange/60 */
+    --general-usa-color-orange-60: rgb(119 85 64);
+    /* usa/color/orange/20v */
+    --general-usa-color-orange-20v: rgb(255 188 120);
+    /* usa/color/orange/30v */
+    --general-usa-color-orange-30v: rgb(250 148 65);
+    /* usa/color/orange/50v */
+    --general-usa-color-orange-50v: rgb(192 86 0);
+    /* usa/color/cyan/20 */
+    --general-usa-color-cyan-20: rgb(153 222 234);
+    /* usa/color/cyan/70 */
+    --general-usa-color-cyan-70: rgb(44 74 78);
+    /* usa/color/cyan/30v */
+    --general-usa-color-cyan-30v: rgb(0 189 227);
+    /* usa/color/cyan/60v */
+    --general-usa-color-cyan-60v: rgb(0 104 125);
+    /* usa/color/green-cool/5 */
+    --general-usa-color-green-cool-5: rgb(236 243 236);
+    /* usa/color/green-cool/20v */
+    --general-usa-color-green-cool-20v: rgb(112 225 123);
+    /* usa/color/green-cool/40v */
+    --general-usa-color-green-cool-40v: rgb(0 169 28);
+    /* usa/color/green-cool/60v */
+    --general-usa-color-green-cool-60v: rgb(33 110 31);
+    /* usa/color/green-cool/70v */
+    --general-usa-color-green-cool-70v: rgb(21 76 33);
+    /* usa/color/yellow/5 */
+    --general-usa-color-yellow-5: rgb(250 243 209);
+    /* usa/color/yellow/70 */
+    --general-usa-color-yellow-70: rgb(80 67 50);
+    /* usa/color/yellow/80 */
+    --general-usa-color-yellow-80: rgb(51 45 39);
+    /* usa/color/yellow/10v */
+    --general-usa-color-yellow-10v: rgb(254 230 133);
+    /* usa/color/yellow/30v */
+    --general-usa-color-yellow-30v: rgb(221 170 1);
+    /* usa/color/yellow/50v */
+    --general-usa-color-yellow-50v: rgb(148 113 0);
+    /* usa/color/red-warm/60v */
+    --general-usa-color-red-warm-60v: rgb(156 61 16);
+    /* usa/color/black-transparent/20 */
+    --general-usa-color-black-transparent-20: rgb(0 0 0 / 20%);
+    /* usa/color/black-transparent/30 */
+    --general-usa-color-black-transparent-30: rgb(0 0 0 / 30%);
+    /* usa/color/black-transparent/50 */
+    --general-usa-color-black-transparent-50: rgb(0 0 0 / 50%);
+
+    /* Effect styles */
+    /* card-shadow */
+    --card-shadow: 0px 4px 8px 0px rgb(0 0 0 / 15%);
+}
+
+:root, [data-font-type-serif="merriweather"] {
+    /* Font type / Serif */
+    /* !-usa/font-family/serif */
+    --usa-font-family-serif: "Merriweather";
+    /* !-usa/font-size/serif/1 */
+    --usa-font-size-serif-1: 11.8px;
+    /* !-usa/font-size/serif/2 */
+    --usa-font-size-serif-2: 12.7px;
+    /* !-usa/font-size/serif/3 */
+    --usa-font-size-serif-3: 13.7px;
+    /* !-usa/font-size/serif/4 */
+    --usa-font-size-serif-4: 14.7px;
+    /* !-usa/font-size/serif/5 */
+    --usa-font-size-serif-5: 15.7px;
+    /* !-usa/font-size/serif/6 */
+    --usa-font-size-serif-6: 16.7px;
+    /* !-usa/font-size/serif/7 */
+    --usa-font-size-serif-7: 17.6px;
+    /* !-usa/font-size/serif/8 */
+    --usa-font-size-serif-8: 19.6px;
+    /* !-usa/font-size/serif/9 */
+    --usa-font-size-serif-9: 21.6px;
+    /* !-usa/font-size/serif/10 */
+    --usa-font-size-serif-10: 23.5px;
+    /* !-usa/font-size/serif/11 */
+    --usa-font-size-serif-11: 27.4px;
+    /* !-usa/font-size/serif/12 */
+    --usa-font-size-serif-12: 31.4px;
+    /* !-usa/font-size/serif/13 */
+    --usa-font-size-serif-13: 35.3px;
+    /* !-usa/font-size/serif/14 */
+    --usa-font-size-serif-14: 39.2px;
+    /* !-usa/font-size/serif/15 */
+    --usa-font-size-serif-15: 47px;
+    /* !-usa/font-size/serif/16 */
+    --usa-font-size-serif-16: 54.9px;
+    /* !-usa/font-size/serif/17 */
+    --usa-font-size-serif-17: 62.7px;
+    /* !-usa/font-size/serif/18 */
+    --usa-font-size-serif-18: 78.4px;
+    /* !-usa/font-size/serif/19 */
+    --usa-font-size-serif-19: 117.6px;
+    /* !-usa/font-size/serif/20 */
+    --usa-font-size-serif-20: 137.2px;
+    /* !-usa/font-size/serif/micro */
+    --usa-font-size-serif-micro: 9.8px;
+}
+
+[data-font-type-serif="merriweather"] {
+    /* USWDS Theme */
+    /* #-theme/font-size/serif/3xs */
+    --theme-font-size-serif-3xs: var(--usa-font-size-serif-2);
+    /* #-theme/font-size/serif/2xs */
+    --theme-font-size-serif-2xs: var(--usa-font-size-serif-3);
+    /* #-theme/font-size/serif/xs */
+    --theme-font-size-serif-xs: var(--usa-font-size-serif-4);
+    /* #-theme/font-size/serif/sm */
+    --theme-font-size-serif-sm: var(--usa-font-size-serif-5);
+    /* #-theme/font-size/serif/md */
+    --theme-font-size-serif-md: var(--usa-font-size-serif-6);
+    /* #-theme/font-size/serif/lg */
+    --theme-font-size-serif-lg: var(--usa-font-size-serif-9);
+    /* #-theme/font-size/serif/xl */
+    --theme-font-size-serif-xl: var(--usa-font-size-serif-12);
+    /* #-theme/font-size/serif/2xl */
+    --theme-font-size-serif-2xl: var(--usa-font-size-serif-14);
+    /* #-theme/font-size/serif/3xl */
+    --theme-font-size-serif-3xl: var(--usa-font-size-serif-15);
+}
+
+[data-font-type-serif="georgia"] {
+    /* Font type / Serif */
+    /* !-usa/font-family/serif */
+    --usa-font-family-serif: "Georgia";
+    /* !-usa/font-size/serif/1 */
+    --usa-font-size-serif-1: 12.6px;
+    /* !-usa/font-size/serif/2 */
+    --usa-font-size-serif-2: 13.7px;
+    /* !-usa/font-size/serif/3 */
+    --usa-font-size-serif-3: 14.7px;
+    /* !-usa/font-size/serif/4 */
+    --usa-font-size-serif-4: 15.8px;
+    /* !-usa/font-size/serif/5 */
+    --usa-font-size-serif-5: 16.8px;
+    /* !-usa/font-size/serif/6 */
+    --usa-font-size-serif-6: 17.9px;
+    /* !-usa/font-size/serif/7 */
+    --usa-font-size-serif-7: 18.9px;
+    /* !-usa/font-size/serif/8 */
+    --usa-font-size-serif-8: 21px;
+    /* !-usa/font-size/serif/9 */
+    --usa-font-size-serif-9: 23.1px;
+    /* !-usa/font-size/serif/10 */
+    --usa-font-size-serif-10: 25.2px;
+    /* !-usa/font-size/serif/11 */
+    --usa-font-size-serif-11: 29.4px;
+    /* !-usa/font-size/serif/12 */
+    --usa-font-size-serif-12: 33.6px;
+    /* !-usa/font-size/serif/13 */
+    --usa-font-size-serif-13: 37.8px;
+    /* !-usa/font-size/serif/14 */
+    --usa-font-size-serif-14: 42px;
+    /* !-usa/font-size/serif/15 */
+    --usa-font-size-serif-15: 50.4px;
+    /* !-usa/font-size/serif/16 */
+    --usa-font-size-serif-16: 58.8px;
+    /* !-usa/font-size/serif/17 */
+    --usa-font-size-serif-17: 67.2px;
+    /* !-usa/font-size/serif/18 */
+    --usa-font-size-serif-18: 84px;
+    /* !-usa/font-size/serif/19 */
+    --usa-font-size-serif-19: 126px;
+    /* !-usa/font-size/serif/20 */
+    --usa-font-size-serif-20: 147px;
+    /* !-usa/font-size/serif/micro */
+    --usa-font-size-serif-micro: 10.5px;
+
+    /* USWDS Theme */
+    /* #-theme/font-size/serif/3xs */
+    --theme-font-size-serif-3xs: var(--usa-font-size-serif-2);
+    /* #-theme/font-size/serif/2xs */
+    --theme-font-size-serif-2xs: var(--usa-font-size-serif-3);
+    /* #-theme/font-size/serif/xs */
+    --theme-font-size-serif-xs: var(--usa-font-size-serif-4);
+    /* #-theme/font-size/serif/sm */
+    --theme-font-size-serif-sm: var(--usa-font-size-serif-5);
+    /* #-theme/font-size/serif/md */
+    --theme-font-size-serif-md: var(--usa-font-size-serif-6);
+    /* #-theme/font-size/serif/lg */
+    --theme-font-size-serif-lg: var(--usa-font-size-serif-9);
+    /* #-theme/font-size/serif/xl */
+    --theme-font-size-serif-xl: var(--usa-font-size-serif-12);
+    /* #-theme/font-size/serif/2xl */
+    --theme-font-size-serif-2xl: var(--usa-font-size-serif-14);
+    /* #-theme/font-size/serif/3xl */
+    --theme-font-size-serif-3xl: var(--usa-font-size-serif-15);
+}
+
+[data-font-type-serif="garamond"] {
+    /* Font type / Serif */
+    /* !-usa/font-family/serif */
+    --usa-font-family-serif: "EB Garamond";
+    /* !-usa/font-size/serif/1 */
+    --usa-font-size-serif-1: 13.7px;
+    /* !-usa/font-size/serif/2 */
+    --usa-font-size-serif-2: 14.8px;
+    /* !-usa/font-size/serif/3 */
+    --usa-font-size-serif-3: 16px;
+    /* !-usa/font-size/serif/4 */
+    --usa-font-size-serif-4: 17.1px;
+    /* !-usa/font-size/serif/5 */
+    --usa-font-size-serif-5: 18.2px;
+    /* !-usa/font-size/serif/6 */
+    --usa-font-size-serif-6: 19.4px;
+    /* !-usa/font-size/serif/7 */
+    --usa-font-size-serif-7: 20.5px;
+    /* !-usa/font-size/serif/8 */
+    --usa-font-size-serif-8: 22.8px;
+    /* !-usa/font-size/serif/9 */
+    --usa-font-size-serif-9: 25.1px;
+    /* !-usa/font-size/serif/10 */
+    --usa-font-size-serif-10: 27.4px;
+    /* !-usa/font-size/serif/11 */
+    --usa-font-size-serif-11: 31.9px;
+    /* !-usa/font-size/serif/12 */
+    --usa-font-size-serif-12: 36.4px;
+    /* !-usa/font-size/serif/13 */
+    --usa-font-size-serif-13: 41px;
+    /* !-usa/font-size/serif/14 */
+    --usa-font-size-serif-14: 45.6px;
+    /* !-usa/font-size/serif/15 */
+    --usa-font-size-serif-15: 54.7px;
+    /* !-usa/font-size/serif/16 */
+    --usa-font-size-serif-16: 63.8px;
+    /* !-usa/font-size/serif/17 */
+    --usa-font-size-serif-17: 73px;
+    /* !-usa/font-size/serif/18 */
+    --usa-font-size-serif-18: 91.2px;
+    /* !-usa/font-size/serif/19 */
+    --usa-font-size-serif-19: 136.8px;
+    /* !-usa/font-size/serif/20 */
+    --usa-font-size-serif-20: 159.6px;
+    /* !-usa/font-size/serif/micro */
+    --usa-font-size-serif-micro: 11.4px;
+
+    /* USWDS Theme */
+    /* #-theme/font-size/serif/3xs */
+    --theme-font-size-serif-3xs: var(--usa-font-size-serif-2);
+    /* #-theme/font-size/serif/2xs */
+    --theme-font-size-serif-2xs: var(--usa-font-size-serif-3);
+    /* #-theme/font-size/serif/xs */
+    --theme-font-size-serif-xs: var(--usa-font-size-serif-4);
+    /* #-theme/font-size/serif/sm */
+    --theme-font-size-serif-sm: var(--usa-font-size-serif-5);
+    /* #-theme/font-size/serif/md */
+    --theme-font-size-serif-md: var(--usa-font-size-serif-6);
+    /* #-theme/font-size/serif/lg */
+    --theme-font-size-serif-lg: var(--usa-font-size-serif-9);
+    /* #-theme/font-size/serif/xl */
+    --theme-font-size-serif-xl: var(--usa-font-size-serif-12);
+    /* #-theme/font-size/serif/2xl */
+    --theme-font-size-serif-2xl: var(--usa-font-size-serif-14);
+    /* #-theme/font-size/serif/3xl */
+    --theme-font-size-serif-3xl: var(--usa-font-size-serif-15);
+}
+
+[data-font-type-serif="proto"] {
+    /* Font type / Serif */
+    /* !-usa/font-family/serif */
+    --usa-font-family-serif: "Comic Sans MS";
+    /* !-usa/font-size/serif/1 */
+    --usa-font-size-serif-1: 11.4px;
+    /* !-usa/font-size/serif/2 */
+    --usa-font-size-serif-2: 12.4px;
+    /* !-usa/font-size/serif/3 */
+    --usa-font-size-serif-3: 13.3px;
+    /* !-usa/font-size/serif/4 */
+    --usa-font-size-serif-4: 14.3px;
+    /* !-usa/font-size/serif/5 */
+    --usa-font-size-serif-5: 15.2px;
+    /* !-usa/font-size/serif/6 */
+    --usa-font-size-serif-6: 16.2px;
+    /* !-usa/font-size/serif/7 */
+    --usa-font-size-serif-7: 17.1px;
+    /* !-usa/font-size/serif/8 */
+    --usa-font-size-serif-8: 19px;
+    /* !-usa/font-size/serif/9 */
+    --usa-font-size-serif-9: 20.9px;
+    /* !-usa/font-size/serif/10 */
+    --usa-font-size-serif-10: 22.8px;
+    /* !-usa/font-size/serif/11 */
+    --usa-font-size-serif-11: 26.6px;
+    /* !-usa/font-size/serif/12 */
+    --usa-font-size-serif-12: 30.4px;
+    /* !-usa/font-size/serif/13 */
+    --usa-font-size-serif-13: 34.2px;
+    /* !-usa/font-size/serif/14 */
+    --usa-font-size-serif-14: 38px;
+    /* !-usa/font-size/serif/15 */
+    --usa-font-size-serif-15: 45.6px;
+    /* !-usa/font-size/serif/16 */
+    --usa-font-size-serif-16: 53.2px;
+    /* !-usa/font-size/serif/17 */
+    --usa-font-size-serif-17: 60.8px;
+    /* !-usa/font-size/serif/18 */
+    --usa-font-size-serif-18: 76px;
+    /* !-usa/font-size/serif/19 */
+    --usa-font-size-serif-19: 114px;
+    /* !-usa/font-size/serif/20 */
+    --usa-font-size-serif-20: 133px;
+    /* !-usa/font-size/serif/micro */
+    --usa-font-size-serif-micro: 9.5px;
+
+    /* USWDS Theme */
+    /* #-theme/font-size/serif/3xs */
+    --theme-font-size-serif-3xs: var(--usa-font-size-serif-2);
+    /* #-theme/font-size/serif/2xs */
+    --theme-font-size-serif-2xs: var(--usa-font-size-serif-3);
+    /* #-theme/font-size/serif/xs */
+    --theme-font-size-serif-xs: var(--usa-font-size-serif-4);
+    /* #-theme/font-size/serif/sm */
+    --theme-font-size-serif-sm: var(--usa-font-size-serif-5);
+    /* #-theme/font-size/serif/md */
+    --theme-font-size-serif-md: var(--usa-font-size-serif-6);
+    /* #-theme/font-size/serif/lg */
+    --theme-font-size-serif-lg: var(--usa-font-size-serif-9);
+    /* #-theme/font-size/serif/xl */
+    --theme-font-size-serif-xl: var(--usa-font-size-serif-12);
+    /* #-theme/font-size/serif/2xl */
+    --theme-font-size-serif-2xl: var(--usa-font-size-serif-14);
+    /* #-theme/font-size/serif/3xl */
+    --theme-font-size-serif-3xl: var(--usa-font-size-serif-15);
+}
+
+:root, [data-font-type-mono="roboto-mono"] {
+    /* Font type / Mono */
+    /* !-usa/font-family/mono */
+    --usa-font-family-mono: "Roboto Mono";
+    /* !-usa/font-size/mono/1 */
+    --usa-font-size-mono-1: 11.4px;
+    /* !-usa/font-size/mono/2 */
+    --usa-font-size-mono-2: 12.4px;
+    /* !-usa/font-size/mono/3 */
+    --usa-font-size-mono-3: 13.3px;
+    /* !-usa/font-size/mono/4 */
+    --usa-font-size-mono-4: 14.3px;
+    /* !-usa/font-size/mono/5 */
+    --usa-font-size-mono-5: 15.2px;
+    /* !-usa/font-size/mono/6 */
+    --usa-font-size-mono-6: 16.2px;
+    /* !-usa/font-size/mono/7 */
+    --usa-font-size-mono-7: 17.1px;
+    /* !-usa/font-size/mono/8 */
+    --usa-font-size-mono-8: 19px;
+    /* !-usa/font-size/mono/9 */
+    --usa-font-size-mono-9: 20.9px;
+    /* !-usa/font-size/mono/10 */
+    --usa-font-size-mono-10: 22.8px;
+    /* !-usa/font-size/mono/11 */
+    --usa-font-size-mono-11: 26.6px;
+    /* !-usa/font-size/mono/12 */
+    --usa-font-size-mono-12: 30.4px;
+    /* !-usa/font-size/mono/13 */
+    --usa-font-size-mono-13: 34.2px;
+    /* !-usa/font-size/mono/14 */
+    --usa-font-size-mono-14: 38px;
+    /* !-usa/font-size/mono/15 */
+    --usa-font-size-mono-15: 45.6px;
+    /* !-usa/font-size/mono/16 */
+    --usa-font-size-mono-16: 53.2px;
+    /* !-usa/font-size/mono/17 */
+    --usa-font-size-mono-17: 60.8px;
+    /* !-usa/font-size/mono/18 */
+    --usa-font-size-mono-18: 76px;
+    /* !-usa/font-size/mono/19 */
+    --usa-font-size-mono-19: 114px;
+    /* !-usa/font-size/mono/20 */
+    --usa-font-size-mono-20: 133px;
+    /* !-usa/font-size/mono/micro */
+    --usa-font-size-mono-micro: 9.5px;
+}
+
+[data-font-type-mono="ibm-plex-mono"] {
+    /* Font type / Mono */
+    /* !-usa/font-family/mono */
+    --usa-font-family-mono: "IBM Plex Mono";
+}
+
+[data-font-type-mono="proto"] {
+    /* Font type / Mono */
+    /* !-usa/font-family/mono */
+    --usa-font-family-mono: "Comic Sans MS";
+}
+
+:root, [data-font-type-sans="public-sans"] {
+    /* Font type / Sans */
+    /* !-usa/font-family/sans */
+    --usa-font-family-sans: "Public Sans";
+    /* !-usa/font-size/sans/1 */
+    --usa-font-size-sans-1: var(--usa-font-size-1);
+    /* !-usa/font-size/sans/2 */
+    --usa-font-size-sans-2: var(--usa-font-size-2);
+    /* !-usa/font-size/sans/3 */
+    --usa-font-size-sans-3: var(--usa-font-size-3);
+    /* !-usa/font-size/sans/4 */
+    --usa-font-size-sans-4: var(--usa-font-size-4);
+    /* !-usa/font-size/sans/5 */
+    --usa-font-size-sans-5: var(--usa-font-size-5);
+    /* !-usa/font-size/sans/6 */
+    --usa-font-size-sans-6: var(--usa-font-size-6);
+    /* !-usa/font-size/sans/7 */
+    --usa-font-size-sans-7: var(--usa-font-size-7);
+    /* !-usa/font-size/sans/8 */
+    --usa-font-size-sans-8: var(--usa-font-size-8);
+    /* !-usa/font-size/sans/9 */
+    --usa-font-size-sans-9: var(--usa-font-size-9);
+    /* !-usa/font-size/sans/10 */
+    --usa-font-size-sans-10: var(--usa-font-size-10);
+    /* !-usa/font-size/sans/11 */
+    --usa-font-size-sans-11: var(--usa-font-size-11);
+    /* !-usa/font-size/sans/12 */
+    --usa-font-size-sans-12: var(--usa-font-size-12);
+    /* !-usa/font-size/sans/13 */
+    --usa-font-size-sans-13: var(--usa-font-size-13);
+    /* !-usa/font-size/sans/14 */
+    --usa-font-size-sans-14: var(--usa-font-size-14);
+    /* !-usa/font-size/sans/15 */
+    --usa-font-size-sans-15: var(--usa-font-size-15);
+    /* !-usa/font-size/sans/16 */
+    --usa-font-size-sans-16: var(--usa-font-size-16);
+    /* !-usa/font-size/sans/17 */
+    --usa-font-size-sans-17: var(--usa-font-size-17);
+    /* !-usa/font-size/sans/18 */
+    --usa-font-size-sans-18: var(--usa-font-size-18);
+    /* !-usa/font-size/sans/19 */
+    --usa-font-size-sans-19: var(--usa-font-size-19);
+    /* !-usa/font-size/sans/20 */
+    --usa-font-size-sans-20: var(--usa-font-size-20);
+    /* !-usa/font-size/sans/micro */
+    --usa-font-size-sans-micro: var(--usa-font-size-micro);
+}
+
+[data-font-type-sans="public-sans"] {
+    /* USWDS Theme */
+    /* #-theme/font-size/sans/3xs */
+    --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
+    /* #-theme/font-size/sans/2xs */
+    --theme-font-size-sans-2xs: var(--usa-font-size-sans-3);
+    /* #-theme/font-size/sans/xs */
+    --theme-font-size-sans-xs: var(--usa-font-size-sans-4);
+    /* #-theme/font-size/sans/sm */
+    --theme-font-size-sans-sm: var(--usa-font-size-sans-5);
+    /* #-theme/font-size/sans/md */
+    --theme-font-size-sans-md: var(--usa-font-size-sans-6);
+    /* #-theme/font-size/sans/lg */
+    --theme-font-size-sans-lg: var(--usa-font-size-sans-9);
+    /* #-theme/font-size/sans/xl */
+    --theme-font-size-sans-xl: var(--usa-font-size-sans-12);
+    /* #-theme/font-size/sans/2xl */
+    --theme-font-size-sans-2xl: var(--usa-font-size-sans-14);
+    /* #-theme/font-size/sans/3xl */
+    --theme-font-size-sans-3xl: var(--usa-font-size-sans-15);
+    /* @-component/banner/font-family */
+    --component-banner-font-family: var(--usa-font-family-sans);
+    /* @-component/banner/font-size */
+    --component-banner-font-size: var(--usa-font-size-sans-1);
+    /* @-component/banner/details-font-size */
+    --component-banner-details-font-size: var(--usa-font-size-sans-4);
+}
+
+[data-font-type-sans="source-sans-pro"] {
+    /* Font type / Sans */
+    /* !-usa/font-family/sans */
+    --usa-font-family-sans: "Source Sans Pro";
+    /* !-usa/font-size/sans/1 */
+    --usa-font-size-sans-1: 12.7px;
+    /* !-usa/font-size/sans/2 */
+    --usa-font-size-sans-2: 13.8px;
+    /* !-usa/font-size/sans/3 */
+    --usa-font-size-sans-3: 14.8px;
+    /* !-usa/font-size/sans/4 */
+    --usa-font-size-sans-4: 15.9px;
+    /* !-usa/font-size/sans/5 */
+    --usa-font-size-sans-5: 17px;
+    /* !-usa/font-size/sans/6 */
+    --usa-font-size-sans-6: 18px;
+    /* !-usa/font-size/sans/7 */
+    --usa-font-size-sans-7: 19.1px;
+    /* !-usa/font-size/sans/8 */
+    --usa-font-size-sans-8: 21.2px;
+    /* !-usa/font-size/sans/9 */
+    --usa-font-size-sans-9: 23.3px;
+    /* !-usa/font-size/sans/10 */
+    --usa-font-size-sans-10: 25.4px;
+    /* !-usa/font-size/sans/11 */
+    --usa-font-size-sans-11: 29.7px;
+    /* !-usa/font-size/sans/12 */
+    --usa-font-size-sans-12: 34px;
+    /* !-usa/font-size/sans/13 */
+    --usa-font-size-sans-13: 38.2px;
+    /* !-usa/font-size/sans/14 */
+    --usa-font-size-sans-14: 42.4px;
+    /* !-usa/font-size/sans/15 */
+    --usa-font-size-sans-15: 50.9px;
+    /* !-usa/font-size/sans/16 */
+    --usa-font-size-sans-16: 59.4px;
+    /* !-usa/font-size/sans/17 */
+    --usa-font-size-sans-17: 67.9px;
+    /* !-usa/font-size/sans/18 */
+    --usa-font-size-sans-18: 84.9px;
+    /* !-usa/font-size/sans/19 */
+    --usa-font-size-sans-19: 127.2px;
+    /* !-usa/font-size/sans/20 */
+    --usa-font-size-sans-20: 148.4px;
+    /* !-usa/font-size/sans/micro */
+    --usa-font-size-sans-micro: 10.6px;
+
+    /* USWDS Theme */
+    /* #-theme/font-size/sans/3xs */
+    --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
+    /* #-theme/font-size/sans/2xs */
+    --theme-font-size-sans-2xs: var(--usa-font-size-sans-3);
+    /* #-theme/font-size/sans/xs */
+    --theme-font-size-sans-xs: var(--usa-font-size-sans-4);
+    /* #-theme/font-size/sans/sm */
+    --theme-font-size-sans-sm: var(--usa-font-size-sans-5);
+    /* #-theme/font-size/sans/md */
+    --theme-font-size-sans-md: var(--usa-font-size-sans-6);
+    /* #-theme/font-size/sans/lg */
+    --theme-font-size-sans-lg: var(--usa-font-size-sans-9);
+    /* #-theme/font-size/sans/xl */
+    --theme-font-size-sans-xl: var(--usa-font-size-sans-12);
+    /* #-theme/font-size/sans/2xl */
+    --theme-font-size-sans-2xl: var(--usa-font-size-sans-14);
+    /* #-theme/font-size/sans/3xl */
+    --theme-font-size-sans-3xl: var(--usa-font-size-sans-15);
+    /* @-component/banner/font-family */
+    --component-banner-font-family: var(--usa-font-family-sans);
+    /* @-component/banner/font-size */
+    --component-banner-font-size: var(--usa-font-size-sans-1);
+    /* @-component/banner/details-font-size */
+    --component-banner-details-font-size: var(--usa-font-size-sans-4);
+}
+
+[data-font-type-sans="system"] {
+    /* Font type / Sans */
+    /* !-usa/font-family/sans */
+    --usa-font-family-sans: "Inter";
+    /* !-usa/font-size/sans/1 */
+    --usa-font-size-sans-1: var(--usa-font-size-1);
+    /* !-usa/font-size/sans/2 */
+    --usa-font-size-sans-2: var(--usa-font-size-2);
+    /* !-usa/font-size/sans/3 */
+    --usa-font-size-sans-3: var(--usa-font-size-3);
+    /* !-usa/font-size/sans/4 */
+    --usa-font-size-sans-4: var(--usa-font-size-4);
+    /* !-usa/font-size/sans/5 */
+    --usa-font-size-sans-5: var(--usa-font-size-5);
+    /* !-usa/font-size/sans/6 */
+    --usa-font-size-sans-6: var(--usa-font-size-6);
+    /* !-usa/font-size/sans/7 */
+    --usa-font-size-sans-7: var(--usa-font-size-7);
+    /* !-usa/font-size/sans/8 */
+    --usa-font-size-sans-8: var(--usa-font-size-8);
+    /* !-usa/font-size/sans/9 */
+    --usa-font-size-sans-9: var(--usa-font-size-9);
+    /* !-usa/font-size/sans/10 */
+    --usa-font-size-sans-10: var(--usa-font-size-10);
+    /* !-usa/font-size/sans/11 */
+    --usa-font-size-sans-11: var(--usa-font-size-11);
+    /* !-usa/font-size/sans/12 */
+    --usa-font-size-sans-12: var(--usa-font-size-12);
+    /* !-usa/font-size/sans/13 */
+    --usa-font-size-sans-13: var(--usa-font-size-13);
+    /* !-usa/font-size/sans/14 */
+    --usa-font-size-sans-14: var(--usa-font-size-14);
+    /* !-usa/font-size/sans/15 */
+    --usa-font-size-sans-15: var(--usa-font-size-15);
+    /* !-usa/font-size/sans/16 */
+    --usa-font-size-sans-16: var(--usa-font-size-16);
+    /* !-usa/font-size/sans/17 */
+    --usa-font-size-sans-17: var(--usa-font-size-17);
+    /* !-usa/font-size/sans/18 */
+    --usa-font-size-sans-18: var(--usa-font-size-18);
+    /* !-usa/font-size/sans/19 */
+    --usa-font-size-sans-19: var(--usa-font-size-19);
+    /* !-usa/font-size/sans/20 */
+    --usa-font-size-sans-20: var(--usa-font-size-20);
+    /* !-usa/font-size/sans/micro */
+    --usa-font-size-sans-micro: var(--usa-font-size-micro);
+
+    /* USWDS Theme */
+    /* #-theme/font-size/sans/3xs */
+    --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
+    /* #-theme/font-size/sans/2xs */
+    --theme-font-size-sans-2xs: var(--usa-font-size-sans-3);
+    /* #-theme/font-size/sans/xs */
+    --theme-font-size-sans-xs: var(--usa-font-size-sans-4);
+    /* #-theme/font-size/sans/sm */
+    --theme-font-size-sans-sm: var(--usa-font-size-sans-5);
+    /* #-theme/font-size/sans/md */
+    --theme-font-size-sans-md: var(--usa-font-size-sans-6);
+    /* #-theme/font-size/sans/lg */
+    --theme-font-size-sans-lg: var(--usa-font-size-sans-9);
+    /* #-theme/font-size/sans/xl */
+    --theme-font-size-sans-xl: var(--usa-font-size-sans-12);
+    /* #-theme/font-size/sans/2xl */
+    --theme-font-size-sans-2xl: var(--usa-font-size-sans-14);
+    /* #-theme/font-size/sans/3xl */
+    --theme-font-size-sans-3xl: var(--usa-font-size-sans-15);
+    /* @-component/banner/font-family */
+    --component-banner-font-family: var(--usa-font-family-sans);
+    /* @-component/banner/font-size */
+    --component-banner-font-size: var(--usa-font-size-sans-1);
+    /* @-component/banner/details-font-size */
+    --component-banner-details-font-size: var(--usa-font-size-sans-4);
+}
+
+[data-font-type-sans="proto"] {
+    /* Font type / Sans */
+    /* !-usa/font-family/sans */
+    --usa-font-family-sans: "Comic Sans MS";
+    /* !-usa/font-size/sans/1 */
+    --usa-font-size-sans-1: 11.4px;
+    /* !-usa/font-size/sans/2 */
+    --usa-font-size-sans-2: 12.4px;
+    /* !-usa/font-size/sans/3 */
+    --usa-font-size-sans-3: 13.3px;
+    /* !-usa/font-size/sans/4 */
+    --usa-font-size-sans-4: 14.3px;
+    /* !-usa/font-size/sans/5 */
+    --usa-font-size-sans-5: 15.2px;
+    /* !-usa/font-size/sans/6 */
+    --usa-font-size-sans-6: 16.2px;
+    /* !-usa/font-size/sans/7 */
+    --usa-font-size-sans-7: 17.1px;
+    /* !-usa/font-size/sans/8 */
+    --usa-font-size-sans-8: 19px;
+    /* !-usa/font-size/sans/9 */
+    --usa-font-size-sans-9: 20.9px;
+    /* !-usa/font-size/sans/10 */
+    --usa-font-size-sans-10: 22.8px;
+    /* !-usa/font-size/sans/11 */
+    --usa-font-size-sans-11: 26.6px;
+    /* !-usa/font-size/sans/12 */
+    --usa-font-size-sans-12: 30.4px;
+    /* !-usa/font-size/sans/13 */
+    --usa-font-size-sans-13: 34.2px;
+    /* !-usa/font-size/sans/14 */
+    --usa-font-size-sans-14: 38px;
+    /* !-usa/font-size/sans/15 */
+    --usa-font-size-sans-15: 45.6px;
+    /* !-usa/font-size/sans/16 */
+    --usa-font-size-sans-16: 53.2px;
+    /* !-usa/font-size/sans/17 */
+    --usa-font-size-sans-17: 60.8px;
+    /* !-usa/font-size/sans/18 */
+    --usa-font-size-sans-18: 76px;
+    /* !-usa/font-size/sans/19 */
+    --usa-font-size-sans-19: 114px;
+    /* !-usa/font-size/sans/20 */
+    --usa-font-size-sans-20: 133px;
+    /* !-usa/font-size/sans/micro */
+    --usa-font-size-sans-micro: 9.5px;
+
+    /* USWDS Theme */
+    /* #-theme/font-size/sans/3xs */
+    --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
+    /* #-theme/font-size/sans/2xs */
+    --theme-font-size-sans-2xs: var(--usa-font-size-sans-3);
+    /* #-theme/font-size/sans/xs */
+    --theme-font-size-sans-xs: var(--usa-font-size-sans-4);
+    /* #-theme/font-size/sans/sm */
+    --theme-font-size-sans-sm: var(--usa-font-size-sans-5);
+    /* #-theme/font-size/sans/md */
+    --theme-font-size-sans-md: var(--usa-font-size-sans-6);
+    /* #-theme/font-size/sans/lg */
+    --theme-font-size-sans-lg: var(--usa-font-size-sans-9);
+    /* #-theme/font-size/sans/xl */
+    --theme-font-size-sans-xl: var(--usa-font-size-sans-12);
+    /* #-theme/font-size/sans/2xl */
+    --theme-font-size-sans-2xl: var(--usa-font-size-sans-14);
+    /* #-theme/font-size/sans/3xl */
+    --theme-font-size-sans-3xl: var(--usa-font-size-sans-15);
+    /* @-component/banner/font-family */
+    --component-banner-font-family: var(--usa-font-family-sans);
+    /* @-component/banner/font-size */
+    --component-banner-font-size: var(--usa-font-size-sans-1);
+    /* @-component/banner/details-font-size */
+    --component-banner-details-font-size: var(--usa-font-size-sans-4);
+}
+
+:root, [data-font-role-body="sans"] {
+    /* Font role / Body */
+    /* !-usa/font-family/body */
+    --usa-font-family-body: var(--usa-font-family-sans);
+    /* !-usa/font-size/body/1 */
+    --usa-font-size-body-1: var(--usa-font-size-sans-1);
+    /* !-usa/font-size/body/2 */
+    --usa-font-size-body-2: var(--usa-font-size-sans-2);
+    /* !-usa/font-size/body/3 */
+    --usa-font-size-body-3: var(--usa-font-size-sans-3);
+    /* !-usa/font-size/body/4 */
+    --usa-font-size-body-4: var(--usa-font-size-sans-4);
+    /* !-usa/font-size/body/5 */
+    --usa-font-size-body-5: var(--usa-font-size-sans-5);
+    /* !-usa/font-size/body/6 */
+    --usa-font-size-body-6: var(--usa-font-size-sans-6);
+    /* !-usa/font-size/body/7 */
+    --usa-font-size-body-7: var(--usa-font-size-sans-7);
+    /* !-usa/font-size/body/8 */
+    --usa-font-size-body-8: var(--usa-font-size-sans-8);
+    /* !-usa/font-size/body/9 */
+    --usa-font-size-body-9: var(--usa-font-size-sans-9);
+    /* !-usa/font-size/body/10 */
+    --usa-font-size-body-10: var(--usa-font-size-sans-10);
+    /* !-usa/font-size/body/11 */
+    --usa-font-size-body-11: var(--usa-font-size-sans-11);
+    /* !-usa/font-size/body/12 */
+    --usa-font-size-body-12: var(--usa-font-size-sans-12);
+    /* !-usa/font-size/body/13 */
+    --usa-font-size-body-13: var(--usa-font-size-sans-13);
+    /* !-usa/font-size/body/14 */
+    --usa-font-size-body-14: var(--usa-font-size-sans-14);
+    /* !-usa/font-size/body/15 */
+    --usa-font-size-body-15: var(--usa-font-size-sans-15);
+    /* !-usa/font-size/body/16 */
+    --usa-font-size-body-16: var(--usa-font-size-sans-16);
+    /* !-usa/font-size/body/17 */
+    --usa-font-size-body-17: var(--usa-font-size-sans-17);
+    /* !-usa/font-size/body/18 */
+    --usa-font-size-body-18: var(--usa-font-size-sans-18);
+    /* !-usa/font-size/body/19 */
+    --usa-font-size-body-19: var(--usa-font-size-sans-19);
+    /* !-usa/font-size/body/20 */
+    --usa-font-size-body-20: var(--usa-font-size-sans-20);
+    /* !-usa/font-size/body/micro */
+    --usa-font-size-body-micro: var(--usa-font-size-sans-micro);
+    /* #-theme/font-size/body/3xs */
+    --theme-font-size-body-3xs: var(--theme-font-size-sans-3xs);
+    /* #-theme/font-size/body/2xs */
+    --theme-font-size-body-2xs: var(--theme-font-size-sans-2xs);
+    /* #-theme/font-size/body/xs */
+    --theme-font-size-body-xs: var(--theme-font-size-sans-xs);
+    /* #-theme/font-size/body/sm */
+    --theme-font-size-body-sm: var(--theme-font-size-sans-sm);
+    /* #-theme/font-size/body/md */
+    --theme-font-size-body-md: var(--theme-font-size-sans-md);
+    /* #-theme/font-size/body/lg */
+    --theme-font-size-body-lg: var(--theme-font-size-sans-lg);
+    /* #-theme/font-size/body/xl */
+    --theme-font-size-body-xl: var(--theme-font-size-sans-xl);
+    /* #-theme/font-size/body/2xl */
+    --theme-font-size-body-2xl: var(--theme-font-size-sans-2xl);
+    /* #-theme/font-size/body/3xl */
+    --theme-font-size-body-3xl: var(--theme-font-size-sans-3xl);
+}
+
+[data-font-role-body="sans"] {
+    /* USWDS Theme */
+    /* #-theme/body/font-size */
+    --theme-body-font-size: var(--theme-font-size-body-sm);
+    /* @-component/breadcrumb/font-family */
+    --component-breadcrumb-font-family: var(--usa-font-family-body);
+    /* @-component/breadcrumb/font-size */
+    --component-breadcrumb-font-size: var(--theme-font-size-body-sm);
+    /* @-component/card/font-family */
+    --component-card-font-family: var(--usa-font-family-body);
+    /* @-component/card/font-size */
+    --component-card-font-size: var(--theme-font-size-body-sm);
+    /* @-component/footer/font-family */
+    --component-footer-font-family: var(--usa-font-family-body);
+    /* @-component/icon-list/font-family */
+    --component-icon-list-font-family: var(--usa-font-family-body);
+    /* @-component/prose/small-font-size */
+    --component-prose-small-font-size: var(--theme-font-size-body-2xs);
+}
+
+[data-font-role-body="serif"] {
+    /* Font role / Body */
+    /* !-usa/font-family/body */
+    --usa-font-family-body: var(--usa-font-family-serif);
+    /* !-usa/font-size/body/1 */
+    --usa-font-size-body-1: var(--usa-font-size-serif-1);
+    /* !-usa/font-size/body/2 */
+    --usa-font-size-body-2: var(--usa-font-size-serif-2);
+    /* !-usa/font-size/body/3 */
+    --usa-font-size-body-3: var(--usa-font-size-serif-3);
+    /* !-usa/font-size/body/4 */
+    --usa-font-size-body-4: var(--usa-font-size-serif-4);
+    /* !-usa/font-size/body/5 */
+    --usa-font-size-body-5: var(--usa-font-size-serif-5);
+    /* !-usa/font-size/body/6 */
+    --usa-font-size-body-6: var(--usa-font-size-serif-6);
+    /* !-usa/font-size/body/7 */
+    --usa-font-size-body-7: var(--usa-font-size-serif-7);
+    /* !-usa/font-size/body/8 */
+    --usa-font-size-body-8: var(--usa-font-size-serif-8);
+    /* !-usa/font-size/body/9 */
+    --usa-font-size-body-9: var(--usa-font-size-serif-9);
+    /* !-usa/font-size/body/10 */
+    --usa-font-size-body-10: var(--usa-font-size-serif-10);
+    /* !-usa/font-size/body/11 */
+    --usa-font-size-body-11: var(--usa-font-size-serif-11);
+    /* !-usa/font-size/body/12 */
+    --usa-font-size-body-12: var(--usa-font-size-serif-12);
+    /* !-usa/font-size/body/13 */
+    --usa-font-size-body-13: var(--usa-font-size-serif-13);
+    /* !-usa/font-size/body/14 */
+    --usa-font-size-body-14: var(--usa-font-size-serif-14);
+    /* !-usa/font-size/body/15 */
+    --usa-font-size-body-15: var(--usa-font-size-serif-15);
+    /* !-usa/font-size/body/16 */
+    --usa-font-size-body-16: var(--usa-font-size-serif-16);
+    /* !-usa/font-size/body/17 */
+    --usa-font-size-body-17: var(--usa-font-size-serif-17);
+    /* !-usa/font-size/body/18 */
+    --usa-font-size-body-18: var(--usa-font-size-serif-18);
+    /* !-usa/font-size/body/19 */
+    --usa-font-size-body-19: var(--usa-font-size-serif-19);
+    /* !-usa/font-size/body/20 */
+    --usa-font-size-body-20: var(--usa-font-size-serif-20);
+    /* !-usa/font-size/body/micro */
+    --usa-font-size-body-micro: var(--usa-font-size-serif-micro);
+    /* #-theme/font-size/body/3xs */
+    --theme-font-size-body-3xs: var(--theme-font-size-serif-3xs);
+    /* #-theme/font-size/body/2xs */
+    --theme-font-size-body-2xs: var(--theme-font-size-serif-2xs);
+    /* #-theme/font-size/body/xs */
+    --theme-font-size-body-xs: var(--theme-font-size-serif-xs);
+    /* #-theme/font-size/body/sm */
+    --theme-font-size-body-sm: var(--theme-font-size-serif-sm);
+    /* #-theme/font-size/body/md */
+    --theme-font-size-body-md: var(--theme-font-size-serif-md);
+    /* #-theme/font-size/body/lg */
+    --theme-font-size-body-lg: var(--theme-font-size-serif-lg);
+    /* #-theme/font-size/body/xl */
+    --theme-font-size-body-xl: var(--theme-font-size-serif-xl);
+    /* #-theme/font-size/body/2xl */
+    --theme-font-size-body-2xl: var(--theme-font-size-serif-2xl);
+    /* #-theme/font-size/body/3xl */
+    --theme-font-size-body-3xl: var(--theme-font-size-serif-3xl);
+
+    /* USWDS Theme */
+    /* #-theme/body/font-size */
+    --theme-body-font-size: var(--theme-font-size-body-sm);
+    /* @-component/breadcrumb/font-family */
+    --component-breadcrumb-font-family: var(--usa-font-family-body);
+    /* @-component/breadcrumb/font-size */
+    --component-breadcrumb-font-size: var(--theme-font-size-body-sm);
+    /* @-component/card/font-family */
+    --component-card-font-family: var(--usa-font-family-body);
+    /* @-component/card/font-size */
+    --component-card-font-size: var(--theme-font-size-body-sm);
+    /* @-component/footer/font-family */
+    --component-footer-font-family: var(--usa-font-family-body);
+    /* @-component/icon-list/font-family */
+    --component-icon-list-font-family: var(--usa-font-family-body);
+    /* @-component/prose/small-font-size */
+    --component-prose-small-font-size: var(--theme-font-size-body-2xs);
+}
+
+[data-font-role-body="proto"] {
+    /* Font role / Body */
+    /* !-usa/font-family/body */
+    --usa-font-family-body: var(--usa-font-family-proto);
+    /* !-usa/font-size/body/1 */
+    --usa-font-size-body-1: var(--usa-font-size-proto-1);
+    /* !-usa/font-size/body/2 */
+    --usa-font-size-body-2: var(--usa-font-size-proto-2);
+    /* !-usa/font-size/body/3 */
+    --usa-font-size-body-3: var(--usa-font-size-proto-3);
+    /* !-usa/font-size/body/4 */
+    --usa-font-size-body-4: var(--usa-font-size-proto-4);
+    /* !-usa/font-size/body/5 */
+    --usa-font-size-body-5: var(--usa-font-size-proto-5);
+    /* !-usa/font-size/body/6 */
+    --usa-font-size-body-6: var(--usa-font-size-proto-6);
+    /* !-usa/font-size/body/7 */
+    --usa-font-size-body-7: var(--usa-font-size-proto-7);
+    /* !-usa/font-size/body/8 */
+    --usa-font-size-body-8: var(--usa-font-size-proto-8);
+    /* !-usa/font-size/body/9 */
+    --usa-font-size-body-9: var(--usa-font-size-proto-9);
+    /* !-usa/font-size/body/10 */
+    --usa-font-size-body-10: var(--usa-font-size-proto-10);
+    /* !-usa/font-size/body/11 */
+    --usa-font-size-body-11: var(--usa-font-size-proto-11);
+    /* !-usa/font-size/body/12 */
+    --usa-font-size-body-12: var(--usa-font-size-proto-12);
+    /* !-usa/font-size/body/13 */
+    --usa-font-size-body-13: var(--usa-font-size-proto-13);
+    /* !-usa/font-size/body/14 */
+    --usa-font-size-body-14: var(--usa-font-size-proto-14);
+    /* !-usa/font-size/body/15 */
+    --usa-font-size-body-15: var(--usa-font-size-proto-15);
+    /* !-usa/font-size/body/16 */
+    --usa-font-size-body-16: var(--usa-font-size-proto-16);
+    /* !-usa/font-size/body/17 */
+    --usa-font-size-body-17: var(--usa-font-size-proto-17);
+    /* !-usa/font-size/body/18 */
+    --usa-font-size-body-18: var(--usa-font-size-proto-18);
+    /* !-usa/font-size/body/19 */
+    --usa-font-size-body-19: var(--usa-font-size-proto-19);
+    /* !-usa/font-size/body/20 */
+    --usa-font-size-body-20: var(--usa-font-size-proto-20);
+    /* !-usa/font-size/body/micro */
+    --usa-font-size-body-micro: var(--usa-font-size-proto-micro);
+    /* #-theme/font-size/body/3xs */
+    --theme-font-size-body-3xs: var(--theme-font-size-proto-3xs);
+    /* #-theme/font-size/body/2xs */
+    --theme-font-size-body-2xs: var(--theme-font-size-proto-2xs);
+    /* #-theme/font-size/body/xs */
+    --theme-font-size-body-xs: var(--theme-font-size-proto-xs);
+    /* #-theme/font-size/body/sm */
+    --theme-font-size-body-sm: var(--theme-font-size-proto-sm);
+    /* #-theme/font-size/body/md */
+    --theme-font-size-body-md: var(--theme-font-size-proto-md);
+    /* #-theme/font-size/body/lg */
+    --theme-font-size-body-lg: var(--theme-font-size-proto-lg);
+    /* #-theme/font-size/body/xl */
+    --theme-font-size-body-xl: var(--theme-font-size-proto-xl);
+    /* #-theme/font-size/body/2xl */
+    --theme-font-size-body-2xl: var(--theme-font-size-proto-2xl);
+    /* #-theme/font-size/body/3xl */
+    --theme-font-size-body-3xl: var(--theme-font-size-proto-3xl);
+
+    /* USWDS Theme */
+    /* #-theme/body/font-size */
+    --theme-body-font-size: var(--theme-font-size-body-sm);
+    /* @-component/breadcrumb/font-family */
+    --component-breadcrumb-font-family: var(--usa-font-family-body);
+    /* @-component/breadcrumb/font-size */
+    --component-breadcrumb-font-size: var(--theme-font-size-body-sm);
+    /* @-component/card/font-family */
+    --component-card-font-family: var(--usa-font-family-body);
+    /* @-component/card/font-size */
+    --component-card-font-size: var(--theme-font-size-body-sm);
+    /* @-component/footer/font-family */
+    --component-footer-font-family: var(--usa-font-family-body);
+    /* @-component/icon-list/font-family */
+    --component-icon-list-font-family: var(--usa-font-family-body);
+    /* @-component/prose/small-font-size */
+    --component-prose-small-font-size: var(--theme-font-size-body-2xs);
+}
+
+:root, [data-font-role-code="mono"] {
+    /* Font role / Code */
+    /* !-usa/font-family/code */
+    --usa-font-family-code: var(--usa-font-family-mono);
+    /* !-usa/font-size/code/1 */
+    --usa-font-size-code-1: var(--usa-font-size-mono-1);
+    /* !-usa/font-size/code/2 */
+    --usa-font-size-code-2: var(--usa-font-size-mono-2);
+    /* !-usa/font-size/code/3 */
+    --usa-font-size-code-3: var(--usa-font-size-mono-3);
+    /* !-usa/font-size/code/4 */
+    --usa-font-size-code-4: var(--usa-font-size-mono-4);
+    /* !-usa/font-size/code/5 */
+    --usa-font-size-code-5: var(--usa-font-size-mono-5);
+    /* !-usa/font-size/code/6 */
+    --usa-font-size-code-6: var(--usa-font-size-mono-6);
+    /* !-usa/font-size/code/7 */
+    --usa-font-size-code-7: var(--usa-font-size-mono-7);
+    /* !-usa/font-size/code/8 */
+    --usa-font-size-code-8: var(--usa-font-size-mono-8);
+    /* !-usa/font-size/code/9 */
+    --usa-font-size-code-9: var(--usa-font-size-mono-10);
+    /* !-usa/font-size/code/10 */
+    --usa-font-size-code-10: var(--usa-font-size-mono-9);
+    /* !-usa/font-size/code/11 */
+    --usa-font-size-code-11: var(--usa-font-size-mono-11);
+    /* !-usa/font-size/code/12 */
+    --usa-font-size-code-12: var(--usa-font-size-mono-12);
+    /* !-usa/font-size/code/13 */
+    --usa-font-size-code-13: var(--usa-font-size-mono-13);
+    /* !-usa/font-size/code/14 */
+    --usa-font-size-code-14: var(--usa-font-size-mono-14);
+    /* !-usa/font-size/code/15 */
+    --usa-font-size-code-15: var(--usa-font-size-mono-15);
+    /* !-usa/font-size/code/16 */
+    --usa-font-size-code-16: var(--usa-font-size-mono-16);
+    /* !-usa/font-size/code/17 */
+    --usa-font-size-code-17: var(--usa-font-size-mono-17);
+    /* !-usa/font-size/code/18 */
+    --usa-font-size-code-18: var(--usa-font-size-mono-18);
+    /* !-usa/font-size/code/19 */
+    --usa-font-size-code-19: var(--usa-font-size-mono-19);
+    /* !-usa/font-size/code/20 */
+    --usa-font-size-code-20: var(--usa-font-size-mono-20);
+    /* !-usa/font-size/code/micro */
+    --usa-font-size-code-micro: var(--usa-font-size-mono-micro);
+    /* #-theme/font-size/code/3xs */
+    --theme-font-size-code-3xs: var(--theme-font-size-mono-3xs);
+    /* #-theme/font-size/code/2xs */
+    --theme-font-size-code-2xs: var(--theme-font-size-mono-2xs);
+    /* #-theme/font-size/code/xs */
+    --theme-font-size-code-xs: var(--theme-font-size-mono-xs);
+    /* #-theme/font-size/code/sm */
+    --theme-font-size-code-sm: var(--theme-font-size-mono-sm);
+    /* #-theme/font-size/code/md */
+    --theme-font-size-code-md: var(--theme-font-size-mono-md);
+    /* #-theme/font-size/code/lg */
+    --theme-font-size-code-lg: var(--theme-font-size-mono-lg);
+    /* #-theme/font-size/code/xl */
+    --theme-font-size-code-xl: var(--theme-font-size-mono-xl);
+    /* #-theme/font-size/code/2xl */
+    --theme-font-size-code-2xl: var(--theme-font-size-mono-2xl);
+    /* #-theme/font-size/code/3xl */
+    --theme-font-size-code-3xl: var(--theme-font-size-mono-3xl);
+}
+
+[data-font-role-code="proto"] {
+    /* Font role / Code */
+    /* !-usa/font-family/code */
+    --usa-font-family-code: var(--usa-font-family-proto);
+    /* !-usa/font-size/code/1 */
+    --usa-font-size-code-1: var(--usa-font-size-proto-1);
+    /* !-usa/font-size/code/2 */
+    --usa-font-size-code-2: var(--usa-font-size-proto-2);
+    /* !-usa/font-size/code/3 */
+    --usa-font-size-code-3: var(--usa-font-size-proto-3);
+    /* !-usa/font-size/code/4 */
+    --usa-font-size-code-4: var(--usa-font-size-proto-4);
+    /* !-usa/font-size/code/5 */
+    --usa-font-size-code-5: var(--usa-font-size-proto-5);
+    /* !-usa/font-size/code/6 */
+    --usa-font-size-code-6: var(--usa-font-size-proto-6);
+    /* !-usa/font-size/code/7 */
+    --usa-font-size-code-7: var(--usa-font-size-proto-7);
+    /* !-usa/font-size/code/8 */
+    --usa-font-size-code-8: var(--usa-font-size-proto-8);
+    /* !-usa/font-size/code/9 */
+    --usa-font-size-code-9: var(--usa-font-size-proto-10);
+    /* !-usa/font-size/code/10 */
+    --usa-font-size-code-10: var(--usa-font-size-proto-9);
+    /* !-usa/font-size/code/11 */
+    --usa-font-size-code-11: var(--usa-font-size-proto-11);
+    /* !-usa/font-size/code/12 */
+    --usa-font-size-code-12: var(--usa-font-size-proto-12);
+    /* !-usa/font-size/code/13 */
+    --usa-font-size-code-13: var(--usa-font-size-proto-13);
+    /* !-usa/font-size/code/14 */
+    --usa-font-size-code-14: var(--usa-font-size-proto-14);
+    /* !-usa/font-size/code/15 */
+    --usa-font-size-code-15: var(--usa-font-size-proto-15);
+    /* !-usa/font-size/code/16 */
+    --usa-font-size-code-16: var(--usa-font-size-proto-16);
+    /* !-usa/font-size/code/17 */
+    --usa-font-size-code-17: var(--usa-font-size-proto-17);
+    /* !-usa/font-size/code/18 */
+    --usa-font-size-code-18: var(--usa-font-size-proto-18);
+    /* !-usa/font-size/code/19 */
+    --usa-font-size-code-19: var(--usa-font-size-proto-19);
+    /* !-usa/font-size/code/20 */
+    --usa-font-size-code-20: var(--usa-font-size-proto-20);
+    /* !-usa/font-size/code/micro */
+    --usa-font-size-code-micro: var(--usa-font-size-proto-micro);
+    /* #-theme/font-size/code/3xs */
+    --theme-font-size-code-3xs: var(--theme-font-size-proto-3xs);
+    /* #-theme/font-size/code/2xs */
+    --theme-font-size-code-2xs: var(--theme-font-size-proto-2xs);
+    /* #-theme/font-size/code/xs */
+    --theme-font-size-code-xs: var(--theme-font-size-proto-xs);
+    /* #-theme/font-size/code/sm */
+    --theme-font-size-code-sm: var(--theme-font-size-proto-sm);
+    /* #-theme/font-size/code/md */
+    --theme-font-size-code-md: var(--theme-font-size-proto-md);
+    /* #-theme/font-size/code/lg */
+    --theme-font-size-code-lg: var(--theme-font-size-proto-lg);
+    /* #-theme/font-size/code/xl */
+    --theme-font-size-code-xl: var(--theme-font-size-proto-xl);
+    /* #-theme/font-size/code/2xl */
+    --theme-font-size-code-2xl: var(--theme-font-size-proto-2xl);
+    /* #-theme/font-size/code/3xl */
+    --theme-font-size-code-3xl: var(--theme-font-size-proto-3xl);
+}
+
+:root, [data-font-role-heading="sans"] {
+    /* Font role / Heading */
+    /* !-usa/font-family/heading */
+    --usa-font-family-heading: var(--usa-font-family-sans);
+    /* !-usa/font-size/heading/1 */
+    --usa-font-size-heading-1: var(--usa-font-size-sans-1);
+    /* !-usa/font-size/heading/2 */
+    --usa-font-size-heading-2: var(--usa-font-size-sans-2);
+    /* !-usa/font-size/heading/3 */
+    --usa-font-size-heading-3: var(--usa-font-size-sans-3);
+    /* !-usa/font-size/heading/4 */
+    --usa-font-size-heading-4: var(--usa-font-size-sans-4);
+    /* !-usa/font-size/heading/5 */
+    --usa-font-size-heading-5: var(--usa-font-size-sans-5);
+    /* !-usa/font-size/heading/6 */
+    --usa-font-size-heading-6: var(--usa-font-size-sans-6);
+    /* !-usa/font-size/heading/7 */
+    --usa-font-size-heading-7: var(--usa-font-size-sans-7);
+    /* !-usa/font-size/heading/8 */
+    --usa-font-size-heading-8: var(--usa-font-size-sans-8);
+    /* !-usa/font-size/heading/9 */
+    --usa-font-size-heading-9: var(--usa-font-size-sans-9);
+    /* !-usa/font-size/heading/10 */
+    --usa-font-size-heading-10: var(--usa-font-size-sans-10);
+    /* !-usa/font-size/heading/11 */
+    --usa-font-size-heading-11: var(--usa-font-size-sans-11);
+    /* !-usa/font-size/heading/12 */
+    --usa-font-size-heading-12: var(--usa-font-size-sans-12);
+    /* !-usa/font-size/heading/13 */
+    --usa-font-size-heading-13: var(--usa-font-size-sans-13);
+    /* !-usa/font-size/heading/14 */
+    --usa-font-size-heading-14: var(--usa-font-size-sans-14);
+    /* !-usa/font-size/heading/15 */
+    --usa-font-size-heading-15: var(--usa-font-size-sans-15);
+    /* !-usa/font-size/heading/16 */
+    --usa-font-size-heading-16: var(--usa-font-size-sans-16);
+    /* !-usa/font-size/heading/17 */
+    --usa-font-size-heading-17: var(--usa-font-size-sans-17);
+    /* !-usa/font-size/heading/18 */
+    --usa-font-size-heading-18: var(--usa-font-size-sans-18);
+    /* !-usa/font-size/heading/19 */
+    --usa-font-size-heading-19: var(--usa-font-size-sans-19);
+    /* !-usa/font-size/heading/20 */
+    --usa-font-size-heading-20: var(--usa-font-size-sans-20);
+    /* !-usa/font-size/heading/micro */
+    --usa-font-size-heading-micro: var(--usa-font-size-sans-micro);
+    /* #-theme/font-size/heading/3xs */
+    --theme-font-size-heading-3xs: var(--theme-font-size-sans-3xs);
+    /* #-theme/font-size/heading/2xs */
+    --theme-font-size-heading-2xs: var(--theme-font-size-sans-2xs);
+    /* #-theme/font-size/heading/xs */
+    --theme-font-size-heading-xs: var(--theme-font-size-sans-xs);
+    /* #-theme/font-size/heading/sm */
+    --theme-font-size-heading-sm: var(--theme-font-size-sans-sm);
+    /* #-theme/font-size/heading/md */
+    --theme-font-size-heading-md: var(--theme-font-size-sans-md);
+    /* #-theme/font-size/heading/lg */
+    --theme-font-size-heading-lg: var(--theme-font-size-sans-lg);
+    /* #-theme/font-size/heading/xl */
+    --theme-font-size-heading-xl: var(--theme-font-size-sans-xl);
+    /* #-theme/font-size/heading/2xl */
+    --theme-font-size-heading-2xl: var(--theme-font-size-sans-2xl);
+    /* #-theme/font-size/heading/3xl */
+    --theme-font-size-heading-3xl: var(--theme-font-size-sans-3xl);
+}
+
+[data-font-role-heading="sans"] {
+    /* USWDS Theme */
+    /* @-component/card/header-font-family */
+    --component-card-header-font-family: var(--usa-font-family-heading);
+    /* @-component/card/header-font-size */
+    --component-card-header-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/icon-list/header-font-family */
+    --component-icon-list-header-font-family: var(--usa-font-family-heading);
+    /* @-component/prose/h1-font-size */
+    --component-prose-h1-font-size: var(--theme-font-size-heading-2xl);
+    /* @-component/prose/h2-font-size */
+    --component-prose-h2-font-size: var(--theme-font-size-heading-xl);
+    /* @-component/prose/h3-font-size */
+    --component-prose-h3-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/prose/h4-font-size */
+    --component-prose-h4-font-size: var(--theme-font-size-heading-sm);
+    /* @-component/prose/h5-font-size */
+    --component-prose-h5-font-size: var(--theme-font-size-heading-xs);
+    /* @-component/prose/h6-font-size */
+    --component-prose-h6-font-size: var(--theme-font-size-heading-3xs);
+    /* @-component/prose/display-font-size */
+    --component-prose-display-font-size: var(--theme-font-size-heading-3xl);
+}
+
+[data-font-role-heading="serif"] {
+    /* Font role / Heading */
+    /* !-usa/font-family/heading */
+    --usa-font-family-heading: var(--usa-font-family-serif);
+    /* !-usa/font-size/heading/1 */
+    --usa-font-size-heading-1: var(--usa-font-size-serif-1);
+    /* !-usa/font-size/heading/2 */
+    --usa-font-size-heading-2: var(--usa-font-size-serif-2);
+    /* !-usa/font-size/heading/3 */
+    --usa-font-size-heading-3: var(--usa-font-size-serif-3);
+    /* !-usa/font-size/heading/4 */
+    --usa-font-size-heading-4: var(--usa-font-size-serif-4);
+    /* !-usa/font-size/heading/5 */
+    --usa-font-size-heading-5: var(--usa-font-size-serif-5);
+    /* !-usa/font-size/heading/6 */
+    --usa-font-size-heading-6: var(--usa-font-size-serif-6);
+    /* !-usa/font-size/heading/7 */
+    --usa-font-size-heading-7: var(--usa-font-size-serif-7);
+    /* !-usa/font-size/heading/8 */
+    --usa-font-size-heading-8: var(--usa-font-size-serif-8);
+    /* !-usa/font-size/heading/9 */
+    --usa-font-size-heading-9: var(--usa-font-size-serif-9);
+    /* !-usa/font-size/heading/10 */
+    --usa-font-size-heading-10: var(--usa-font-size-serif-10);
+    /* !-usa/font-size/heading/11 */
+    --usa-font-size-heading-11: var(--usa-font-size-serif-11);
+    /* !-usa/font-size/heading/12 */
+    --usa-font-size-heading-12: var(--usa-font-size-serif-12);
+    /* !-usa/font-size/heading/13 */
+    --usa-font-size-heading-13: var(--usa-font-size-serif-13);
+    /* !-usa/font-size/heading/14 */
+    --usa-font-size-heading-14: var(--usa-font-size-serif-14);
+    /* !-usa/font-size/heading/15 */
+    --usa-font-size-heading-15: var(--usa-font-size-serif-15);
+    /* !-usa/font-size/heading/16 */
+    --usa-font-size-heading-16: var(--usa-font-size-serif-16);
+    /* !-usa/font-size/heading/17 */
+    --usa-font-size-heading-17: var(--usa-font-size-serif-17);
+    /* !-usa/font-size/heading/18 */
+    --usa-font-size-heading-18: var(--usa-font-size-serif-18);
+    /* !-usa/font-size/heading/19 */
+    --usa-font-size-heading-19: var(--usa-font-size-serif-19);
+    /* !-usa/font-size/heading/20 */
+    --usa-font-size-heading-20: var(--usa-font-size-serif-20);
+    /* !-usa/font-size/heading/micro */
+    --usa-font-size-heading-micro: var(--usa-font-size-serif-micro);
+    /* #-theme/font-size/heading/3xs */
+    --theme-font-size-heading-3xs: var(--theme-font-size-serif-3xs);
+    /* #-theme/font-size/heading/2xs */
+    --theme-font-size-heading-2xs: var(--theme-font-size-serif-2xs);
+    /* #-theme/font-size/heading/xs */
+    --theme-font-size-heading-xs: var(--theme-font-size-serif-xs);
+    /* #-theme/font-size/heading/sm */
+    --theme-font-size-heading-sm: var(--theme-font-size-serif-sm);
+    /* #-theme/font-size/heading/md */
+    --theme-font-size-heading-md: var(--theme-font-size-serif-md);
+    /* #-theme/font-size/heading/lg */
+    --theme-font-size-heading-lg: var(--theme-font-size-serif-lg);
+    /* #-theme/font-size/heading/xl */
+    --theme-font-size-heading-xl: var(--theme-font-size-serif-xl);
+    /* #-theme/font-size/heading/2xl */
+    --theme-font-size-heading-2xl: var(--theme-font-size-serif-2xl);
+    /* #-theme/font-size/heading/3xl */
+    --theme-font-size-heading-3xl: var(--theme-font-size-serif-3xl);
+
+    /* USWDS Theme */
+    /* @-component/card/header-font-family */
+    --component-card-header-font-family: var(--usa-font-family-heading);
+    /* @-component/card/header-font-size */
+    --component-card-header-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/icon-list/header-font-family */
+    --component-icon-list-header-font-family: var(--usa-font-family-heading);
+    /* @-component/prose/h1-font-size */
+    --component-prose-h1-font-size: var(--theme-font-size-heading-2xl);
+    /* @-component/prose/h2-font-size */
+    --component-prose-h2-font-size: var(--theme-font-size-heading-xl);
+    /* @-component/prose/h3-font-size */
+    --component-prose-h3-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/prose/h4-font-size */
+    --component-prose-h4-font-size: var(--theme-font-size-heading-sm);
+    /* @-component/prose/h5-font-size */
+    --component-prose-h5-font-size: var(--theme-font-size-heading-xs);
+    /* @-component/prose/h6-font-size */
+    --component-prose-h6-font-size: var(--theme-font-size-heading-3xs);
+    /* @-component/prose/display-font-size */
+    --component-prose-display-font-size: var(--theme-font-size-heading-3xl);
+}
+
+[data-font-role-heading="proto"] {
+    /* Font role / Heading */
+    /* !-usa/font-family/heading */
+    --usa-font-family-heading: var(--usa-font-family-proto);
+    /* !-usa/font-size/heading/1 */
+    --usa-font-size-heading-1: var(--usa-font-size-proto-1);
+    /* !-usa/font-size/heading/2 */
+    --usa-font-size-heading-2: var(--usa-font-size-proto-2);
+    /* !-usa/font-size/heading/3 */
+    --usa-font-size-heading-3: var(--usa-font-size-proto-3);
+    /* !-usa/font-size/heading/4 */
+    --usa-font-size-heading-4: var(--usa-font-size-proto-4);
+    /* !-usa/font-size/heading/5 */
+    --usa-font-size-heading-5: var(--usa-font-size-proto-5);
+    /* !-usa/font-size/heading/6 */
+    --usa-font-size-heading-6: var(--usa-font-size-proto-6);
+    /* !-usa/font-size/heading/7 */
+    --usa-font-size-heading-7: var(--usa-font-size-proto-7);
+    /* !-usa/font-size/heading/8 */
+    --usa-font-size-heading-8: var(--usa-font-size-proto-8);
+    /* !-usa/font-size/heading/9 */
+    --usa-font-size-heading-9: var(--usa-font-size-proto-9);
+    /* !-usa/font-size/heading/10 */
+    --usa-font-size-heading-10: var(--usa-font-size-proto-10);
+    /* !-usa/font-size/heading/11 */
+    --usa-font-size-heading-11: var(--usa-font-size-proto-11);
+    /* !-usa/font-size/heading/12 */
+    --usa-font-size-heading-12: var(--usa-font-size-proto-12);
+    /* !-usa/font-size/heading/13 */
+    --usa-font-size-heading-13: var(--usa-font-size-proto-13);
+    /* !-usa/font-size/heading/14 */
+    --usa-font-size-heading-14: var(--usa-font-size-proto-14);
+    /* !-usa/font-size/heading/15 */
+    --usa-font-size-heading-15: var(--usa-font-size-proto-15);
+    /* !-usa/font-size/heading/16 */
+    --usa-font-size-heading-16: var(--usa-font-size-proto-16);
+    /* !-usa/font-size/heading/17 */
+    --usa-font-size-heading-17: var(--usa-font-size-proto-17);
+    /* !-usa/font-size/heading/18 */
+    --usa-font-size-heading-18: var(--usa-font-size-proto-18);
+    /* !-usa/font-size/heading/19 */
+    --usa-font-size-heading-19: var(--usa-font-size-proto-19);
+    /* !-usa/font-size/heading/20 */
+    --usa-font-size-heading-20: var(--usa-font-size-proto-20);
+    /* !-usa/font-size/heading/micro */
+    --usa-font-size-heading-micro: var(--usa-font-size-proto-micro);
+    /* #-theme/font-size/heading/3xs */
+    --theme-font-size-heading-3xs: var(--theme-font-size-proto-3xs);
+    /* #-theme/font-size/heading/2xs */
+    --theme-font-size-heading-2xs: var(--theme-font-size-proto-2xs);
+    /* #-theme/font-size/heading/xs */
+    --theme-font-size-heading-xs: var(--theme-font-size-proto-xs);
+    /* #-theme/font-size/heading/sm */
+    --theme-font-size-heading-sm: var(--theme-font-size-proto-sm);
+    /* #-theme/font-size/heading/md */
+    --theme-font-size-heading-md: var(--theme-font-size-proto-md);
+    /* #-theme/font-size/heading/lg */
+    --theme-font-size-heading-lg: var(--theme-font-size-proto-lg);
+    /* #-theme/font-size/heading/xl */
+    --theme-font-size-heading-xl: var(--theme-font-size-proto-xl);
+    /* #-theme/font-size/heading/2xl */
+    --theme-font-size-heading-2xl: var(--theme-font-size-proto-2xl);
+    /* #-theme/font-size/heading/3xl */
+    --theme-font-size-heading-3xl: var(--theme-font-size-proto-3xl);
+
+    /* USWDS Theme */
+    /* @-component/card/header-font-family */
+    --component-card-header-font-family: var(--usa-font-family-heading);
+    /* @-component/card/header-font-size */
+    --component-card-header-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/icon-list/header-font-family */
+    --component-icon-list-header-font-family: var(--usa-font-family-heading);
+    /* @-component/prose/h1-font-size */
+    --component-prose-h1-font-size: var(--theme-font-size-heading-2xl);
+    /* @-component/prose/h2-font-size */
+    --component-prose-h2-font-size: var(--theme-font-size-heading-xl);
+    /* @-component/prose/h3-font-size */
+    --component-prose-h3-font-size: var(--theme-font-size-heading-lg);
+    /* @-component/prose/h4-font-size */
+    --component-prose-h4-font-size: var(--theme-font-size-heading-sm);
+    /* @-component/prose/h5-font-size */
+    --component-prose-h5-font-size: var(--theme-font-size-heading-xs);
+    /* @-component/prose/h6-font-size */
+    --component-prose-h6-font-size: var(--theme-font-size-heading-3xs);
+    /* @-component/prose/display-font-size */
+    --component-prose-display-font-size: var(--theme-font-size-heading-3xl);
+}
+
+:root, [data-font-role-ui="sans"] {
+    /* Font role / UI */
+    /* !-usa/font-family/ui */
+    --usa-font-family-ui: var(--usa-font-family-sans);
+    /* !-usa/font-size/ui/1 */
+    --usa-font-size-ui-1: var(--usa-font-size-sans-1);
+    /* !-usa/font-size/ui/2 */
+    --usa-font-size-ui-2: var(--usa-font-size-sans-2);
+    /* !-usa/font-size/ui/3 */
+    --usa-font-size-ui-3: var(--usa-font-size-sans-3);
+    /* !-usa/font-size/ui/4 */
+    --usa-font-size-ui-4: var(--usa-font-size-sans-4);
+    /* !-usa/font-size/ui/5 */
+    --usa-font-size-ui-5: var(--usa-font-size-sans-5);
+    /* !-usa/font-size/ui/6 */
+    --usa-font-size-ui-6: var(--usa-font-size-sans-6);
+    /* !-usa/font-size/ui/7 */
+    --usa-font-size-ui-7: var(--usa-font-size-sans-7);
+    /* !-usa/font-size/ui/8 */
+    --usa-font-size-ui-8: var(--usa-font-size-sans-8);
+    /* !-usa/font-size/ui/9 */
+    --usa-font-size-ui-9: var(--usa-font-size-sans-9);
+    /* !-usa/font-size/ui/10 */
+    --usa-font-size-ui-10: var(--usa-font-size-sans-10);
+    /* !-usa/font-size/ui/11 */
+    --usa-font-size-ui-11: var(--usa-font-size-sans-11);
+    /* !-usa/font-size/ui/12 */
+    --usa-font-size-ui-12: var(--usa-font-size-sans-12);
+    /* !-usa/font-size/ui/13 */
+    --usa-font-size-ui-13: var(--usa-font-size-sans-13);
+    /* !-usa/font-size/ui/14 */
+    --usa-font-size-ui-14: var(--usa-font-size-sans-14);
+    /* !-usa/font-size/ui/15 */
+    --usa-font-size-ui-15: var(--usa-font-size-sans-15);
+    /* !-usa/font-size/ui/16 */
+    --usa-font-size-ui-16: var(--usa-font-size-sans-16);
+    /* !-usa/font-size/ui/17 */
+    --usa-font-size-ui-17: var(--usa-font-size-sans-17);
+    /* !-usa/font-size/ui/18 */
+    --usa-font-size-ui-18: var(--usa-font-size-sans-18);
+    /* !-usa/font-size/ui/19 */
+    --usa-font-size-ui-19: var(--usa-font-size-sans-19);
+    /* !-usa/font-size/ui/20 */
+    --usa-font-size-ui-20: var(--usa-font-size-sans-20);
+    /* !-usa/font-size/ui/micro */
+    --usa-font-size-ui-micro: var(--usa-font-size-sans-micro);
+    /* #-theme/font-size/ui/3xs */
+    --theme-font-size-ui-3xs: var(--theme-font-size-sans-3xs);
+    /* #-theme/font-size/ui/2xs */
+    --theme-font-size-ui-2xs: var(--theme-font-size-sans-2xs);
+    /* #-theme/font-size/ui/xs */
+    --theme-font-size-ui-xs: var(--theme-font-size-sans-xs);
+    /* #-theme/font-size/ui/sm */
+    --theme-font-size-ui-sm: var(--theme-font-size-sans-sm);
+    /* #-theme/font-size/ui/md */
+    --theme-font-size-ui-md: var(--theme-font-size-sans-md);
+    /* #-theme/font-size/ui/lg */
+    --theme-font-size-ui-lg: var(--theme-font-size-sans-lg);
+    /* #-theme/font-size/ui/xl */
+    --theme-font-size-ui-xl: var(--theme-font-size-sans-xl);
+    /* #-theme/font-size/ui/2xl */
+    --theme-font-size-ui-2xl: var(--theme-font-size-sans-2xl);
+    /* #-theme/font-size/ui/3xl */
+    --theme-font-size-ui-3xl: var(--theme-font-size-sans-3xl);
+}
+
+[data-font-role-ui="sans"] {
+    /* USWDS Theme */
+    /* @-component/alert/font-family */
+    --component-alert-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/font-family */
+    --component-collection-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-family */
+    --component-collection-header-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-size */
+    --component-collection-header-font-size: var(--theme-font-size-ui-md);
+    /* @-component/collection/font-size */
+    --component-collection-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/form/font-family */
+    --component-form-font-family: var(--usa-font-family-ui);
+    /* @-component/form/font-size */
+    --component-form-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/header/font-family */
+    --component-header-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-family */
+    --component-identifier-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-size */
+    --component-identifier-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/in-page-navigation/font-family */
+    --component-in-page-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/navigation/font-family */
+    --component-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/pagination/font-family */
+    --component-pagination-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-family */
+    --component-process-list-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-size */
+    --component-process-list-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/process-list/counter/font-family */
+    --component-process-list-counter-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/counter/font-size */
+    --component-process-list-counter-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/process-list/heading/font-family */
+    --component-process-list-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/heading/font-size */
+    --component-process-list-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/sidenav/font-family */
+    --component-sidenav-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/font-family */
+    --component-step-indicator-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-family */
+    --component-step-indicator-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-size */
+    --component-step-indicator-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/step-indicator/heading/font-size-small */
+    --component-step-indicator-heading-font-size-small: var(--theme-font-size-ui-md);
+    /* @-component/step-indicator/label/font-size */
+    --component-step-indicator-label-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/summary-box/font-family */
+    --component-summary-box-font-family: var(--usa-font-family-ui);
+    /* @-component/tooltip/font-size */
+    --component-tooltip-font-size: var(--theme-font-size-ui-xs);
+}
+
+[data-font-role-ui="mono"] {
+    /* Font role / UI */
+    /* !-usa/font-family/ui */
+    --usa-font-family-ui: var(--usa-font-family-mono);
+    /* !-usa/font-size/ui/1 */
+    --usa-font-size-ui-1: var(--usa-font-size-serif-1);
+    /* !-usa/font-size/ui/2 */
+    --usa-font-size-ui-2: var(--usa-font-size-serif-2);
+    /* !-usa/font-size/ui/3 */
+    --usa-font-size-ui-3: var(--usa-font-size-serif-3);
+    /* !-usa/font-size/ui/4 */
+    --usa-font-size-ui-4: var(--usa-font-size-serif-4);
+    /* !-usa/font-size/ui/5 */
+    --usa-font-size-ui-5: var(--usa-font-size-serif-5);
+    /* !-usa/font-size/ui/6 */
+    --usa-font-size-ui-6: var(--usa-font-size-serif-6);
+    /* !-usa/font-size/ui/7 */
+    --usa-font-size-ui-7: var(--usa-font-size-serif-7);
+    /* !-usa/font-size/ui/8 */
+    --usa-font-size-ui-8: var(--usa-font-size-serif-8);
+    /* !-usa/font-size/ui/9 */
+    --usa-font-size-ui-9: var(--usa-font-size-serif-9);
+    /* !-usa/font-size/ui/10 */
+    --usa-font-size-ui-10: var(--usa-font-size-serif-10);
+    /* !-usa/font-size/ui/11 */
+    --usa-font-size-ui-11: var(--usa-font-size-serif-11);
+    /* !-usa/font-size/ui/12 */
+    --usa-font-size-ui-12: var(--usa-font-size-serif-12);
+    /* !-usa/font-size/ui/13 */
+    --usa-font-size-ui-13: var(--usa-font-size-serif-13);
+    /* !-usa/font-size/ui/14 */
+    --usa-font-size-ui-14: var(--usa-font-size-serif-14);
+    /* !-usa/font-size/ui/15 */
+    --usa-font-size-ui-15: var(--usa-font-size-serif-15);
+    /* !-usa/font-size/ui/16 */
+    --usa-font-size-ui-16: var(--usa-font-size-serif-16);
+    /* !-usa/font-size/ui/17 */
+    --usa-font-size-ui-17: var(--usa-font-size-serif-17);
+    /* !-usa/font-size/ui/18 */
+    --usa-font-size-ui-18: var(--usa-font-size-serif-18);
+    /* !-usa/font-size/ui/19 */
+    --usa-font-size-ui-19: var(--usa-font-size-serif-19);
+    /* !-usa/font-size/ui/20 */
+    --usa-font-size-ui-20: var(--usa-font-size-serif-20);
+    /* !-usa/font-size/ui/micro */
+    --usa-font-size-ui-micro: var(--usa-font-size-serif-micro);
+    /* #-theme/font-size/ui/3xs */
+    --theme-font-size-ui-3xs: var(--theme-font-size-serif-3xs);
+    /* #-theme/font-size/ui/2xs */
+    --theme-font-size-ui-2xs: var(--theme-font-size-serif-2xs);
+    /* #-theme/font-size/ui/xs */
+    --theme-font-size-ui-xs: var(--theme-font-size-serif-xs);
+    /* #-theme/font-size/ui/sm */
+    --theme-font-size-ui-sm: var(--theme-font-size-serif-sm);
+    /* #-theme/font-size/ui/md */
+    --theme-font-size-ui-md: var(--theme-font-size-serif-md);
+    /* #-theme/font-size/ui/lg */
+    --theme-font-size-ui-lg: var(--theme-font-size-serif-lg);
+    /* #-theme/font-size/ui/xl */
+    --theme-font-size-ui-xl: var(--theme-font-size-serif-xl);
+    /* #-theme/font-size/ui/2xl */
+    --theme-font-size-ui-2xl: var(--theme-font-size-serif-2xl);
+    /* #-theme/font-size/ui/3xl */
+    --theme-font-size-ui-3xl: var(--theme-font-size-serif-3xl);
+
+    /* USWDS Theme */
+    /* @-component/alert/font-family */
+    --component-alert-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/font-family */
+    --component-collection-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-family */
+    --component-collection-header-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-size */
+    --component-collection-header-font-size: var(--theme-font-size-ui-md);
+    /* @-component/collection/font-size */
+    --component-collection-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/form/font-family */
+    --component-form-font-family: var(--usa-font-family-ui);
+    /* @-component/form/font-size */
+    --component-form-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/header/font-family */
+    --component-header-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-family */
+    --component-identifier-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-size */
+    --component-identifier-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/in-page-navigation/font-family */
+    --component-in-page-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/navigation/font-family */
+    --component-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/pagination/font-family */
+    --component-pagination-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-family */
+    --component-process-list-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-size */
+    --component-process-list-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/process-list/counter/font-family */
+    --component-process-list-counter-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/counter/font-size */
+    --component-process-list-counter-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/process-list/heading/font-family */
+    --component-process-list-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/heading/font-size */
+    --component-process-list-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/sidenav/font-family */
+    --component-sidenav-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/font-family */
+    --component-step-indicator-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-family */
+    --component-step-indicator-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-size */
+    --component-step-indicator-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/step-indicator/heading/font-size-small */
+    --component-step-indicator-heading-font-size-small: var(--theme-font-size-ui-md);
+    /* @-component/step-indicator/label/font-size */
+    --component-step-indicator-label-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/summary-box/font-family */
+    --component-summary-box-font-family: var(--usa-font-family-ui);
+    /* @-component/tooltip/font-size */
+    --component-tooltip-font-size: var(--theme-font-size-ui-xs);
+}
+
+[data-font-role-ui="proto"] {
+    /* Font role / UI */
+    /* !-usa/font-family/ui */
+    --usa-font-family-ui: var(--usa-font-family-proto);
+    /* !-usa/font-size/ui/1 */
+    --usa-font-size-ui-1: var(--usa-font-size-proto-1);
+    /* !-usa/font-size/ui/2 */
+    --usa-font-size-ui-2: var(--usa-font-size-proto-2);
+    /* !-usa/font-size/ui/3 */
+    --usa-font-size-ui-3: var(--usa-font-size-proto-3);
+    /* !-usa/font-size/ui/4 */
+    --usa-font-size-ui-4: var(--usa-font-size-proto-4);
+    /* !-usa/font-size/ui/5 */
+    --usa-font-size-ui-5: var(--usa-font-size-proto-5);
+    /* !-usa/font-size/ui/6 */
+    --usa-font-size-ui-6: var(--usa-font-size-proto-6);
+    /* !-usa/font-size/ui/7 */
+    --usa-font-size-ui-7: var(--usa-font-size-proto-7);
+    /* !-usa/font-size/ui/8 */
+    --usa-font-size-ui-8: var(--usa-font-size-proto-8);
+    /* !-usa/font-size/ui/9 */
+    --usa-font-size-ui-9: var(--usa-font-size-proto-9);
+    /* !-usa/font-size/ui/10 */
+    --usa-font-size-ui-10: var(--usa-font-size-proto-10);
+    /* !-usa/font-size/ui/11 */
+    --usa-font-size-ui-11: var(--usa-font-size-proto-11);
+    /* !-usa/font-size/ui/12 */
+    --usa-font-size-ui-12: var(--usa-font-size-proto-12);
+    /* !-usa/font-size/ui/13 */
+    --usa-font-size-ui-13: var(--usa-font-size-proto-13);
+    /* !-usa/font-size/ui/14 */
+    --usa-font-size-ui-14: var(--usa-font-size-proto-14);
+    /* !-usa/font-size/ui/15 */
+    --usa-font-size-ui-15: var(--usa-font-size-proto-15);
+    /* !-usa/font-size/ui/16 */
+    --usa-font-size-ui-16: var(--usa-font-size-proto-16);
+    /* !-usa/font-size/ui/17 */
+    --usa-font-size-ui-17: var(--usa-font-size-proto-17);
+    /* !-usa/font-size/ui/18 */
+    --usa-font-size-ui-18: var(--usa-font-size-proto-18);
+    /* !-usa/font-size/ui/19 */
+    --usa-font-size-ui-19: var(--usa-font-size-proto-19);
+    /* !-usa/font-size/ui/20 */
+    --usa-font-size-ui-20: var(--usa-font-size-proto-20);
+    /* !-usa/font-size/ui/micro */
+    --usa-font-size-ui-micro: var(--usa-font-size-proto-micro);
+    /* #-theme/font-size/ui/3xs */
+    --theme-font-size-ui-3xs: var(--theme-font-size-proto-3xs);
+    /* #-theme/font-size/ui/2xs */
+    --theme-font-size-ui-2xs: var(--theme-font-size-proto-2xs);
+    /* #-theme/font-size/ui/xs */
+    --theme-font-size-ui-xs: var(--theme-font-size-proto-xs);
+    /* #-theme/font-size/ui/sm */
+    --theme-font-size-ui-sm: var(--theme-font-size-proto-sm);
+    /* #-theme/font-size/ui/md */
+    --theme-font-size-ui-md: var(--theme-font-size-proto-md);
+    /* #-theme/font-size/ui/lg */
+    --theme-font-size-ui-lg: var(--theme-font-size-proto-lg);
+    /* #-theme/font-size/ui/xl */
+    --theme-font-size-ui-xl: var(--theme-font-size-proto-xl);
+    /* #-theme/font-size/ui/2xl */
+    --theme-font-size-ui-2xl: var(--theme-font-size-proto-2xl);
+    /* #-theme/font-size/ui/3xl */
+    --theme-font-size-ui-3xl: var(--theme-font-size-proto-3xl);
+
+    /* USWDS Theme */
+    /* @-component/alert/font-family */
+    --component-alert-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/font-family */
+    --component-collection-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-family */
+    --component-collection-header-font-family: var(--usa-font-family-ui);
+    /* @-component/collection/header-font-size */
+    --component-collection-header-font-size: var(--theme-font-size-ui-md);
+    /* @-component/collection/font-size */
+    --component-collection-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/form/font-family */
+    --component-form-font-family: var(--usa-font-family-ui);
+    /* @-component/form/font-size */
+    --component-form-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/header/font-family */
+    --component-header-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-family */
+    --component-identifier-font-family: var(--usa-font-family-ui);
+    /* @-component/identifier/font-size */
+    --component-identifier-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/in-page-navigation/font-family */
+    --component-in-page-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/navigation/font-family */
+    --component-navigation-font-family: var(--usa-font-family-ui);
+    /* @-component/pagination/font-family */
+    --component-pagination-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-family */
+    --component-process-list-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/font-size */
+    --component-process-list-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/process-list/counter/font-family */
+    --component-process-list-counter-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/counter/font-size */
+    --component-process-list-counter-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/process-list/heading/font-family */
+    --component-process-list-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/process-list/heading/font-size */
+    --component-process-list-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/sidenav/font-family */
+    --component-sidenav-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/font-family */
+    --component-step-indicator-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-family */
+    --component-step-indicator-heading-font-family: var(--usa-font-family-ui);
+    /* @-component/step-indicator/heading/font-size */
+    --component-step-indicator-heading-font-size: var(--theme-font-size-ui-lg);
+    /* @-component/step-indicator/heading/font-size-small */
+    --component-step-indicator-heading-font-size-small: var(--theme-font-size-ui-md);
+    /* @-component/step-indicator/label/font-size */
+    --component-step-indicator-label-font-size: var(--theme-font-size-ui-sm);
+    /* @-component/summary-box/font-family */
+    --component-summary-box-font-family: var(--usa-font-family-ui);
+    /* @-component/tooltip/font-size */
+    --component-tooltip-font-size: var(--theme-font-size-ui-xs);
+}
+
+:root, [data-font-role-alt="sans"] {
+    /* Font role / Alt */
+    /* !-usa/font-family/alt */
+    --usa-font-family-alt: var(--usa-font-family-sans);
+    /* !-usa/font-size/alt/1 */
+    --usa-font-size-alt-1: var(--usa-font-size-sans-1);
+    /* !-usa/font-size/alt/2 */
+    --usa-font-size-alt-2: var(--usa-font-size-sans-2);
+    /* !-usa/font-size/alt/3 */
+    --usa-font-size-alt-3: var(--usa-font-size-sans-3);
+    /* !-usa/font-size/alt/4 */
+    --usa-font-size-alt-4: var(--usa-font-size-sans-4);
+    /* !-usa/font-size/alt/5 */
+    --usa-font-size-alt-5: var(--usa-font-size-sans-5);
+    /* !-usa/font-size/alt/6 */
+    --usa-font-size-alt-6: var(--usa-font-size-sans-6);
+    /* !-usa/font-size/alt/7 */
+    --usa-font-size-alt-7: var(--usa-font-size-sans-7);
+    /* !-usa/font-size/alt/8 */
+    --usa-font-size-alt-8: var(--usa-font-size-sans-8);
+    /* !-usa/font-size/alt/9 */
+    --usa-font-size-alt-9: var(--usa-font-size-sans-9);
+    /* !-usa/font-size/alt/10 */
+    --usa-font-size-alt-10: var(--usa-font-size-sans-10);
+    /* !-usa/font-size/alt/11 */
+    --usa-font-size-alt-11: var(--usa-font-size-sans-11);
+    /* !-usa/font-size/alt/12 */
+    --usa-font-size-alt-12: var(--usa-font-size-sans-12);
+    /* !-usa/font-size/alt/13 */
+    --usa-font-size-alt-13: var(--usa-font-size-sans-13);
+    /* !-usa/font-size/alt/14 */
+    --usa-font-size-alt-14: var(--usa-font-size-sans-14);
+    /* !-usa/font-size/alt/15 */
+    --usa-font-size-alt-15: var(--usa-font-size-sans-15);
+    /* !-usa/font-size/alt/16 */
+    --usa-font-size-alt-16: var(--usa-font-size-sans-16);
+    /* !-usa/font-size/alt/17 */
+    --usa-font-size-alt-17: var(--usa-font-size-sans-17);
+    /* !-usa/font-size/alt/18 */
+    --usa-font-size-alt-18: var(--usa-font-size-sans-18);
+    /* !-usa/font-size/alt/19 */
+    --usa-font-size-alt-19: var(--usa-font-size-sans-19);
+    /* !-usa/font-size/alt/20 */
+    --usa-font-size-alt-20: var(--usa-font-size-sans-20);
+    /* !-usa/font-size/alt/micro */
+    --usa-font-size-alt-micro: var(--usa-font-size-sans-micro);
+    /* #-theme/font-size/alt/3xs */
+    --theme-font-size-alt-3xs: var(--theme-font-size-sans-3xs);
+    /* #-theme/font-size/alt/2xs */
+    --theme-font-size-alt-2xs: var(--theme-font-size-sans-2xs);
+    /* #-theme/font-size/alt/xs */
+    --theme-font-size-alt-xs: var(--theme-font-size-sans-xs);
+    /* #-theme/font-size/alt/sm */
+    --theme-font-size-alt-sm: var(--theme-font-size-sans-sm);
+    /* #-theme/font-size/alt/md */
+    --theme-font-size-alt-md: var(--theme-font-size-sans-md);
+    /* #-theme/font-size/alt/lg */
+    --theme-font-size-alt-lg: var(--theme-font-size-sans-lg);
+    /* #-theme/font-size/alt/xl */
+    --theme-font-size-alt-xl: var(--theme-font-size-sans-xl);
+    /* #-theme/font-size/alt/2xl */
+    --theme-font-size-alt-2xl: var(--theme-font-size-sans-2xl);
+    /* #-theme/font-size/alt/3xl */
+    --theme-font-size-alt-3xl: var(--theme-font-size-sans-3xl);
+}
+
+[data-font-role-alt="serif"] {
+    /* Font role / Alt */
+    /* !-usa/font-family/alt */
+    --usa-font-family-alt: var(--usa-font-family-serif);
+    /* !-usa/font-size/alt/1 */
+    --usa-font-size-alt-1: var(--usa-font-size-serif-1);
+    /* !-usa/font-size/alt/2 */
+    --usa-font-size-alt-2: var(--usa-font-size-serif-2);
+    /* !-usa/font-size/alt/3 */
+    --usa-font-size-alt-3: var(--usa-font-size-serif-3);
+    /* !-usa/font-size/alt/4 */
+    --usa-font-size-alt-4: var(--usa-font-size-serif-4);
+    /* !-usa/font-size/alt/5 */
+    --usa-font-size-alt-5: var(--usa-font-size-serif-5);
+    /* !-usa/font-size/alt/6 */
+    --usa-font-size-alt-6: var(--usa-font-size-serif-6);
+    /* !-usa/font-size/alt/7 */
+    --usa-font-size-alt-7: var(--usa-font-size-serif-7);
+    /* !-usa/font-size/alt/8 */
+    --usa-font-size-alt-8: var(--usa-font-size-serif-8);
+    /* !-usa/font-size/alt/9 */
+    --usa-font-size-alt-9: var(--usa-font-size-serif-9);
+    /* !-usa/font-size/alt/10 */
+    --usa-font-size-alt-10: var(--usa-font-size-serif-10);
+    /* !-usa/font-size/alt/11 */
+    --usa-font-size-alt-11: var(--usa-font-size-serif-11);
+    /* !-usa/font-size/alt/12 */
+    --usa-font-size-alt-12: var(--usa-font-size-serif-12);
+    /* !-usa/font-size/alt/13 */
+    --usa-font-size-alt-13: var(--usa-font-size-serif-13);
+    /* !-usa/font-size/alt/14 */
+    --usa-font-size-alt-14: var(--usa-font-size-serif-14);
+    /* !-usa/font-size/alt/15 */
+    --usa-font-size-alt-15: var(--usa-font-size-serif-15);
+    /* !-usa/font-size/alt/16 */
+    --usa-font-size-alt-16: var(--usa-font-size-serif-16);
+    /* !-usa/font-size/alt/17 */
+    --usa-font-size-alt-17: var(--usa-font-size-serif-17);
+    /* !-usa/font-size/alt/18 */
+    --usa-font-size-alt-18: var(--usa-font-size-serif-18);
+    /* !-usa/font-size/alt/19 */
+    --usa-font-size-alt-19: var(--usa-font-size-serif-19);
+    /* !-usa/font-size/alt/20 */
+    --usa-font-size-alt-20: var(--usa-font-size-serif-20);
+    /* !-usa/font-size/alt/micro */
+    --usa-font-size-alt-micro: var(--usa-font-size-serif-micro);
+    /* #-theme/font-size/alt/3xs */
+    --theme-font-size-alt-3xs: var(--theme-font-size-serif-3xs);
+    /* #-theme/font-size/alt/2xs */
+    --theme-font-size-alt-2xs: var(--theme-font-size-serif-2xs);
+    /* #-theme/font-size/alt/xs */
+    --theme-font-size-alt-xs: var(--theme-font-size-serif-xs);
+    /* #-theme/font-size/alt/sm */
+    --theme-font-size-alt-sm: var(--theme-font-size-serif-sm);
+    /* #-theme/font-size/alt/md */
+    --theme-font-size-alt-md: var(--theme-font-size-serif-md);
+    /* #-theme/font-size/alt/lg */
+    --theme-font-size-alt-lg: var(--theme-font-size-serif-lg);
+    /* #-theme/font-size/alt/xl */
+    --theme-font-size-alt-xl: var(--theme-font-size-serif-xl);
+    /* #-theme/font-size/alt/2xl */
+    --theme-font-size-alt-2xl: var(--theme-font-size-serif-2xl);
+    /* #-theme/font-size/alt/3xl */
+    --theme-font-size-alt-3xl: var(--theme-font-size-serif-3xl);
+}
+
+[data-font-role-alt="mono"] {
+    /* Font role / Alt */
+    /* !-usa/font-family/alt */
+    --usa-font-family-alt: var(--usa-font-family-mono);
+    /* !-usa/font-size/alt/1 */
+    --usa-font-size-alt-1: var(--usa-font-size-mono-1);
+    /* !-usa/font-size/alt/2 */
+    --usa-font-size-alt-2: var(--usa-font-size-mono-2);
+    /* !-usa/font-size/alt/3 */
+    --usa-font-size-alt-3: var(--usa-font-size-mono-3);
+    /* !-usa/font-size/alt/4 */
+    --usa-font-size-alt-4: var(--usa-font-size-mono-4);
+    /* !-usa/font-size/alt/5 */
+    --usa-font-size-alt-5: var(--usa-font-size-mono-5);
+    /* !-usa/font-size/alt/6 */
+    --usa-font-size-alt-6: var(--usa-font-size-mono-6);
+    /* !-usa/font-size/alt/7 */
+    --usa-font-size-alt-7: var(--usa-font-size-mono-7);
+    /* !-usa/font-size/alt/8 */
+    --usa-font-size-alt-8: var(--usa-font-size-mono-8);
+    /* !-usa/font-size/alt/9 */
+    --usa-font-size-alt-9: var(--usa-font-size-mono-9);
+    /* !-usa/font-size/alt/10 */
+    --usa-font-size-alt-10: var(--usa-font-size-mono-10);
+    /* !-usa/font-size/alt/11 */
+    --usa-font-size-alt-11: var(--usa-font-size-mono-11);
+    /* !-usa/font-size/alt/12 */
+    --usa-font-size-alt-12: var(--usa-font-size-mono-12);
+    /* !-usa/font-size/alt/13 */
+    --usa-font-size-alt-13: var(--usa-font-size-mono-13);
+    /* !-usa/font-size/alt/14 */
+    --usa-font-size-alt-14: var(--usa-font-size-mono-14);
+    /* !-usa/font-size/alt/15 */
+    --usa-font-size-alt-15: var(--usa-font-size-mono-15);
+    /* !-usa/font-size/alt/16 */
+    --usa-font-size-alt-16: var(--usa-font-size-mono-16);
+    /* !-usa/font-size/alt/17 */
+    --usa-font-size-alt-17: var(--usa-font-size-mono-17);
+    /* !-usa/font-size/alt/18 */
+    --usa-font-size-alt-18: var(--usa-font-size-mono-18);
+    /* !-usa/font-size/alt/19 */
+    --usa-font-size-alt-19: var(--usa-font-size-mono-19);
+    /* !-usa/font-size/alt/20 */
+    --usa-font-size-alt-20: var(--usa-font-size-mono-20);
+    /* !-usa/font-size/alt/micro */
+    --usa-font-size-alt-micro: var(--usa-font-size-mono-micro);
+    /* #-theme/font-size/alt/3xs */
+    --theme-font-size-alt-3xs: var(--theme-font-size-mono-3xs);
+    /* #-theme/font-size/alt/2xs */
+    --theme-font-size-alt-2xs: var(--theme-font-size-mono-2xs);
+    /* #-theme/font-size/alt/xs */
+    --theme-font-size-alt-xs: var(--theme-font-size-mono-xs);
+    /* #-theme/font-size/alt/sm */
+    --theme-font-size-alt-sm: var(--theme-font-size-mono-sm);
+    /* #-theme/font-size/alt/md */
+    --theme-font-size-alt-md: var(--theme-font-size-mono-md);
+    /* #-theme/font-size/alt/lg */
+    --theme-font-size-alt-lg: var(--theme-font-size-mono-lg);
+    /* #-theme/font-size/alt/xl */
+    --theme-font-size-alt-xl: var(--theme-font-size-mono-xl);
+    /* #-theme/font-size/alt/2xl */
+    --theme-font-size-alt-2xl: var(--theme-font-size-mono-2xl);
+    /* #-theme/font-size/alt/3xl */
+    --theme-font-size-alt-3xl: var(--theme-font-size-mono-3xl);
+}
+
+[data-font-role-alt="proto"] {
+    /* Font role / Alt */
+    /* !-usa/font-family/alt */
+    --usa-font-family-alt: var(--usa-font-family-proto);
+    /* !-usa/font-size/alt/1 */
+    --usa-font-size-alt-1: var(--usa-font-size-proto-1);
+    /* !-usa/font-size/alt/2 */
+    --usa-font-size-alt-2: var(--usa-font-size-proto-2);
+    /* !-usa/font-size/alt/3 */
+    --usa-font-size-alt-3: var(--usa-font-size-proto-3);
+    /* !-usa/font-size/alt/4 */
+    --usa-font-size-alt-4: var(--usa-font-size-proto-4);
+    /* !-usa/font-size/alt/5 */
+    --usa-font-size-alt-5: var(--usa-font-size-proto-5);
+    /* !-usa/font-size/alt/6 */
+    --usa-font-size-alt-6: var(--usa-font-size-proto-6);
+    /* !-usa/font-size/alt/7 */
+    --usa-font-size-alt-7: var(--usa-font-size-proto-7);
+    /* !-usa/font-size/alt/8 */
+    --usa-font-size-alt-8: var(--usa-font-size-proto-8);
+    /* !-usa/font-size/alt/9 */
+    --usa-font-size-alt-9: var(--usa-font-size-proto-9);
+    /* !-usa/font-size/alt/10 */
+    --usa-font-size-alt-10: var(--usa-font-size-proto-10);
+    /* !-usa/font-size/alt/11 */
+    --usa-font-size-alt-11: var(--usa-font-size-proto-11);
+    /* !-usa/font-size/alt/12 */
+    --usa-font-size-alt-12: var(--usa-font-size-proto-12);
+    /* !-usa/font-size/alt/13 */
+    --usa-font-size-alt-13: var(--usa-font-size-proto-13);
+    /* !-usa/font-size/alt/14 */
+    --usa-font-size-alt-14: var(--usa-font-size-proto-14);
+    /* !-usa/font-size/alt/15 */
+    --usa-font-size-alt-15: var(--usa-font-size-proto-15);
+    /* !-usa/font-size/alt/16 */
+    --usa-font-size-alt-16: var(--usa-font-size-proto-16);
+    /* !-usa/font-size/alt/17 */
+    --usa-font-size-alt-17: var(--usa-font-size-proto-17);
+    /* !-usa/font-size/alt/18 */
+    --usa-font-size-alt-18: var(--usa-font-size-proto-18);
+    /* !-usa/font-size/alt/19 */
+    --usa-font-size-alt-19: var(--usa-font-size-proto-19);
+    /* !-usa/font-size/alt/20 */
+    --usa-font-size-alt-20: var(--usa-font-size-proto-20);
+    /* !-usa/font-size/alt/micro */
+    --usa-font-size-alt-micro: var(--usa-font-size-proto-micro);
+    /* #-theme/font-size/alt/3xs */
+    --theme-font-size-alt-3xs: var(--theme-font-size-proto-3xs);
+    /* #-theme/font-size/alt/2xs */
+    --theme-font-size-alt-2xs: var(--theme-font-size-proto-2xs);
+    /* #-theme/font-size/alt/xs */
+    --theme-font-size-alt-xs: var(--theme-font-size-proto-xs);
+    /* #-theme/font-size/alt/sm */
+    --theme-font-size-alt-sm: var(--theme-font-size-proto-sm);
+    /* #-theme/font-size/alt/md */
+    --theme-font-size-alt-md: var(--theme-font-size-proto-md);
+    /* #-theme/font-size/alt/lg */
+    --theme-font-size-alt-lg: var(--theme-font-size-proto-lg);
+    /* #-theme/font-size/alt/xl */
+    --theme-font-size-alt-xl: var(--theme-font-size-proto-xl);
+    /* #-theme/font-size/alt/2xl */
+    --theme-font-size-alt-2xl: var(--theme-font-size-proto-2xl);
+    /* #-theme/font-size/alt/3xl */
+    --theme-font-size-alt-3xl: var(--theme-font-size-proto-3xl);
+}

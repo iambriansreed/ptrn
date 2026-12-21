@@ -1,0 +1,110 @@
+// The bar's height. A fixed bar holds it in the page and keeps it clear when the page scrolls to a focused element.
+$height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+
+ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
+    width: 100%;
+    border-top: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
+    box-sizing: border-box;
+    background-color: var(--theme-page-background-color);
+    height: $height;
+    gap: var(--usa-spacing-1);
+
+    &[data-variant='elevated'] {
+        box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+    }
+
+    &:has(:focus-visible) {
+        outline: none;
+    }
+
+    li {
+        flex: 1;
+        position: relative;
+        height: $height;
+        color: var(--theme-color-base-dark);
+        font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+
+        [data-pseudo='focus'] &,
+        &:focus-visible {
+            outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+            isolation: isolate;
+        }
+
+        &[aria-selected='true'] {
+            color: var(--theme-color-primary-dark);
+        }
+
+        &[aria-selected='true']::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: var(--usa-spacing-3);
+            height: 2px;
+            border-radius: 0 0 var(--usa-spacing-2px) var(--usa-spacing-2px);
+            background-color: var(--theme-color-primary-dark);
+        }
+
+        &[aria-disabled='true'] {
+            color: var(--theme-color-disabled-dark);
+        }
+
+        &:not([aria-disabled='true']) {
+            [data-pseudo='hover'] &,
+            &:hover {
+                background-color: var(--usa-color-black-transparent-10);
+            }
+
+            [data-pseudo='active'] &,
+            &:active {
+                background-color: var(--usa-color-black-transparent-20);
+            }
+        }
+    }
+
+    li:first-child {
+        padding-left: var(--usa-spacing-1);
+    }
+
+    li:last-child {
+        padding-right: var(--usa-spacing-1);
+    }
+
+    &[data-mode='fixed'] {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        background: var(--theme-body-background-color);
+        box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+
+        // App navigation, so it stays under menus, the scrim and dialogs.
+        z-index: var(--z-index-navbar);
+    }
+}
+
+[data-ptrn-owner='bottom-navigation'][data-spacer] {
+    height: $height;
+}
+
+// A fixed bar covers the bottom of the screen, so scrolling to a focused element stops above it (WCAG technique C43).
+html:has(ul[data-ptrn='bottom-navigation'][data-mode='fixed']) {
+    scroll-padding-bottom: $height;
+}
+
+@media (width >= 640px) {
+    ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
+        li {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--usa-spacing-1);
+
+            // The selected tab's indicator widens; data-active is only the tab the arrow keys are on.
+            &[aria-selected='true']::after {
+                width: var(--usa-spacing-6);
+            }
+        }
+    }
+}

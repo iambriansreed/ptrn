@@ -1,0 +1,76 @@
+[data-ptrn='navigation-in-page'] {
+    font-family: var(--component-in-page-navigation-font-family);
+
+    &[data-sticky] {
+        position: sticky;
+        top: var(--usa-spacing-2);
+        max-height: calc(100vh - 2 * var(--usa-spacing-2));
+        overflow-y: auto;
+    }
+
+    [data-title] {
+        margin: 0 0 var(--usa-spacing-1);
+        color: var(--theme-body-text-color);
+        font-size: var(--usa-font-size-sans-3);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* One rail down the whole list; the current section lights its stretch of it. */
+    > ul {
+        border-inline-start: var(--usa-spacing-2px) solid var(--theme-color-base-lighter);
+    }
+
+    a {
+        position: relative;
+        display: block;
+        margin-inline-start: calc(-1 * var(--usa-spacing-2px));
+        padding: var(--usa-spacing-05) var(--usa-spacing-2);
+        border-inline-start: var(--usa-spacing-2px) solid transparent;
+        color: var(--theme-color-base-dark);
+        font-size: var(--usa-font-size-sans-3);
+        line-height: 1.4;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--component-in-page-navigation-link-color);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: var(--usa-spacing-2px) solid var(--theme-global-focus-color);
+            outline-offset: calc(-1 * var(--usa-spacing-2px));
+        }
+
+        &[aria-current] {
+            border-inline-start-color: var(--component-in-page-navigation-link-color);
+            color: var(--component-in-page-navigation-link-color);
+            font-weight: 700;
+        }
+    }
+
+    ul ul a {
+        padding-inline-start: var(--usa-spacing-4);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-ptrn='navigation-in-page'] a {
+        transition:
+            color 0.15s ease-out,
+            border-color 0.15s ease-out;
+    }
+}
+
+@media (forced-colors: active) {
+    [data-ptrn='navigation-in-page'] a[aria-current] {
+        border-inline-start-color: Highlight;
+        text-decoration: underline;
+    }
+}

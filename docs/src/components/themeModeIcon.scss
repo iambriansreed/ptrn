@@ -1,0 +1,51 @@
+// The sun to moon icon (ThemeModeIcon.tsx). Each part's resting place is the sun; data-dark moves it to the moon. A
+// transition runs with the state being entered, so each direction has its own timing: to the moon the rays draw in
+// first, and to the sun they slide back out last, with a little overshoot.
+[data-theme-mode-icon] {
+    // SVG transforms turn and scale around the top left corner unless told otherwise; these all work around the
+    // middle of the 24 by 24 box.
+    [data-body],
+    [data-rays],
+    [data-shadow] {
+        transform-origin: 12px 12px;
+    }
+
+    // The shadow waits off the top right corner.
+    [data-shadow] {
+        transform: translate(14px, -14px);
+        transition: transform 0.3s ease-in;
+    }
+
+    [data-body] {
+        transition: transform 0.35s ease-in-out 0.1s;
+    }
+
+    [data-rays] {
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+    }
+
+    &[data-dark] {
+        [data-shadow] {
+            transform: none;
+            transition: transform 0.4s ease-out 0.15s;
+        }
+
+        [data-body] {
+            transform: scale(1.7);
+            transition: transform 0.4s ease-in-out 0.05s;
+        }
+
+        // Drawn in to the middle, the rays sit inside the moon, which hides them.
+        [data-rays] {
+            transform: scale(0.5);
+            transition: transform 0.25s ease-in;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        & * {
+            transition: none !important;
+        }
+    }
+}

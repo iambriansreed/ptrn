@@ -1,0 +1,45 @@
+@use '../../styles/reset';
+@use '../../styles/field';
+@use '../../styles/button';
+@use '../../styles/input-box';
+@use '../../styles/menu';
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+// The rules of the React combo-box.scss.
+[data-ptrn='combo-box'] {
+    position: relative;
+    width: 100%;
+
+    [data-field] {
+        flex: 1;
+    }
+
+    // The list is anchored to the Input box; the clear and toggle buttons sit flush at its end, as in USWDS.
+    [data-ptrn='input'] {
+        anchor-name: --ptrn-field;
+        padding-right: 0;
+
+        [data-trailing] {
+            gap: 0;
+        }
+    }
+
+    [data-combo-box-toggle] svg {
+        transition: transform 0.15s ease-in-out;
+    }
+
+    &[data-open] [data-combo-box-toggle] svg {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-combo-box-toggle] svg {
+            transition: none;
+        }
+    }
+}

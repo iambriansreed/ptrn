@@ -1,0 +1,233 @@
+@use '../../styles/reset';
+@use '../../styles/touch-target';
+@use '../../styles/tooltip-controller';
+
+// The rules of packages/react/src/components/Button/button.scss. The React stylesheet reads the border from
+// `--button-border-*` on :root (its base stylesheet); a shadow root cannot count on that, so they are declared here with
+// the same values.
+
+// A ptrn-button-group sets two inherited custom properties on the buttons it holds: --button-group-width to stretch a
+// hugging button (stacked or segmented on a narrow screen) and --button-group-corners to square the inner corners of a
+// segment. Outside a group both are unset and the fallbacks apply.
+
+:host {
+    display: block;
+    width: var(--button-group-width, fit-content);
+    max-width: 100%;
+}
+
+:host([width='fill']) {
+    width: 100%;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[data-ptrn='button'] {
+    --button-border-width: var(--usa-spacing-1px);
+    --button-border-radius: var(--button-group-corners, var(--theme-border-radius-md));
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--usa-spacing-1);
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    text-decoration: none;
+    width: fit-content;
+    font-family: var(--usa-font-family-body);
+
+    [data-touch-target] {
+        min-width: var(--usa-spacing-6);
+        min-height: var(--usa-spacing-6);
+    }
+
+    &[data-width='hug'] {
+        width: var(--button-group-width, fit-content);
+    }
+
+    &[data-width='fill'] {
+        width: 100%;
+    }
+
+    &[data-size='x-small'] {
+        font-size: var(--usa-font-size-sans-1);
+        line-height: 16px;
+        height: var(--usa-spacing-3);
+        min-width: var(--usa-spacing-3);
+        gap: var(--usa-spacing-1);
+
+        &[data-has-label] {
+            padding: 0 var(--usa-spacing-1);
+        }
+
+        [data-button-icon] ::slotted(svg) {
+            width: var(--usa-spacing-2);
+            height: var(--usa-spacing-2);
+        }
+    }
+
+    &[data-size='small'] {
+        font-size: var(--usa-font-size-sans-3);
+        line-height: 20px;
+        height: var(--usa-spacing-4);
+        min-width: var(--usa-spacing-4);
+
+        &[data-has-label] {
+            padding: 6px var(--usa-spacing-2);
+        }
+
+        [data-button-icon] ::slotted(svg) {
+            width: var(--usa-spacing-205);
+            height: var(--usa-spacing-205);
+        }
+    }
+
+    &[data-size='medium'] {
+        font-size: var(--usa-font-size-sans-5);
+        line-height: 20px;
+        height: var(--usa-spacing-5);
+        min-width: var(--usa-spacing-5);
+
+        &[data-has-label] {
+            padding: var(--usa-spacing-1) var(--usa-spacing-2);
+        }
+
+        [data-button-icon] ::slotted(svg) {
+            width: var(--usa-spacing-205);
+            height: var(--usa-spacing-205);
+        }
+    }
+
+    &[data-size='large'] {
+        font-size: var(--usa-font-size-sans-7);
+        line-height: 24px;
+        height: var(--usa-spacing-6);
+        min-width: var(--usa-spacing-6);
+
+        &[data-has-label] {
+            padding: var(--usa-spacing-105) var(--usa-spacing-2);
+        }
+
+        [data-button-icon] ::slotted(svg) {
+            width: var(--usa-spacing-3);
+            height: var(--usa-spacing-3);
+        }
+    }
+
+    &[data-disabled] {
+        cursor: not-allowed;
+    }
+
+    [data-button-icon] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    [data-button-label] {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    &[data-variant='primary'] {
+        --primary-background: var(--theme-color-primary-medium);
+
+        background-color: var(--primary-background);
+        color: var(--usa-color-white);
+        border-radius: var(--button-border-radius);
+
+        &[data-disabled] {
+            color: var(--theme-color-disabled-dark);
+            background: var(--usa-color-black-transparent-10);
+        }
+
+        &:not([data-disabled]) {
+            &:hover {
+                background:
+                    linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+                    linear-gradient(var(--primary-background), var(--primary-background));
+            }
+
+            &:active {
+                background:
+                    linear-gradient(var(--usa-color-black-transparent-20), var(--usa-color-black-transparent-20)),
+                    linear-gradient(var(--primary-background), var(--primary-background));
+            }
+
+            &:focus-visible {
+                outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+                isolation: isolate;
+            }
+        }
+
+        &[data-destructive]:not([data-disabled]) {
+            --primary-background: var(--theme-color-error-medium);
+
+            color: var(--usa-color-white);
+        }
+    }
+
+    &[data-variant='secondary'] {
+        border: solid var(--button-border-width) var(--theme-color-base-medium);
+        border-radius: var(--button-border-radius);
+        color: var(--theme-color-base-dark);
+
+        &[data-disabled] {
+            color: var(--theme-color-disabled-dark);
+            border: solid var(--button-border-width) var(--theme-color-disabled-light);
+        }
+
+        &:not([data-disabled]) {
+            &:hover {
+                background-color: var(--usa-color-black-transparent-10);
+            }
+
+            &:active {
+                background-color: var(--usa-color-black-transparent-20);
+            }
+
+            &:focus-visible {
+                outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+                isolation: isolate;
+            }
+        }
+
+        &[data-destructive]:not([data-disabled]) {
+            background: transparent;
+            color: var(--theme-color-error-dark);
+            border: solid var(--button-border-width) var(--theme-color-error-medium);
+        }
+    }
+
+    &[data-variant='tertiary'] {
+        background: transparent;
+        color: var(--theme-color-base-dark);
+
+        &[data-disabled] {
+            color: var(--theme-color-disabled-dark);
+        }
+
+        &:not([data-disabled]) {
+            &:hover {
+                background: var(--usa-color-black-transparent-10);
+            }
+
+            &:active {
+                background: var(--usa-color-black-transparent-20);
+            }
+
+            &:focus-visible {
+                outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+                isolation: isolate;
+            }
+        }
+
+        &[data-destructive]:not([data-disabled]) {
+            color: var(--theme-color-error-dark);
+        }
+    }
+}

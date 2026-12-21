@@ -1,0 +1,1227 @@
+[
+    {
+        "name": "AccessibilityNew",
+        "title": "Accessibility New",
+        "alias": "disability, accessible, handicap, wheelchair, a11y, inclusive, universal design, person"
+    },
+    {
+        "name": "AccessibleForward",
+        "title": "Accessible Forward",
+        "alias": "wheelchair, disability, accessible, a11y, moving, inclusive"
+    },
+    {
+        "name": "AccountBalance",
+        "title": "Account Balance",
+        "alias": "bank, government, building, finance, institution, columns"
+    },
+    {
+        "name": "AccountBox",
+        "title": "Account Box",
+        "alias": "user, profile, person, avatar, contact, square"
+    },
+    {
+        "name": "AccountCircle",
+        "title": "Account Circle",
+        "alias": "user, profile, person, avatar, member, contact"
+    },
+    {
+        "name": "Add",
+        "title": "Add",
+        "alias": "plus, create, new, insert, increase, more, positive, cross, append"
+    },
+    {
+        "name": "AddCircle",
+        "title": "Add Circle",
+        "alias": "plus circle, create, new, round add, circle plus, outline circle"
+    },
+    {
+        "name": "AddCircleOutline",
+        "title": "Add Circle Outline",
+        "alias": "plus, new, create, insert, circle"
+    },
+    {
+        "name": "Alarm",
+        "title": "Alarm",
+        "alias": "clock, alert, reminder, time, wake, bell"
+    },
+    {
+        "name": "AlternateEmail",
+        "title": "Alternate Email",
+        "alias": "at symbol, email alternative, @ symbol, contact alternative, mail alternate"
+    },
+    {
+        "name": "Announcement",
+        "title": "Announcement",
+        "alias": "notice, message, speech bubble, alert, exclamation"
+    },
+    {
+        "name": "Api",
+        "title": "Api",
+        "alias": "developer, code, integration, interface, endpoint"
+    },
+    {
+        "name": "ArrowBack",
+        "title": "Arrow Back",
+        "alias": "direction, pointer, navigation, move, flow"
+    },
+    {
+        "name": "ArrowDownward",
+        "title": "Arrow Downward",
+        "alias": "direction, pointer, navigation, move, flow, down"
+    },
+    {
+        "name": "ArrowDropDown",
+        "title": "Arrow Drop Down",
+        "alias": "direction, pointer, navigation, move, flow"
+    },
+    {
+        "name": "ArrowDropUp",
+        "title": "Arrow Drop Up",
+        "alias": "direction, pointer, navigation, move, flow"
+    },
+    {
+        "name": "ArrowForward",
+        "title": "Arrow Forward",
+        "alias": "direction, pointer, navigation, move, flow, next, advance, continue, arrow right"
+    },
+    {
+        "name": "ArrowUpward",
+        "title": "Arrow Upward",
+        "alias": "direction, pointer, navigation, move, flow, up"
+    },
+    {
+        "name": "Assessment",
+        "title": "Assessment",
+        "alias": "chart, bar chart, report, analytics, statistics, data"
+    },
+    {
+        "name": "AttachFile",
+        "title": "Attach File",
+        "alias": "clip, paperclip, link, connect, join, document, paper, text, page"
+    },
+    {
+        "name": "AttachMoney",
+        "title": "Attach Money",
+        "alias": "clip, paperclip, link, connect, join, dollar, cash, payment, finance, currency"
+    },
+    {
+        "name": "Autorenew",
+        "title": "Autorenew",
+        "alias": "refresh, reload, sync, renew, rotate, reset"
+    },
+    {
+        "name": "Backpack",
+        "title": "Backpack",
+        "alias": "bag, school, travel, hiking, pack"
+    },
+    {
+        "name": "Bathtub",
+        "title": "Bathtub",
+        "alias": "bath, bathroom, tub, wash, hotel"
+    },
+    {
+        "name": "Bedding",
+        "title": "Bedding",
+        "alias": "bed, sleep, shelter, blanket, lodging"
+    },
+    {
+        "name": "Bookmark",
+        "title": "Bookmark",
+        "alias": "read, library, education, knowledge, literature, favorite, save, mark, remember, star"
+    },
+    {
+        "name": "BugReport",
+        "title": "Bug Report",
+        "alias": "bug, issue, error, debug, insect"
+    },
+    {
+        "name": "Build",
+        "title": "Build",
+        "alias": "wrench, tool, settings, fix, repair"
+    },
+    {
+        "name": "CalendarToday",
+        "title": "Calendar Today",
+        "alias": "calendar, date, day, schedule, event"
+    },
+    {
+        "name": "Campaign",
+        "title": "Campaign",
+        "alias": "marketing, promotion, advertising, strategy, outreach, initiative, project, effort"
+    },
+    {
+        "name": "Camping",
+        "title": "Camping",
+        "alias": "tent, outdoors, campsite, shelter, park"
+    },
+    {
+        "name": "Cancel",
+        "title": "Cancel",
+        "alias": "close, exit, dismiss, stop, remove"
+    },
+    {
+        "name": "Chat",
+        "title": "Chat",
+        "alias": "message, conversation, talk, communication, dialogue, discussion, text, messaging"
+    },
+    {
+        "name": "Check",
+        "title": "Check",
+        "alias": "tick, confirm, approve, yes, correct, done"
+    },
+    {
+        "name": "CheckBoxOutlineBlank",
+        "title": "Check Box Outline Blank",
+        "alias": "checkbox, unchecked, empty, square, box"
+    },
+    {
+        "name": "CheckCircle",
+        "title": "Check Circle",
+        "alias": "tick, confirm, approve, yes, correct, done, round, dot, point, ring"
+    },
+    {
+        "name": "CheckCircleOutline",
+        "title": "Check Circle Outline",
+        "alias": "done, complete, success, approved, tick, circle"
+    },
+    {
+        "name": "Checkroom",
+        "title": "Checkroom",
+        "alias": "hanger, clothes, closet, coat check, wardrobe"
+    },
+    {
+        "name": "ChevronLeft",
+        "title": "Chevron Left",
+        "alias": "direction, arrow"
+    },
+    {
+        "name": "ChevronRight",
+        "title": "Chevron Right",
+        "alias": "direction, arrow"
+    },
+    {
+        "name": "CleanHands",
+        "title": "Clean Hands",
+        "alias": "hands, wash, hygiene, sanitize, health"
+    },
+    {
+        "name": "Close",
+        "title": "Close",
+        "alias": "exit, dismiss, cancel, shut"
+    },
+    {
+        "name": "ClosedCaption",
+        "title": "Closed Caption",
+        "alias": "exit, dismiss, cancel, shut"
+    },
+    {
+        "name": "Clothes",
+        "title": "Clothes",
+        "alias": "shirt, clothing, apparel, donation, garment"
+    },
+    {
+        "name": "Cloud",
+        "title": "Cloud",
+        "alias": "storage, online, sync, backup, internet"
+    },
+    {
+        "name": "Code",
+        "title": "Code",
+        "alias": "programming, development, script, syntax"
+    },
+    {
+        "name": "Comment",
+        "title": "Comment",
+        "alias": "message, chat, speech bubble, feedback, note"
+    },
+    {
+        "name": "ConnectWithoutContact",
+        "title": "Connect Without Contact",
+        "alias": "contactless, remote, people, distance, communication"
+    },
+    {
+        "name": "Construction",
+        "title": "Construction",
+        "alias": "building, work, development, site, labor, tools, hard hat, safety, workers"
+    },
+    {
+        "name": "ConstructionWorker",
+        "title": "Construction Worker",
+        "alias": "worker, hard hat, construction, labor, builder"
+    },
+    {
+        "name": "ContactPage",
+        "title": "Contact Page",
+        "alias": "contact, information, details, profile, person, address, phone, email, document, page"
+    },
+    {
+        "name": "ContentCopy",
+        "title": "Content Copy",
+        "alias": "duplicate, clone, clipboard"
+    },
+    {
+        "name": "Coronavirus",
+        "title": "Coronavirus",
+        "alias": "covid, virus, disease, pandemic, health"
+    },
+    {
+        "name": "CreditCard",
+        "title": "Credit Card",
+        "alias": "payment, wallet, money, finance, modify, change, update, pencil, write"
+    },
+    {
+        "name": "Deck",
+        "title": "Deck",
+        "alias": "patio, outdoor, table, umbrella, terrace"
+    },
+    {
+        "name": "Delete",
+        "title": "Delete",
+        "alias": "remove, trash, bin, destroy, erase"
+    },
+    {
+        "name": "DeviceThermostat",
+        "title": "Device Thermostat",
+        "alias": "thermostat, temperature, heating, cooling, hvac, climate, smart home, device control"
+    },
+    {
+        "name": "Directions",
+        "title": "Directions",
+        "alias": "navigation, route, path, guidance, map, travel, location, GPS, waypoint"
+    },
+    {
+        "name": "DirectionsBike",
+        "title": "Directions Bike",
+        "alias": "bicycle, cycling, bike route, navigation, travel, transportation, pedal, ride"
+    },
+    {
+        "name": "DirectionsBus",
+        "title": "Directions Bus",
+        "alias": "bus, public transport, transit, coach, shuttle, transportation, route, travel"
+    },
+    {
+        "name": "DirectionsCar",
+        "title": "Directions Car",
+        "alias": "car, automobile, vehicle, driving, navigation, route, road, transportation"
+    },
+    {
+        "name": "DirectionsWalk",
+        "title": "Directions Walk",
+        "alias": "walking, pedestrian, foot, walking directions, on foot, hiking, stroll"
+    },
+    {
+        "name": "DoNotDisturb",
+        "title": "Do Not Disturb",
+        "alias": "block, forbidden, stop, prohibited, minus circle"
+    },
+    {
+        "name": "DoNotTouch",
+        "title": "Do Not Touch",
+        "alias": "no touch, hand, forbidden, hygiene, prohibited"
+    },
+    {
+        "name": "DragHandle",
+        "title": "Drag Handle",
+        "alias": "drag, handle, grip, move, reorder, sort, grab, drag and drop"
+    },
+    {
+        "name": "Eco",
+        "title": "Eco",
+        "alias": "leaf, environment, green, nature, sustainable"
+    },
+    {
+        "name": "Edit",
+        "title": "Edit",
+        "alias": "modify, change, update, pencil, write"
+    },
+    {
+        "name": "ElectricalServices",
+        "title": "Electrical Services",
+        "alias": "electricity, plug, power, utility, electrician"
+    },
+    {
+        "name": "EmojiEvents",
+        "title": "Emoji Events",
+        "alias": "trophy, award, prize, winner, achievement"
+    },
+    {
+        "name": "Error",
+        "title": "Error",
+        "alias": "fail, problem, issue, warning"
+    },
+    {
+        "name": "ErrorOutline",
+        "title": "Error Outline",
+        "alias": "alert, problem, exclamation, warning, circle"
+    },
+    {
+        "name": "Event",
+        "title": "Event",
+        "alias": "occasion, happening, meeting, gathering, appointment, schedule, calendar"
+    },
+    {
+        "name": "ExpandLess",
+        "title": "Expand Less",
+        "alias": "chevron up, collapse, arrow up, caret, less"
+    },
+    {
+        "name": "ExpandMore",
+        "title": "Expand More",
+        "alias": "chevron down, expand, arrow down, caret, dropdown, more"
+    },
+    {
+        "name": "Facebook",
+        "title": "Facebook",
+        "alias": "social, logo, brand, network"
+    },
+    {
+        "name": "FastForward",
+        "title": "Fast Forward",
+        "alias": "skip, forward, media, play, speed"
+    },
+    {
+        "name": "FastRewind",
+        "title": "Fast Rewind",
+        "alias": "rewind, back, media, play, speed"
+    },
+    {
+        "name": "Favorite",
+        "title": "Favorite",
+        "alias": "star, heart, like, bookmark, love"
+    },
+    {
+        "name": "FavoriteBorder",
+        "title": "Favorite Border",
+        "alias": "heart, like, love, favorite, outline"
+    },
+    {
+        "name": "Fax",
+        "title": "Fax",
+        "alias": "facsimile, machine, office, print, send"
+    },
+    {
+        "name": "FileDownload",
+        "title": "File Download",
+        "alias": "save, export, get, retrieve, document, paper, text, page, down, direction, arrow"
+    },
+    {
+        "name": "FilePresent",
+        "title": "File Present",
+        "alias": "file, document, attachment, paper clip, draft"
+    },
+    {
+        "name": "FileUpload",
+        "title": "File Upload",
+        "alias": "document, paper, text, page, import, send, put, transfer, up, direction, arrow"
+    },
+    {
+        "name": "FilterAlt",
+        "title": "Filter Alt",
+        "alias": "filter, funnel, refine, sort, narrow"
+    },
+    {
+        "name": "FilterList",
+        "title": "Filter List",
+        "alias": "sort, search, funnel, refine, items, menu, catalog, index"
+    },
+    {
+        "name": "Fingerprint",
+        "title": "Fingerprint",
+        "alias": "output, paper, document, printer"
+    },
+    {
+        "name": "FirstPage",
+        "title": "First Page",
+        "alias": "start, beginning, arrow left, bar, pagination"
+    },
+    {
+        "name": "Flag",
+        "title": "Flag",
+        "alias": "country, nation, mark, report"
+    },
+    {
+        "name": "Flickr",
+        "title": "Flickr",
+        "alias": "social, logo, brand, photos"
+    },
+    {
+        "name": "Flight",
+        "title": "Flight",
+        "alias": "airplane, plane, aviation, travel, air-travel, flying, aircraft, journey"
+    },
+    {
+        "name": "Flooding",
+        "title": "Flooding",
+        "alias": "flood, water, disaster, weather, emergency"
+    },
+    {
+        "name": "Folder",
+        "title": "Folder",
+        "alias": "directory, storage, organize, container"
+    },
+    {
+        "name": "FolderOpen",
+        "title": "Folder Open",
+        "alias": "directory, storage, organize, container, expand, view, access, launch"
+    },
+    {
+        "name": "FormatQuote",
+        "title": "Format Quote",
+        "alias": "quote, quotation, citation, text"
+    },
+    {
+        "name": "FormatSize",
+        "title": "Format Size",
+        "alias": "font size, text size, formatting, typography, scale, resize"
+    },
+    {
+        "name": "Forum",
+        "title": "Forum",
+        "alias": "discussion, community, chat, conversation, debate, message-board, social"
+    },
+    {
+        "name": "Github",
+        "title": "Github",
+        "alias": "social, logo, brand, code, repository"
+    },
+    {
+        "name": "GridView",
+        "title": "Grid View",
+        "alias": "layout, table, organize, structure, see, look, display, show"
+    },
+    {
+        "name": "GroupAdd",
+        "title": "Group Add",
+        "alias": "people, add, team, invite, users"
+    },
+    {
+        "name": "Groups",
+        "title": "Groups",
+        "alias": "people, team, community, users, crowd"
+    },
+    {
+        "name": "Hearing",
+        "title": "Hearing",
+        "alias": "audio, sound, listen, ear, accessibility, deaf, auditory, volume"
+    },
+    {
+        "name": "Help",
+        "title": "Help",
+        "alias": "question, support, info, assistance"
+    },
+    {
+        "name": "HelpOutline",
+        "title": "Help Outline",
+        "alias": "question, support, faq, info, circle"
+    },
+    {
+        "name": "HighlightOff",
+        "title": "Highlight Off",
+        "alias": "close, cancel, remove, x circle, clear"
+    },
+    {
+        "name": "History",
+        "title": "History",
+        "alias": "past, previous, timeline, record"
+    },
+    {
+        "name": "Home",
+        "title": "Home",
+        "alias": "house, main, dashboard, start"
+    },
+    {
+        "name": "Hospital",
+        "title": "Hospital",
+        "alias": "medical, health, building, care, emergency"
+    },
+    {
+        "name": "Hotel",
+        "title": "Hotel",
+        "alias": "bed, sleep, lodging, room, travel"
+    },
+    {
+        "name": "HourglassEmpty",
+        "title": "Hourglass Empty",
+        "alias": "wait, loading, time, pending, timer"
+    },
+    {
+        "name": "Hurricane",
+        "title": "Hurricane",
+        "alias": "storm, cyclone, weather, disaster, wind"
+    },
+    {
+        "name": "Identification",
+        "title": "Identification",
+        "alias": "id card, badge, license, credentials, identity"
+    },
+    {
+        "name": "Image",
+        "title": "Image",
+        "alias": "photo, picture, graphic, visual"
+    },
+    {
+        "name": "Info",
+        "title": "Info",
+        "alias": "information, details, about, data"
+    },
+    {
+        "name": "InfoOutline",
+        "title": "Info Outline",
+        "alias": "information, details, about, help, circle"
+    },
+    {
+        "name": "Insights",
+        "title": "Insights",
+        "alias": "analytics, sparkle, trends, ideas, data"
+    },
+    {
+        "name": "Instagram",
+        "title": "Instagram",
+        "alias": "social, logo, brand, photos, camera"
+    },
+    {
+        "name": "Keyboard",
+        "title": "Keyboard",
+        "alias": "password, security, access, unlock"
+    },
+    {
+        "name": "Label",
+        "title": "Label",
+        "alias": "tag, name, identifier, sticker, badge, mark, category, classification"
+    },
+    {
+        "name": "Language",
+        "title": "Language",
+        "alias": "translate, locale, international, text"
+    },
+    {
+        "name": "LastPage",
+        "title": "Last Page",
+        "alias": "end, arrow right, bar, pagination, final"
+    },
+    {
+        "name": "Launch",
+        "title": "Launch",
+        "alias": "open in new, external, new window, arrow, link"
+    },
+    {
+        "name": "Lightbulb",
+        "title": "Lightbulb",
+        "alias": "idea, innovation, bright-idea, inspiration, solution, creativity"
+    },
+    {
+        "name": "LightbulbOutline",
+        "title": "Lightbulb Outline",
+        "alias": "idea, light, tip, suggestion, bulb"
+    },
+    {
+        "name": "Link",
+        "title": "Link",
+        "alias": "url, connection, chain, reference"
+    },
+    {
+        "name": "Linkedin",
+        "title": "Linkedin",
+        "alias": "social, logo, brand, network, jobs"
+    },
+    {
+        "name": "LinkOff",
+        "title": "Link Off",
+        "alias": "url, connection, chain, reference"
+    },
+    {
+        "name": "List",
+        "title": "List",
+        "alias": "items, menu, catalog, index"
+    },
+    {
+        "name": "LocalCafe",
+        "title": "Local Cafe",
+        "alias": "cafe, coffee shop, restaurant, dining, local business, coffee, food"
+    },
+    {
+        "name": "LocalFireDepartment",
+        "title": "Local Fire Department",
+        "alias": "fire, flame, emergency, hot, firefighter"
+    },
+    {
+        "name": "LocalGasStation",
+        "title": "Local Gas Station",
+        "alias": "gas, fuel, petrol, pump, car"
+    },
+    {
+        "name": "LocalGroceryStore",
+        "title": "Local Grocery Store",
+        "alias": "cart, groceries, shopping, store, market"
+    },
+    {
+        "name": "LocalHospital",
+        "title": "Local Hospital",
+        "alias": "hospital, medical, health, plus, cross"
+    },
+    {
+        "name": "LocalLaundryService",
+        "title": "Local Laundry Service",
+        "alias": "laundry, washing machine, clothes, wash"
+    },
+    {
+        "name": "LocalLibrary",
+        "title": "Local Library",
+        "alias": "library, book, reading, study, learning, education"
+    },
+    {
+        "name": "LocalOffer",
+        "title": "Local Offer",
+        "alias": "tag, price, sale, discount, label"
+    },
+    {
+        "name": "LocalParking",
+        "title": "Local Parking",
+        "alias": "parking, car park, vehicle parking, parking lot, parking space, garage"
+    },
+    {
+        "name": "LocalPharmacy",
+        "title": "Local Pharmacy",
+        "alias": "pharmacy, medicine, drugstore, health, cross"
+    },
+    {
+        "name": "LocalPolice",
+        "title": "Local Police",
+        "alias": "police, badge, law, security, officer"
+    },
+    {
+        "name": "LocalTaxi",
+        "title": "Local Taxi",
+        "alias": "taxi, cab, ride, transportation, vehicle, travel, local transport"
+    },
+    {
+        "name": "LocationCity",
+        "title": "Location City",
+        "alias": "city, buildings, town, urban, skyline"
+    },
+    {
+        "name": "LocationOn",
+        "title": "Location On",
+        "alias": "map, place, pin, marker, gps"
+    },
+    {
+        "name": "Lock",
+        "title": "Lock",
+        "alias": "secure, private, protected, closed"
+    },
+    {
+        "name": "LockOpen",
+        "title": "Lock Open",
+        "alias": "secure, private, protected, closed, expand, view, access, launch"
+    },
+    {
+        "name": "LockOutline",
+        "title": "Lock Outline",
+        "alias": "locked, secure, password, private, padlock"
+    },
+    {
+        "name": "Login",
+        "title": "Login",
+        "alias": "signin, access, enter, authenticate"
+    },
+    {
+        "name": "Logout",
+        "title": "Logout",
+        "alias": "signout, exit, leave, disconnect"
+    },
+    {
+        "name": "Loop",
+        "title": "Loop",
+        "alias": "repeat, cycle, refresh, sync, rotate"
+    },
+    {
+        "name": "Mail",
+        "title": "Mail",
+        "alias": "email, message, envelope, post"
+    },
+    {
+        "name": "MailOutline",
+        "title": "Mail Outline",
+        "alias": "email, message, envelope, letter, inbox"
+    },
+    {
+        "name": "Map",
+        "title": "Map",
+        "alias": "location, navigation, geography, directions"
+    },
+    {
+        "name": "Masks",
+        "title": "Masks",
+        "alias": "mask, face covering, health, protection, covid"
+    },
+    {
+        "name": "MedicalServices",
+        "title": "Medical Services",
+        "alias": "first aid, medical, kit, health, doctor"
+    },
+    {
+        "name": "Menu",
+        "title": "Menu",
+        "alias": "hamburger, navigation, drawer, options"
+    },
+    {
+        "name": "MilitaryTech",
+        "title": "Military Tech",
+        "alias": "medal, award, veteran, military, honor, premium"
+    },
+    {
+        "name": "MoreHoriz",
+        "title": "More Horiz",
+        "alias": "options, additional, extra, dots"
+    },
+    {
+        "name": "MoreVert",
+        "title": "More Vert",
+        "alias": "options, additional, extra, dots"
+    },
+    {
+        "name": "MyLocation",
+        "title": "My Location",
+        "alias": "map, place, pin, marker, gps"
+    },
+    {
+        "name": "NavigateBefore",
+        "title": "Navigate Before",
+        "alias": "chevron left, previous, back, arrow left, caret"
+    },
+    {
+        "name": "NavigateFarBefore",
+        "title": "Navigate Far Before",
+        "alias": "double chevron left, first, previous year, rewind, arrow left"
+    },
+    {
+        "name": "NavigateFarNext",
+        "title": "Navigate Far Next",
+        "alias": "double chevron right, last, next year, forward, arrow right"
+    },
+    {
+        "name": "NavigateNext",
+        "title": "Navigate Next",
+        "alias": "chevron right, next, forward, arrow right, caret"
+    },
+    {
+        "name": "NearMe",
+        "title": "Near Me",
+        "alias": "near me, location, nearby, proximity, local, gps, my location"
+    },
+    {
+        "name": "Notifications",
+        "title": "Notifications",
+        "alias": "alert, bell, message, update"
+    },
+    {
+        "name": "NotificationsActive",
+        "title": "Notifications Active",
+        "alias": "bell, alert, ringing, notification, reminder"
+    },
+    {
+        "name": "NotificationsNone",
+        "title": "Notifications None",
+        "alias": "bell, alert, notification, outline, reminder"
+    },
+    {
+        "name": "NotificationsOff",
+        "title": "Notifications Off",
+        "alias": "alert, bell, message, update"
+    },
+    {
+        "name": "Park",
+        "title": "Park",
+        "alias": "tree, nature, outdoors, forest, green"
+    },
+    {
+        "name": "People",
+        "title": "People",
+        "alias": "users, group, team, persons, community"
+    },
+    {
+        "name": "Person",
+        "title": "Person",
+        "alias": "individual, human, people, user, profile, account, member, someone"
+    },
+    {
+        "name": "Pets",
+        "title": "Pets",
+        "alias": "pets, animals, dog, cat, pet care, veterinary, animals"
+    },
+    {
+        "name": "Phone",
+        "title": "Phone",
+        "alias": "telephone, call, handset, contact, smartphone"
+    },
+    {
+        "name": "PhotoCamera",
+        "title": "Photo Camera",
+        "alias": "picture, image, capture, lens, snapshot"
+    },
+    {
+        "name": "Print",
+        "title": "Print",
+        "alias": "output, paper, document, printer"
+    },
+    {
+        "name": "PriorityHigh",
+        "title": "Priority High",
+        "alias": "exclamation, important, urgent, alert, warning"
+    },
+    {
+        "name": "Public",
+        "title": "Public",
+        "alias": "open, shared, visible, community"
+    },
+    {
+        "name": "PushPin",
+        "title": "Push Pin",
+        "alias": "pin, tack, attach, save, keep"
+    },
+    {
+        "name": "RadioButtonUnchecked",
+        "title": "Radio Button Unchecked",
+        "alias": "circle, empty, unselected, radio, ring"
+    },
+    {
+        "name": "Rain",
+        "title": "Rain",
+        "alias": "weather, rainy, storm, water, cloud"
+    },
+    {
+        "name": "ReduceCapacity",
+        "title": "Reduce Capacity",
+        "alias": "distance, people, limit, crowd, capacity"
+    },
+    {
+        "name": "Remove",
+        "title": "Remove",
+        "alias": "drag, relocate, transfer, shift, delete, trash, clear, erase"
+    },
+    {
+        "name": "RemoveCircle",
+        "title": "Remove Circle",
+        "alias": "minus, delete, subtract, remove, circle"
+    },
+    {
+        "name": "Report",
+        "title": "Report",
+        "alias": "document, analysis, summary, data"
+    },
+    {
+        "name": "Restaurant",
+        "title": "Restaurant",
+        "alias": "dining, food, eat, meal, cuisine, eatery, cafe, bistro"
+    },
+    {
+        "name": "RssFeed",
+        "title": "Rss Feed",
+        "alias": "rss, feed, subscribe, news, broadcast"
+    },
+    {
+        "name": "SafetyDivider",
+        "title": "Safety Divider",
+        "alias": "divider, distance, separation, people, safety"
+    },
+    {
+        "name": "Sanitizer",
+        "title": "Sanitizer",
+        "alias": "sanitizer, hand gel, hygiene, clean, bottle"
+    },
+    {
+        "name": "SaveAlt",
+        "title": "Save Alt",
+        "alias": "download, save, arrow down, tray, export"
+    },
+    {
+        "name": "Schedule",
+        "title": "Schedule",
+        "alias": "calendar, timetable, agenda, plan, appointment, time, organize"
+    },
+    {
+        "name": "School",
+        "title": "School",
+        "alias": "education, learning, academic, student, teacher, classroom, study"
+    },
+    {
+        "name": "Science",
+        "title": "Science",
+        "alias": "research, laboratory, experiment, study, discovery, scientific, knowledge"
+    },
+    {
+        "name": "Search",
+        "title": "Search",
+        "alias": "find, lookup, magnify, glass, explore"
+    },
+    {
+        "name": "Security",
+        "title": "Security",
+        "alias": "shield, protection, secure, safety, guard"
+    },
+    {
+        "name": "Send",
+        "title": "Send",
+        "alias": "share, transmit, deliver, mail"
+    },
+    {
+        "name": "SentimentDissatisfied",
+        "title": "Sentiment Dissatisfied",
+        "alias": "clock, schedule, duration, timer"
+    },
+    {
+        "name": "SentimentNeutral",
+        "title": "Sentiment Neutral",
+        "alias": "clock, schedule, duration, timer"
+    },
+    {
+        "name": "SentimentSatisfied",
+        "title": "Sentiment Satisfied",
+        "alias": "clock, schedule, duration, timer"
+    },
+    {
+        "name": "SentimentSatisfiedAlt",
+        "title": "Sentiment Satisfied Alt",
+        "alias": "smile, happy, face, emoji, satisfied"
+    },
+    {
+        "name": "SentimentVeryDissatisfied",
+        "title": "Sentiment Very Dissatisfied",
+        "alias": "clock, schedule, duration, timer"
+    },
+    {
+        "name": "Settings",
+        "title": "Settings",
+        "alias": "config, preferences, gear, cog, options"
+    },
+    {
+        "name": "SevereWeather",
+        "title": "Severe Weather",
+        "alias": "storm, weather, alert, warning, disaster"
+    },
+    {
+        "name": "Share",
+        "title": "Share",
+        "alias": "export, send, distribute, publish"
+    },
+    {
+        "name": "Shield",
+        "title": "Shield",
+        "alias": "protection, security, defense, safe, guard"
+    },
+    {
+        "name": "ShoppingBasket",
+        "title": "Shopping Basket",
+        "alias": "basket, shopping, cart, store, groceries"
+    },
+    {
+        "name": "Snow",
+        "title": "Snow",
+        "alias": "snowflake, winter, cold, weather, freeze"
+    },
+    {
+        "name": "Soap",
+        "title": "Soap",
+        "alias": "soap, wash, hands, hygiene, clean"
+    },
+    {
+        "name": "SocialDistance",
+        "title": "Social Distance",
+        "alias": "distance, people, apart, spacing, health"
+    },
+    {
+        "name": "SortArrow",
+        "title": "Sort Arrow",
+        "alias": "sort, order, arrows, up and down, column"
+    },
+    {
+        "name": "Spellcheck",
+        "title": "Spellcheck",
+        "alias": "spelling, check, text, grammar, abc"
+    },
+    {
+        "name": "Star",
+        "title": "Star",
+        "alias": "favorite, bookmark, rating, important"
+    },
+    {
+        "name": "StarHalf",
+        "title": "Star Half",
+        "alias": "rating, half star, review, score"
+    },
+    {
+        "name": "StarOutline",
+        "title": "Star Outline",
+        "alias": "star, favorite, rating, bookmark, outline"
+    },
+    {
+        "name": "Store",
+        "title": "Store",
+        "alias": "shop, storefront, business, market, retail"
+    },
+    {
+        "name": "Support",
+        "title": "Support",
+        "alias": "help, lifebuoy, assistance, service"
+    },
+    {
+        "name": "SupportAgent",
+        "title": "Support Agent",
+        "alias": "customer service, headset, agent, help, support"
+    },
+    {
+        "name": "TextFields",
+        "title": "Text Fields",
+        "alias": "text, type, font, input, typography"
+    },
+    {
+        "name": "ThumbDownAlt",
+        "title": "Thumb Down Alt",
+        "alias": "dislike, thumbs down, disapprove, feedback"
+    },
+    {
+        "name": "ThumbUpAlt",
+        "title": "Thumb Up Alt",
+        "alias": "like, thumbs up, approve, feedback"
+    },
+    {
+        "name": "Timer",
+        "title": "Timer",
+        "alias": "clock, schedule, duration"
+    },
+    {
+        "name": "ToggleOff",
+        "title": "Toggle Off",
+        "alias": "switch, off, disabled, toggle"
+    },
+    {
+        "name": "ToggleOn",
+        "title": "Toggle On",
+        "alias": "switch, on, enabled, toggle"
+    },
+    {
+        "name": "Topic",
+        "title": "Topic",
+        "alias": "folder, subject, category, file, documents"
+    },
+    {
+        "name": "Tornado",
+        "title": "Tornado",
+        "alias": "storm, twister, weather, disaster, wind"
+    },
+    {
+        "name": "Translate",
+        "title": "Translate",
+        "alias": "language, convert, interpret, localization, international, multilingual"
+    },
+    {
+        "name": "TrendingDown",
+        "title": "Trending Down",
+        "alias": "direction, arrow"
+    },
+    {
+        "name": "TrendingUp",
+        "title": "Trending Up",
+        "alias": "direction, arrow"
+    },
+    {
+        "name": "Twitter",
+        "title": "Twitter",
+        "alias": "social, logo, brand, bird"
+    },
+    {
+        "name": "Undo",
+        "title": "Undo",
+        "alias": "revert, back, reverse, cancel"
+    },
+    {
+        "name": "UnfoldLess",
+        "title": "Unfold Less",
+        "alias": "collapse, chevrons, compress, less"
+    },
+    {
+        "name": "UnfoldMore",
+        "title": "Unfold More",
+        "alias": "expand, chevrons, dropdown, more, select"
+    },
+    {
+        "name": "Update",
+        "title": "Update",
+        "alias": "history, clock, refresh, time, recent"
+    },
+    {
+        "name": "UploadFile",
+        "title": "Upload File",
+        "alias": "upload, file, document, arrow up, cloud upload"
+    },
+    {
+        "name": "Verified",
+        "title": "Verified",
+        "alias": "badge, check, certified, approved, premium, license"
+    },
+    {
+        "name": "VerifiedUser",
+        "title": "Verified User",
+        "alias": "person, profile, account, member"
+    },
+    {
+        "name": "Visibility",
+        "title": "Visibility",
+        "alias": "visible, view, see, show, display, transparent, reveal"
+    },
+    {
+        "name": "VisibilityOff",
+        "title": "Visibility Off",
+        "alias": "visibility off, hidden, hide, invisible, eye off, not visible, conceal"
+    },
+    {
+        "name": "VolumeOff",
+        "title": "Volume Off",
+        "alias": "sound, audio, speaker, loud"
+    },
+    {
+        "name": "Warning",
+        "title": "Warning",
+        "alias": "alert, caution, notice, danger"
+    },
+    {
+        "name": "Wash",
+        "title": "Wash",
+        "alias": "hands, wash, water, hygiene, clean"
+    },
+    {
+        "name": "Wifi",
+        "title": "Wifi",
+        "alias": "wireless, internet, network, connection"
+    },
+    {
+        "name": "Work",
+        "title": "Work",
+        "alias": "job, employment, career, business, office, professional, labor"
+    },
+    {
+        "name": "X",
+        "title": "X",
+        "alias": "social, logo, brand, twitter"
+    },
+    {
+        "name": "Youtube",
+        "title": "Youtube",
+        "alias": "social, logo, brand, video, play"
+    },
+    {
+        "name": "ZoomIn",
+        "title": "Zoom In",
+        "alias": "magnify, scale, resize, focus"
+    },
+    {
+        "name": "ZoomOut",
+        "title": "Zoom Out",
+        "alias": "magnify, scale, resize, focus"
+    },
+    {
+        "name": "ZoomOutMap",
+        "title": "Zoom Out Map",
+        "alias": "location, navigation, geography, directions, magnify, scale, resize, focus"
+    }
+]

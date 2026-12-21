@@ -1,0 +1,12 @@
+@use '../../styles/reset';
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--usa-spacing-1);
+}
+
+:host(:empty) {
+    display: none;
+}

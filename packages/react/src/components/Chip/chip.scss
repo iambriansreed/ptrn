@@ -1,0 +1,57 @@
+[data-ptrn='chip'] {
+    flex-direction: row;
+    gap: var(--usa-spacing-1);
+    height: var(--usa-spacing-4);
+    text-wrap: nowrap;
+    font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+    color: var(--theme-color-base-dark);
+    background-color: var(--theme-body-background-color);
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+    border-radius: var(--theme-border-radius-md);
+    padding: 0 var(--usa-spacing-105);
+
+    [data-touch-target] {
+        min-width: var(--usa-spacing-6);
+        min-height: var(--usa-spacing-6);
+    }
+
+    &:not([data-flat]) {
+        box-shadow: 0 1px 2px 0 var(--usa-color-black-transparent-20);
+    }
+
+    &[data-variant='filter'] {
+        cursor: pointer;
+    }
+
+    &[data-disabled] {
+        color: var(--theme-color-disabled-dark);
+        cursor: not-allowed;
+        border-color: var(--theme-color-disabled-light);
+        background-color: var(--usa-color-black-transparent-10);
+    }
+
+    &:not([data-disabled]) {
+        &:hover {
+            background-color: var(--usa-color-black-transparent-10);
+        }
+
+        &:active {
+            background-color: var(--usa-color-black-transparent-20);
+        }
+
+        &:focus {
+            outline: var(--usa-spacing-1px) solid var(--theme-global-focus-color);
+            border-color: var(--theme-global-focus-color);
+        }
+    }
+
+    &[data-selected] {
+        background-color: var(--theme-color-primary-lighter);
+        border-color: var(--theme-color-primary-medium);
+    }
+
+    [data-chip-icon] {
+        display: flex;
+        align-items: center;
+    }
+}

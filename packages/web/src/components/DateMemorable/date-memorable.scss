@@ -1,0 +1,27 @@
+@use '../../styles/reset';
+@use '../../styles/field';
+
+:host {
+    display: block;
+    box-sizing: border-box;
+}
+
+// The rules of the React date-memorable.scss.
+[data-ptrn='date-memorable'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--usa-spacing-2);
+
+    > [data-part='month'] {
+        width: 13rem;
+    }
+
+    > [data-part='day'] {
+        width: 5rem;
+    }
+
+    > [data-part='year'] {
+        width: 7rem;
+    }
+}

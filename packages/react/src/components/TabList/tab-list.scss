@@ -1,0 +1,87 @@
+ul[data-ptrn-utility='tab-list'] {
+    --item-flex-grow: 0;
+
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    height: var(--height);
+    font: var(--font);
+    width: fit-content; /* default to hug content */
+
+    &[data-width='fill'] {
+        align-items: stretch;
+        width: 100%;
+
+        --item-flex-grow: 1;
+    }
+
+    --icon-size: var(--usa-spacing-205);
+    --font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);
+    --height: var(--usa-spacing-5);
+
+    &[data-size='small'] {
+        --font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+        --height: var(--usa-spacing-4);
+        --icon-size: var(--usa-spacing-2);
+    }
+
+    &[data-size='large'] {
+        --font: 500 var(--usa-font-size-sans-7) / 28px var(--usa-font-family-ui);
+        --height: var(--usa-spacing-6);
+        --icon-size: var(--usa-spacing-3);
+    }
+
+    &:has(:focus-visible) {
+        outline: var(--usa-spacing-2px) solid var(--theme-global-focus-color);
+        outline-offset: calc(-1 * var(--usa-spacing-1px));
+        position: relative;
+        z-index: var(--z-index-focus);
+    }
+
+    li {
+        list-style: none;
+        cursor: pointer;
+        font: var(--font);
+        white-space: nowrap;
+        outline: none;
+        user-select: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+        min-width: 0; /* Prevent overflow from long content */
+
+        /* In fill mode the items grow to share the full width; in hug mode they keep their content width. */
+        flex: var(--item-flex-grow) 1 auto;
+        justify-content: center;
+
+        &[aria-disabled] {
+            cursor: not-allowed;
+        }
+
+        span {
+            pointer-events: none;
+        }
+
+        [data-label][style] {
+            justify-content: left;
+            max-width: 200px;
+        }
+
+        svg {
+            width: var(--icon-size);
+        }
+    }
+
+    &:not([data-ptrn]):focus-within {
+        li:not([aria-disabled]) {
+            &[data-active] {
+                background-color: var(--usa-color-black-transparent-10);
+            }
+
+            &[aria-selected='true'] {
+                background-color: var(--theme-color-primary-lighter);
+            }
+        }
+    }
+}

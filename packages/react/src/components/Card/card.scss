@@ -1,0 +1,225 @@
+[data-ptrn='card'] {
+    --card-border-width: 0px;
+    --card-padding: var(--usa-spacing-3);
+    --card-padding-y: var(--usa-spacing-2);
+    --card-flag-media-width: calc(var(--usa-spacing-10) * 3);
+    --card-inner-radius: calc(var(--theme-border-radius-lg) - var(--card-border-width));
+
+    display: block;
+    background: var(--theme-body-background-color);
+    border-radius: var(--theme-border-radius-lg);
+    overflow: hidden;
+
+    &[data-variant='outlined'] {
+        --card-border-width: var(--usa-spacing-1px);
+
+        border: solid var(--card-border-width) var(--theme-color-base-lighter);
+    }
+
+    &[data-variant='elevated'] {
+        box-shadow:
+            0 1px 2px 0 var(--usa-color-black-transparent-30),
+            0 1px 3px 1px var(--usa-color-black-transparent-20);
+    }
+
+    // The parts, after the USWDS card (usa-card): header, media, body and footer. The media comes after the header in
+    // the markup and shows first unless the header goes first.
+    &[data-structured] {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        color: var(--theme-color-ink);
+        font-family: var(--usa-font-family-body);
+    }
+
+    [data-card-header] {
+        padding: var(--card-padding) var(--card-padding) calc(var(--card-padding-y) / 2);
+
+        &:last-child {
+            padding-bottom: var(--card-padding);
+        }
+    }
+
+    [data-card-heading] {
+        margin: 0;
+        font-family: var(--usa-font-family-heading);
+        font-size: var(--theme-font-size-heading-lg);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    [data-card-media] {
+        order: -1;
+        min-height: 1px;
+    }
+
+    [data-card-img] {
+        position: relative;
+        overflow: hidden;
+        background: var(--theme-color-base-lightest);
+        border-top-left-radius: var(--card-inner-radius);
+        border-top-right-radius: var(--card-inner-radius);
+
+        > img,
+        > picture img,
+        > video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    [data-card-media='inset'] {
+        padding: var(--card-padding) var(--card-padding) 0;
+
+        [data-card-img] {
+            border-radius: 0;
+        }
+    }
+
+    [data-card-media='exdent'] {
+        margin: calc(-1 * var(--card-border-width)) calc(-1 * var(--card-border-width)) 0;
+
+        [data-card-img] {
+            border-top-left-radius: var(--theme-border-radius-lg);
+            border-top-right-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    [data-card-body] {
+        flex: 1 1 auto;
+        padding: calc(var(--card-padding-y) / 2) var(--card-padding);
+
+        &:first-child {
+            padding-top: var(--card-padding);
+        }
+
+        &:last-child {
+            padding-bottom: var(--card-padding);
+        }
+    }
+
+    [data-card-footer] {
+        padding: calc(var(--card-padding-y) / 2) var(--card-padding) var(--card-padding);
+    }
+
+    [data-card-header],
+    [data-card-body] {
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &[data-header-first] {
+        [data-card-header] {
+            padding-bottom: var(--card-padding-y);
+        }
+
+        [data-card-media] {
+            order: 0;
+        }
+
+        [data-card-media='inset'] {
+            padding-top: 0;
+        }
+
+        [data-card-media='exdent'] {
+            margin-top: 0;
+        }
+
+        [data-card-img] {
+            border-radius: 0;
+        }
+
+        [data-card-body] {
+            padding-top: var(--card-padding-y);
+        }
+    }
+
+    // Flag: the media sits beside the content from 640px (USWDS's tablet breakpoint) up.
+    @media (width >= 640px) {
+        &[data-layout='flag'] {
+            [data-card-media] {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                display: flex;
+                width: var(--card-flag-media-width);
+                overflow: hidden;
+            }
+
+            [data-card-img] {
+                flex: 1 1 auto;
+                border-radius: var(--card-inner-radius) 0 0 var(--card-inner-radius);
+            }
+
+            [data-card-header],
+            [data-card-body],
+            [data-card-footer] {
+                margin-left: var(--card-flag-media-width);
+            }
+
+            [data-card-media='exdent'] {
+                margin: calc(-1 * var(--card-border-width));
+
+                [data-card-img] {
+                    border-radius: var(--theme-border-radius-lg) 0 0 var(--theme-border-radius-lg);
+                }
+            }
+
+            [data-card-media='inset'] {
+                padding: var(--card-padding) 0 var(--card-padding) var(--card-padding);
+
+                [data-card-img] {
+                    border-radius: 0;
+                }
+            }
+
+            &[data-header-first] {
+                [data-card-header] {
+                    padding-bottom: calc(var(--card-padding-y) / 2);
+                }
+
+                [data-card-body] {
+                    padding-top: calc(var(--card-padding-y) / 2);
+                }
+
+                [data-card-media='inset'] {
+                    padding-top: var(--card-padding);
+                }
+            }
+
+            &[data-media-right] {
+                [data-card-media] {
+                    right: 0;
+                    left: auto;
+                }
+
+                [data-card-img] {
+                    border-radius: 0 var(--card-inner-radius) var(--card-inner-radius) 0;
+                }
+
+                [data-card-media='exdent'] [data-card-img] {
+                    border-radius: 0 var(--theme-border-radius-lg) var(--theme-border-radius-lg) 0;
+                }
+
+                [data-card-media='inset'] {
+                    padding: var(--card-padding) var(--card-padding) var(--card-padding) 0;
+                }
+
+                [data-card-header],
+                [data-card-body],
+                [data-card-footer] {
+                    margin-right: var(--card-flag-media-width);
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+}

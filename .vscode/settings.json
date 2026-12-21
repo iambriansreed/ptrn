@@ -1,0 +1,14 @@
+{
+    "github.experimental.multipleAccounts": true,
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "always"
+    },
+    "javascript.suggest.paths": false,
+    "eslint.workingDirectories": [{ "mode": "auto" }],
+    "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+    "cssVariables.lookupFiles": ["**/styles/**.scss", "packages/styles/**/*.css"]
+}

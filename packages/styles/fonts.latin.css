@@ -1,0 +1,19 @@
+/*
+ * A lighter fonts.css: the Latin subset only, in the weights ptrn's components and prose use. Public Sans 400, 500,
+ * 600 and 700 plus 400 italic (emphasis in prose), Merriweather 400 and 700, Roboto Mono 400 and 700. Text outside
+ * Latin, or a weight not listed here, falls back to a nearby weight or a system font; use fonts.css for every weight,
+ * italic and subset. Hand-written.
+ *
+ * Each file below is one @font-face with a woff2 source and a woff fallback, so a bundler copies both, but a browser
+ * only downloads the woff2 of a face a page uses. The bare specifiers resolve through a bundler (Vite, webpack,
+ * Next.js). For a page without one, link fonts.google.css instead.
+ */
+@import '@fontsource/public-sans/latin-400.css';
+@import '@fontsource/public-sans/latin-500.css';
+@import '@fontsource/public-sans/latin-600.css';
+@import '@fontsource/public-sans/latin-700.css';
+@import '@fontsource/public-sans/latin-400-italic.css';
+@import '@fontsource/merriweather/latin-400.css';
+@import '@fontsource/merriweather/latin-700.css';
+@import '@fontsource/roboto-mono/latin-400.css';
+@import '@fontsource/roboto-mono/latin-700.css';

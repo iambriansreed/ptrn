@@ -1,0 +1,112 @@
+// The USWDS button group (usa-button-group): a list of buttons. The default group stacks below USWDS's mobile-lg
+// breakpoint (480px) with each button full width, and sits in a row from there up. The segmented group is always one
+// row; its buttons share their edges, so only the outer corners are round.
+
+[data-ptrn='button-group'] {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--usa-spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > [data-button-group-item] {
+        display: flex;
+        margin: 0;
+
+        > [data-ptrn='button'] {
+            width: 100%;
+        }
+    }
+
+    @media (width >= 480px) {
+        flex-direction: row;
+        align-items: stretch;
+
+        > [data-button-group-item] > [data-ptrn='button'] {
+            width: fit-content;
+        }
+    }
+
+    // End and spread place the buttons along the row, so the group takes the row's width.
+    &[data-align='end'] {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    &[data-align='spread'] {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    // Fill shares the row equally and never stacks: two buttons side by side fit even a narrow phone.
+    &[data-width='fill'] {
+        flex-direction: row;
+        width: 100%;
+
+        > [data-button-group-item] {
+            flex: 1 1 0;
+            min-width: 0;
+
+            > [data-ptrn='button'] {
+                width: 100%;
+            }
+        }
+    }
+
+    &[data-variant='segmented'] {
+        flex-direction: row;
+        gap: 0;
+
+        > [data-button-group-item] {
+            position: relative;
+
+            // Neighbours overlap by the border width so two outlines draw one line.
+            &:not(:first-child) {
+                margin-inline-start: calc(-1 * var(--button-border-width));
+            }
+
+            &:hover {
+                z-index: 1;
+            }
+
+            &:focus-within {
+                z-index: 2;
+            }
+
+            &:not(:first-child, :last-child) {
+                --button-border-radius: 0;
+            }
+
+            &:first-child:not(:last-child) {
+                --button-border-radius: var(--theme-border-radius-md) 0 0 var(--theme-border-radius-md);
+            }
+
+            &:last-child:not(:first-child) {
+                --button-border-radius: 0 var(--theme-border-radius-md) var(--theme-border-radius-md) 0;
+            }
+        }
+
+        // Below 480px the segments share the row, as USWDS's do; from there up they fit their labels.
+        &:not([data-width='fill']) > [data-button-group-item] {
+            flex: 1 1 auto;
+
+            @media (width >= 480px) {
+                flex: 0 0 auto;
+            }
+        }
+    }
+
+    &[data-docked] {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        box-sizing: border-box;
+        width: auto;
+        z-index: var(--z-index-dock);
+        padding: var(--usa-spacing-1) var(--usa-spacing-2);
+        background: var(--theme-body-background-color);
+        box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+    }
+}

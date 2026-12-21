@@ -1,0 +1,55 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/CardSummary/card-summary.scss. The slotted content stays in the page, so
+// only top-level blocks can be reached (::slotted); links and nested lists keep the page's styles.
+
+:host {
+    display: block;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[role='region'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-1);
+    padding: var(--usa-spacing-3);
+    border: var(--component-summary-box-border-width) solid var(--component-summary-box-border-color);
+    border-radius: var(--component-summary-box-border-radius);
+    background: var(--component-summary-box-background-color);
+    color: var(--component-summary-box-text-color);
+    font-family: var(--component-summary-box-font-family);
+    font-size: var(--theme-font-size-ui-sm);
+    line-height: 1.5;
+}
+
+#heading {
+    margin: 0;
+    font-family: var(--usa-font-family-heading);
+    font-size: var(--theme-font-size-heading-sm);
+    font-weight: var(--theme-font-weight-bold);
+    line-height: 1.2;
+}
+
+::slotted(*) {
+    margin: 0;
+}
+
+::slotted(* + *) {
+    margin-top: var(--usa-spacing-1);
+}
+
+::slotted(:is(ul, ol)) {
+    padding-left: 3ch;
+    list-style-position: outside;
+}
+
+::slotted(ul) {
+    list-style-type: disc;
+}
+
+::slotted(ol) {
+    list-style-type: decimal;
+}

@@ -1,0 +1,52 @@
+@use '../../styles/reset';
+@use '../../styles/tab-list';
+
+// The rules of packages/react/src/components/BottomNavigation/bottom-navigation.scss for the bar; the destinations'
+// rules are in bottom-navigation-item.scss.
+
+// The bar's height. A fixed bar holds it in the page; bottom-navigation.ts keeps it clear when the page scrolls.
+$height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+[role='tablist'] {
+    @include tab-list.tab-list;
+
+    width: 100%;
+    height: $height;
+    gap: var(--usa-spacing-1);
+    border-top: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
+    box-sizing: border-box;
+    background-color: var(--theme-page-background-color);
+
+    // Each destination draws its own focus ring, so the bar draws none.
+    &[data-focus-visible] {
+        outline: none;
+    }
+}
+
+[data-variant='elevated'] [role='tablist'] {
+    box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+}
+
+[data-mode='fixed'] {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+
+    // App navigation, so it stays under menus, the scrim and dialogs.
+    z-index: var(--z-index-navbar);
+
+    [role='tablist'] {
+        background: var(--theme-body-background-color);
+        box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
+    }
+}
+
+[data-spacer] {
+    height: $height;
+}

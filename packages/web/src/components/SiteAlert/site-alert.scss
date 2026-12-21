@@ -1,0 +1,95 @@
+@use '../../styles/reset';
+
+// The rules of packages/react/src/components/SiteAlert/site-alert.scss.
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[data-ptrn='site-alert'] {
+    --color: var(--theme-color-info-dark);
+    --background: var(--theme-color-info-lighter);
+    --text: var(--theme-body-text-color);
+
+    display: block;
+    width: 100%;
+    background-color: var(--background);
+    color: var(--text);
+
+    &[data-variant='emergency'] {
+        --color: var(--usa-color-white);
+        --background: var(--theme-color-emergency-medium);
+        --text: var(--usa-color-white);
+    }
+
+    [data-container] {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--usa-spacing-2);
+        box-sizing: border-box;
+        margin: 0 auto;
+        padding: var(--usa-spacing-3) var(--usa-spacing-4);
+        max-width: 64rem;
+
+        @media (width < 40em) {
+            padding: var(--usa-spacing-2);
+        }
+    }
+
+    [data-icon] {
+        display: flex;
+        flex: 0 0 auto;
+        color: var(--color);
+
+        svg {
+            width: var(--usa-spacing-4);
+            height: var(--usa-spacing-4);
+        }
+    }
+
+    [data-content] {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--usa-spacing-05);
+        min-width: 0;
+    }
+
+    [data-heading] {
+        margin: 0;
+        color: inherit;
+        font: 700 var(--usa-font-size-sans-7) / 1.2 var(--usa-font-family-heading);
+    }
+
+    [data-text] {
+        font: 400 var(--usa-font-size-sans-5) / 1.5 var(--usa-font-family-body);
+
+        ::slotted(p),
+        ::slotted(ul) {
+            margin: 0;
+        }
+
+        ::slotted(ul) {
+            padding-left: var(--usa-spacing-3);
+        }
+    }
+
+    &[data-slim] {
+        [data-container] {
+            align-items: center;
+            padding-top: var(--usa-spacing-1);
+            padding-bottom: var(--usa-spacing-1);
+        }
+
+        [data-icon] svg {
+            width: var(--usa-spacing-3);
+            height: var(--usa-spacing-3);
+        }
+    }
+}

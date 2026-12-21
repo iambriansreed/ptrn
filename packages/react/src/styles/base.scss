@@ -1,0 +1,327 @@
+/**
+  * Base Styles
+  * The reset comes from @ptrn/styles, which @ptrn/web shares. This file adds what only
+  * @ptrn/react needs.
+  * If not using a StylesProvider (recommended), this file should be imported first in the main stylesheet .
+  * This file will contain only the most basic styles that are applied across all applications.
+  * This file will NOT contain any component-specific styles.
+  * This file will NOT contain any media queries.
+  * This file will NOT contain any classes
+*/
+
+@use 'pkg:@ptrn/styles/reset';
+
+/*
+ * The stacking layers, highest first. They are tokens (get_tokens kind "z-index"), so an app can stack its own layers
+ * between them: a sticky header at --z-index-navbar sits above page content and below menus and dialogs. Each comment
+ * is the token's description in the catalog.
+ */
+:root {
+    /* Snackbars, above everything but the focus ring. */
+    --z-index-snackbar: 1200;
+    /* The focus ring, above every other layer. */
+    --z-index-focus: 9999;
+    /* A docked ButtonGroup or BottomNavigation pinned to the bottom of the screen. */
+    --z-index-dock: 1150;
+    /* Tooltips and popovers. */
+    --z-index-tooltip-popover: 1100;
+    /* Dialogs and modals, above the scrim. */
+    --z-index-dialog: 1000;
+    /* Menus and the lists of Select, Search and other dropdowns. */
+    --z-index-dropdown: 1000;
+    /* The scrim behind a dialog or sheet. */
+    --z-index-scrim: 900;
+    /* Floating action buttons. */
+    --z-index-fab: 800;
+    /* Sticky app headers and navigation bars, above page content and below menus and dialogs. */
+    --z-index-navbar: 700;
+    /* Sticky page footers. */
+    --z-index-footer: 600;
+    --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+    --button-border-width: 1px;
+    --button-border-type: solid;
+    --button-border-radius: var(--theme-border-radius-md);
+}
+
+html:has(body[data-ptrn]) {
+    height: 100%;
+    scrollbar-gutter: stable;
+    overflow: hidden auto;
+    scroll-behavior: smooth;
+}
+
+/* --scrollbar-width: defined inline in UIProvider */
+html:has([data-ptrn='scrim']) {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width);
+}
+
+body[data-ptrn] {
+    height: 100%;
+    font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
+    background-color: var(--theme-page-background-color);
+    color: var(--theme-body-text-color);
+
+    a:not([data-ptrn], [data-no-link]) {
+        @extend %link;
+
+        font: inherit;
+    }
+}
+
+[data-touch-target-parent] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+[data-touch-target] {
+    display: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    position: absolute;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+    top: auto;
+    left: auto;
+}
+
+[data-truncated] {
+    max-width: 100%;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: transparent;
+}
+
+[data-sr-only] {
+    height: 1px;
+    overflow: hidden;
+    position: absolute !important;
+    width: 1px;
+    clip: rect(1px, 1px, 1px, 1px);
+}
+
+[data-touch-target] ~ * {
+    position: relative;
+    z-index: 2;
+}
+
+/* if touchscreen */
+@media (any-pointer: coarse) {
+    [data-touch-target] {
+        display: block;
+    }
+}
+
+@keyframes skeleton-pulse {
+    0% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+[data-ptrn='skeleton-text'] {
+    /*! 
+    --text-margin: is set via inline style
+    --text-height: is set via inline style
+    */
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--text-margin);
+    animation: skeleton-pulse 1.5s infinite;
+    width: 100%;
+    height: fit-content;
+
+    [data-line] {
+        width: 100%;
+        background: var(--theme-color-base-lighter);
+        border-radius: var(--theme-border-radius-md);
+        height: var(--text-height);
+    }
+
+    /* if there are 2 lines or more, make the last line 80% width */
+    &:has([data-line]:nth-child(2)) {
+        [data-line]:last-child {
+            width: 80%;
+        }
+    }
+}
+
+[data-ptrn='skeleton'] {
+    /*! 
+    --height: is set via inline style
+    --width: is set via inline style
+    */
+
+    animation: skeleton-pulse 1.5s infinite;
+    background: var(--theme-color-base-lighter);
+
+    &[data-variant='rectangular'],
+    &[data-variant='photo'] {
+        min-width: var(--usa-spacing-4);
+        min-height: var(--usa-spacing-4);
+        height: var(--height, var(--width));
+        width: var(--width, var(--height));
+        border-radius: var(--theme-border-radius-md);
+    }
+
+    &[data-variant='photo'] {
+        border-radius: var(--theme-border-radius-lg);
+    }
+
+    &[data-variant='circular'] {
+        border-radius: 100%;
+        width: var(--width);
+        aspect-ratio: 1/1;
+    }
+
+    &[data-variant='profile'] {
+        border-radius: 100%;
+        width: var(--usa-spacing-5);
+        aspect-ratio: 1/1;
+    }
+
+    &[data-variant='thumbnail'] {
+        width: var(--usa-spacing-6);
+        height: var(--usa-spacing-6);
+        border-radius: var(--theme-border-radius-md);
+    }
+}
+
+[data-attachment-wrapper] {
+    display: block;
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+
+    [data-attachment] {
+        position: absolute;
+        top: 0;
+        right: 0;
+        transform: scale(1) translate(50%, -50%);
+        transform-origin: 100% 0%;
+        z-index: 2;
+    }
+}
+
+[data-ptrn='link'] {
+    @extend %link;
+
+    font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);
+}
+
+%link {
+    color: var(--component-link-color);
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--usa-spacing-05);
+
+    &:not([disabled]) {
+        &:hover,
+        &[data-pseudo='hover'] {
+            color: var(--component-link-hover-color);
+        }
+
+        &:active,
+        &[data-pseudo='active'] {
+            color: var(--component-link-color);
+            filter: brightness(80%);
+        }
+
+        &:visited,
+        &[data-pseudo='visited'] {
+            color: var(--component-link-visited-color);
+        }
+    }
+
+    &[disabled] {
+        pointer-events: none;
+        cursor: text;
+        color: var(--theme-color-disabled-dark);
+    }
+
+    &[data-subtle] {
+        text-decoration: none;
+        color: var(--theme-body-text-color);
+
+        &:not([disabled]) {
+            &:hover,
+            &[data-pseudo='hover'] {
+                text-decoration: underline;
+                color: var(--theme-color-ink);
+            }
+
+            &:active,
+            &[data-pseudo='active'] {
+                text-decoration: underline;
+                color: var(--theme-color-ink);
+            }
+
+            &:visited,
+            &[data-pseudo='visited'] {
+                color: var(--theme-body-text-color);
+            }
+        }
+
+        &[disabled] {
+            pointer-events: none;
+            color: var(--theme-color-disabled-dark);
+        }
+    }
+
+    &[data-subtle-inverse] {
+        text-decoration: none;
+        color: var(--theme-color-ink-reverse);
+
+        &:not([disabled]) {
+            &:hover,
+            &[data-pseudo='hover'] {
+                text-decoration: underline;
+                color: var(--component-link-reverse-hover-color);
+            }
+
+            &:active,
+            &[data-pseudo='active'] {
+                text-decoration: underline;
+                color: var(--component-link-reverse-active-color);
+            }
+
+            &:visited,
+            &[data-pseudo='visited'] {
+                color: var(--theme-color-ink-reverse);
+            }
+        }
+
+        &[disabled] {
+            pointer-events: none;
+            color: var(--theme-color-disabled-light);
+        }
+    }
+
+    &[data-size='large'] {
+        font: 500 var(--usa-font-size-sans-7) / 28px var(--usa-font-family-ui);
+    }
+
+    &[data-size='small'] {
+        font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+    }
+
+    svg {
+        width: var(--usa-spacing-205);
+    }
+}

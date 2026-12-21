@@ -1,0 +1,154 @@
+[data-ptrn='input'] {
+    --border-color: var(--theme-color-base-medium);
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--theme-body-background-color);
+    border: solid var(--usa-spacing-1px) var(--border-color);
+    height: var(--field-height);
+    border-radius: var(--theme-border-radius-md);
+    padding: 0 var(--field-padding);
+    gap: var(--usa-spacing-05);
+    width: 100%;
+
+    &[data-show-clear-button]:focus-within {
+        padding-right: 0;
+    }
+
+    & > * {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: var(--field-height);
+        font: var(--field-font);
+        color: var(--theme-body-text-color);
+        min-width: 0;
+    }
+
+    &:hover:not(:focus-within) {
+        background:
+            linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+            linear-gradient(var(--theme-body-background-color), var(--theme-body-background-color));
+    }
+
+    &:active:not(:focus-within) {
+        background:
+            linear-gradient(var(--usa-color-black-transparent-20), var(--usa-color-black-transparent-20)),
+            linear-gradient(var(--theme-body-background-color), var(--theme-body-background-color));
+    }
+
+    &[data-readonly] {
+        --border-color: var(--theme-color-disabled-light);
+
+        background:
+            linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+            linear-gradient(var(--theme-body-background-color), var(--theme-body-background-color));
+    }
+
+    &[data-disabled],
+    &:has([data-main-input][disabled]) {
+        --border-color: var(--theme-color-disabled-light);
+
+        background:
+            linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+            linear-gradient(var(--theme-body-background-color), var(--theme-body-background-color));
+
+        & > * {
+            color: var(--theme-color-disabled-dark);
+        }
+    }
+
+    &[data-invalid] {
+        --border-color: var(--theme-color-error-medium);
+    }
+
+    &:not(:focus-within) {
+        [data-clear-button] {
+            display: none;
+        }
+    }
+
+    &:focus-within {
+        --border-color: var(--theme-global-focus-color);
+
+        outline: var(--usa-spacing-1px) solid var(--theme-global-focus-color);
+    }
+
+    &[data-size='small'] {
+        --field-padding: var(--usa-spacing-1);
+        --field-height: var(--usa-spacing-4);
+        --field-font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        --field-icon-width: var(--usa-spacing-2);
+        --field-clear-width: var(--usa-spacing-205);
+    }
+
+    &[data-size='medium'] {
+        --field-padding: var(--usa-spacing-105);
+        --field-height: var(--usa-spacing-5);
+        --field-font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
+        --field-icon-width: var(--usa-spacing-205);
+        --field-clear-width: var(--usa-spacing-205);
+    }
+
+    &[data-size='large'] {
+        --field-padding: var(--usa-spacing-105);
+        --field-height: var(--usa-spacing-6);
+        --field-font: 400 var(--usa-font-size-sans-7) / 28px var(--usa-font-family-body);
+        --field-icon-width: var(--usa-spacing-3);
+        --field-clear-width: var(--usa-spacing-3);
+    }
+
+    [data-leading],
+    [data-trailing] {
+        position: relative;
+
+        svg {
+            width: var(--field-icon-width);
+        }
+    }
+
+    label {
+        font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+        color: var(--theme-color-base-dark);
+    }
+
+    [data-main-input] {
+        flex: 1;
+        background-color: transparent !important;
+        border: none;
+        outline: none;
+
+        // The container draws the focus ring; a page's own focus ring on inputs would paint over its border.
+        box-shadow: none;
+        padding: 0;
+        pointer-events: all;
+        text-overflow: ellipsis;
+
+        &[type='number']::-webkit-inner-spin-button,
+        &[type='number']::-webkit-outer-spin-button {
+            display: none;
+        }
+    }
+
+    // With a mask, the input sits in a shell with the InputMask drawn over it (input-mask.scss).
+    [data-input-mask-shell] {
+        position: relative;
+        flex: 1;
+
+        // Inside the border, not over it: the shell holds the focused input, whose paint would cover the focus ring.
+        height: 100%;
+
+        [data-main-input] {
+            font: var(--field-font);
+            color: var(--theme-body-text-color);
+            height: 100%;
+            min-width: 0;
+        }
+
+        [data-ptrn-utility='input-mask'] {
+            font: var(--field-font);
+        }
+    }
+}

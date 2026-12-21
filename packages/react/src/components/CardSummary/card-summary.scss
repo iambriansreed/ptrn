@@ -1,0 +1,65 @@
+// USWDS summary box (usa-summary-box), from the kit's summary box tokens. Its body styles the plain lists, paragraphs
+// and links people put in it, without touching ptrn components placed inside.
+
+[data-ptrn='card-summary'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-1);
+    padding: var(--usa-spacing-3);
+    border: var(--component-summary-box-border-width) solid var(--component-summary-box-border-color);
+    border-radius: var(--component-summary-box-border-radius);
+    background: var(--component-summary-box-background-color);
+    color: var(--component-summary-box-text-color);
+    font-family: var(--component-summary-box-font-family);
+    font-size: var(--theme-font-size-ui-sm);
+    line-height: 1.5;
+
+    [data-heading] {
+        margin: 0;
+        font-family: var(--usa-font-family-heading);
+        font-size: var(--theme-font-size-heading-sm);
+        font-weight: var(--theme-font-weight-bold);
+        line-height: 1.2;
+    }
+
+    [data-body] {
+        > * {
+            margin: 0;
+        }
+
+        > * + * {
+            margin-top: var(--usa-spacing-1);
+        }
+
+        > :is(ul, ol) {
+            padding-left: 3ch;
+            list-style-position: outside;
+
+            > li + li {
+                margin-top: var(--usa-spacing-05);
+            }
+        }
+
+        > ul {
+            list-style-type: disc;
+        }
+
+        > ol {
+            list-style-type: decimal;
+        }
+
+        a:not([data-ptrn]) {
+            color: var(--component-summary-box-link-color);
+            text-decoration: underline;
+
+            &:hover {
+                color: var(--component-link-hover-color);
+            }
+
+            &:focus-visible {
+                outline: var(--theme-global-focus-width) var(--theme-global-focus-style) var(--theme-global-focus-color);
+                outline-offset: 2px;
+            }
+        }
+    }
+}

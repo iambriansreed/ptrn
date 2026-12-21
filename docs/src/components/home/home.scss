@@ -1,0 +1,559 @@
+/*
+ * The home page (welcome.tsx, Hero.tsx, HeroPattern.tsx).
+ *
+ * The hero is a wall of live components, printed like wrapping paper, turned on a slant and tipped back, with the title
+ * over it. Four motions bring it to life, and each one is optional:
+ *
+ * 1. Entrance: the paper settles from a steeper angle and the title rises in a word at a time.
+ * 2. Drift: each column of paper slides forever, at its own speed, alternating direction.
+ * 3. Parallax: as the hero scrolls away, each column travels at its own rate (a CSS scroll-driven animation, so no
+ *    script runs on scroll; browsers without scroll timelines just skip it).
+ * 4. Lean: with a mouse, the paper tips toward the pointer and a spotlight lifts the veil where it points (Hero.tsx).
+ *
+ * prefers-reduced-motion turns all four off and leaves a still, slanted pattern. The "Pause background" button stops the
+ * drift and the lean for anyone else, and the drift also stops while the hero is off screen.
+ *
+ * Text contrast does not depend on what happens to be behind the title: a halo of the page color sits under the copy
+ * and a veil dims the whole pattern, so the title, lede and buttons always read against (almost) the page background.
+ */
+
+// The page background with some of it let through, for the veil and halo.
+@function page-color($percent) {
+    @return color-mix(in srgb, var(--theme-body-background-color) $percent, transparent);
+}
+
+$header-offset: calc(var(--usa-spacing-10) + var(--usa-spacing-2));
+$column-width: 320px;
+$gutter: 24px;
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+[data-hero] {
+    // Written by the pointer lean in Hero.tsx; these are the values at rest.
+    --lean-x: 0;
+    --lean-y: 0;
+    --spot: 0;
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --plane-scale: 0.92;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+
+    // Run the paper up under the translucent top bar, then put the space back so the copy clears it.
+    margin-top: calc(-1 * #{$header-offset});
+    padding: calc(#{$header-offset} + var(--usa-spacing-4)) clamp(var(--usa-spacing-2), 5vw, var(--usa-spacing-10))
+        calc(var(--usa-spacing-10) + var(--usa-spacing-4));
+    overflow: clip;
+    view-timeline-name: --hero;
+
+    @media (width < 1024px) {
+        --plane-scale: 0.8;
+    }
+
+    @media (width < 640px) {
+        --plane-scale: 0.6;
+
+        min-height: 92svh;
+        padding-bottom: var(--usa-spacing-10);
+    }
+}
+
+// ----- The paper ---------------------------------------------------------------------------------------------------
+
+[data-hero-backdrop] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    // The hero's overflow: clip already cuts the paper off at this edge. axe-core only counts overflow: hidden as
+    // clipping, so it measured text below the hero against a card from the tilted paper. Hidden is the same edge here,
+    // and the backdrop holds nothing that scrolls or sticks.
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+[data-hero-stage] {
+    position: absolute;
+    inset: 0;
+    perspective: 1800px;
+    perspective-origin: 50% 30%;
+}
+
+[data-hero-plane] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: flex-start;
+    gap: $gutter;
+    width: max-content;
+    transform: translate(-50%, -50%) scale(var(--plane-scale)) rotateX(calc(16deg - var(--lean-y) * 8deg))
+        rotateY(calc(var(--lean-x) * 10deg)) rotateZ(-14deg);
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+[data-hero-column] {
+    flex: none;
+    width: $column-width;
+    margin-top: var(--column-offset, 0);
+}
+
+[data-hero-track] {
+    display: flex;
+    flex-direction: column;
+    animation: hero-drift var(--column-duration, 90s) linear infinite;
+
+    &[data-reverse] {
+        animation-direction: reverse;
+    }
+}
+
+// Each copy carries its own trailing gutter, so moving the track by exactly half lands the second copy where the first
+// began and the loop has no seam.
+[data-hero-track-copy] {
+    display: flex;
+    flex-direction: column;
+    gap: $gutter;
+    padding-bottom: $gutter;
+}
+
+[data-hero-card] {
+    // Cards keep their own surfaces; the loose rows (buttons, tags, chips) get a sheet of their own so the paper reads
+    // as tiles, not as stray controls.
+    > [data-ptrn='card'] {
+        padding: var(--usa-spacing-3);
+        background: var(--theme-body-background-color);
+        box-shadow: 0 1px 2px color-mix(in srgb, var(--theme-color-base-darkest) 8%, transparent);
+    }
+}
+
+[data-specimen-row] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--usa-spacing-1);
+}
+
+[data-specimen-icons] {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--usa-spacing-3);
+    padding: var(--usa-spacing-3);
+    border-radius: var(--theme-border-radius-lg);
+    background: var(--theme-color-primary-darker);
+    color: var(--theme-color-primary-lighter);
+
+    svg {
+        width: 36px;
+        height: 36px;
+        fill: currentcolor;
+        justify-self: center;
+    }
+}
+
+[data-specimen-swatches] {
+    display: flex;
+    height: 96px;
+    overflow: hidden;
+    border-radius: var(--theme-border-radius-lg);
+
+    span {
+        flex: 1;
+    }
+
+    [data-color-family='primary'] {
+        background: var(--theme-color-primary-medium);
+    }
+
+    [data-color-family='secondary'] {
+        background: var(--theme-color-secondary-medium);
+    }
+
+    [data-color-family='accent-cool'] {
+        background: var(--theme-color-accent-cool-medium);
+    }
+
+    [data-color-family='accent-warm'] {
+        background: var(--theme-color-accent-warm-medium);
+    }
+
+    [data-color-family='base'] {
+        background: var(--theme-color-base-darkest);
+    }
+}
+
+[data-specimen-type] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--usa-spacing-2) var(--usa-spacing-3);
+    border-radius: var(--theme-border-radius-lg);
+    background: var(--theme-color-accent-warm-lighter);
+    color: var(--theme-color-accent-warm-darker);
+
+    span {
+        font: 800 7rem / 1 var(--usa-font-family-heading);
+        letter-spacing: -0.05em;
+    }
+
+    small {
+        font: 700 var(--usa-font-size-sans-3) / 1 var(--usa-font-family-body);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+}
+
+// ----- The veil ----------------------------------------------------------------------------------------------------
+
+// Dims the paper so it reads as a background, except in a soft spotlight that follows the mouse. The bottom fades to
+// the page so the hero runs into the section under it without an edge.
+[data-hero-veil] {
+    position: absolute;
+    inset: 0;
+    background: page-color(42%);
+    mask-image: radial-gradient(
+        circle calc(var(--spot) * 380px + 1px) at var(--spot-x) var(--spot-y),
+        transparent 35%,
+        black 100%
+    );
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(to bottom, page-color(70%) 0, transparent 22%),
+            linear-gradient(to top, var(--theme-body-background-color) 0, page-color(0%) 34%);
+    }
+}
+
+// ----- The copy ----------------------------------------------------------------------------------------------------
+
+[data-hero-copy] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 64rem;
+    text-align: center;
+
+    // The halo: page color under the text, fading out past the copy's edges, sized by the copy so it follows the text
+    // on every screen. The title and lede are read against it, not against whatever card drifts by.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -30% -16% -14%;
+        z-index: -1;
+        background: radial-gradient(
+            closest-side,
+            page-color(96%) 0,
+            page-color(92%) 62%,
+            page-color(55%) 82%,
+            page-color(0%) 100%
+        );
+        pointer-events: none;
+
+        // A phone stacks the copy taller and narrower, so the halo reaches further up to keep the eyebrow covered.
+        @media (width < 640px) {
+            inset: -45% -20% -14%;
+        }
+    }
+
+    // The install box keeps its own surface over the paper.
+    [data-install-command] {
+        background: var(--theme-color-base-lightest);
+    }
+}
+
+[data-hero-eyebrow] {
+    margin: 0 0 var(--usa-spacing-2);
+    color: var(--theme-color-primary-dark);
+
+    // The same monospaced label voice as the part numbers and figure captions further down (welcome.scss).
+    font: 500 var(--usa-font-size-mono-4) / 1.3 var(--usa-font-family-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    // Small text at the top edge of the halo: a glow of page color keeps a passing card from crowding it.
+    text-shadow:
+        0 0 4px var(--theme-body-background-color),
+        0 0 12px var(--theme-body-background-color);
+}
+
+[data-hero-title] {
+    max-width: 14ch;
+    margin: 0;
+    color: var(--theme-body-text-color);
+    font: 800 clamp(3rem, 1rem + 6.6vw, 7.5rem) / 0.92 var(--usa-font-family-heading);
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+
+    @media (width < 640px) {
+        letter-spacing: -0.045em;
+    }
+}
+
+[data-hero-word] {
+    position: relative;
+    display: inline-block;
+}
+
+// "Foundation" in the primary color, with a stroke drawn under it like a pen mark.
+[data-hero-word='accent'] {
+    color: var(--theme-color-primary-dark);
+}
+
+[data-hero-underline] {
+    position: absolute;
+    left: 0;
+    bottom: -0.16em;
+    width: 100%;
+    height: 0.12em;
+    overflow: visible;
+
+    path {
+        fill: none;
+        stroke: var(--theme-color-accent-warm-medium);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+[data-hero-lede] {
+    max-width: 36rem;
+    margin: var(--usa-spacing-4) 0 var(--usa-spacing-3);
+    color: var(--theme-body-text-color);
+    font: 400 var(--usa-font-size-sans-7) / 1.45 var(--usa-font-family-body);
+    text-wrap: balance;
+
+    strong {
+        color: var(--theme-color-primary-dark);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-6);
+    }
+}
+
+[data-hero-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--usa-spacing-2);
+    margin-top: var(--usa-spacing-3);
+}
+
+// ----- Controls at the foot of the hero ----------------------------------------------------------------------------
+
+[data-hero-motion],
+[data-hero-scroll] {
+    position: absolute;
+    bottom: var(--usa-spacing-3);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    color: var(--theme-color-base-darkest);
+    font: 600 var(--usa-font-size-sans-3) / 1 var(--usa-font-family-body);
+    text-decoration: none;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        fill: currentcolor;
+    }
+
+    &:focus-visible {
+        outline: var(--usa-spacing-2px) solid var(--theme-global-focus-color);
+        outline-offset: 3px;
+    }
+}
+
+[data-hero-motion] {
+    right: var(--usa-spacing-3);
+    padding: var(--usa-spacing-1) var(--usa-spacing-2);
+    border: 1px solid var(--theme-color-base-lighter);
+    border-radius: 999px;
+    background: var(--theme-body-background-color);
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--theme-color-base-dark);
+    }
+}
+
+[data-hero-scroll] {
+    left: 50%;
+    color: var(--theme-color-base-darker);
+    flex-direction: column;
+    translate: -50% 0;
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    @media (width < 640px) {
+        display: none;
+    }
+}
+
+// ----- Motion ------------------------------------------------------------------------------------------------------
+
+@keyframes hero-drift {
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+@keyframes hero-settle {
+    from {
+        opacity: 0;
+        transform: scale(1.35) rotate(10deg);
+    }
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(0.45em) rotate(3deg);
+        filter: blur(10px);
+    }
+}
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+@keyframes hero-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes hero-nudge {
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+@keyframes hero-parallax {
+    to {
+        translate: 0 var(--column-shift, 0);
+    }
+}
+
+@keyframes hero-recede {
+    to {
+        scale: 1.12;
+    }
+}
+
+@keyframes hero-lift {
+    to {
+        translate: 0 -10vh;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-hero-stage] {
+        animation: hero-settle 1.8s $ease-out both;
+    }
+
+    [data-hero-eyebrow] {
+        animation: hero-fade-up 0.8s $ease-out 0.15s both;
+    }
+
+    [data-hero-word] {
+        animation: hero-rise 0.9s $ease-out both;
+        animation-delay: calc(0.25s + var(--word, 0) * 0.08s);
+    }
+
+    [data-hero-underline] path {
+        animation: hero-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1s both;
+    }
+
+    [data-hero-lede],
+    [data-hero-copy] [data-install],
+    [data-hero-copy] [data-hero-actions] {
+        animation: hero-fade-up 0.9s $ease-out both;
+    }
+
+    [data-hero-lede] {
+        animation-delay: 0.75s;
+    }
+
+    [data-hero-copy] [data-install] {
+        animation-delay: 0.9s;
+    }
+
+    [data-hero-copy] [data-hero-actions] {
+        animation-delay: 1.05s;
+    }
+
+    // The site fades in half a second after it mounts (#root in root.scss). Hold the entrance until then, or it plays
+    // out behind the fade and nobody sees it.
+    #root:not(.loaded)
+        :is(
+            [data-hero-stage],
+            [data-hero-eyebrow],
+            [data-hero-word],
+            [data-hero-underline] path,
+            [data-hero-lede],
+            [data-hero-copy] [data-install],
+            [data-hero-copy] [data-hero-actions]
+        ) {
+        animation-play-state: paused;
+    }
+
+    [data-hero-scroll] svg {
+        animation: hero-nudge 2.4s ease-in-out 2s infinite;
+    }
+
+    // The drift and the nudge stop when the visitor pauses the background, and while the hero is out of sight.
+    :is([data-hero][data-motion='paused'], [data-hero][data-offscreen]) :is([data-hero-track], [data-hero-scroll] svg) {
+        animation-play-state: paused;
+    }
+
+    // Parallax runs on the scroll position itself, so there is nothing to pause: it only moves when the visitor does.
+    @supports (animation-timeline: view()) {
+        [data-hero-column] {
+            animation: hero-parallax linear both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        [data-hero-plane] {
+            animation: hero-recede linear both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        [data-hero-copy] {
+            animation: hero-lift linear both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 100%;
+        }
+    }
+}
+
+// Reduced motion: a still pattern, and no button for motion that is not there.
+@media (prefers-reduced-motion: reduce) {
+    [data-hero-track] {
+        animation: none;
+    }
+
+    [data-hero-motion] {
+        display: none;
+    }
+}

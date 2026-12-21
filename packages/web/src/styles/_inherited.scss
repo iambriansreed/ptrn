@@ -1,0 +1,27 @@
+// Custom properties that one element sets for another to inherit, across a shadow boundary: a group styling the
+// elements slotted into it. Each is declared by the element that sets it and read by the element inside. Listed here
+// so scripts/check-css-vars.mjs (run with --base on this file) knows them; the placeholder is never extended, so it
+// emits no CSS.
+%inherited-custom-properties {
+    // Set by ptrn-button-group on its ptrn-button children: the width of a hugging button, and a segment's corners.
+    --button-group-width: initial;
+    --button-group-corners: initial;
+
+    // Set by ptrn-process-list on its ptrn-process-list-item children: the line, the counter and the type scale.
+    --process-list-connector-width: initial;
+    --process-list-connector-color: initial;
+    --process-list-item-space: initial;
+    --process-list-counter-size: initial;
+    --process-list-counter-border: initial;
+    --process-list-counter-gap: initial;
+    --process-list-heading-size: initial;
+    --process-list-heading-line-height: initial;
+    --process-list-content-space: initial;
+    --process-list-text-weight: initial;
+
+    // Declared on :root by @ptrn/react's base stylesheet; the button group falls back to its value when it is absent.
+    --z-index-dock: initial;
+
+    // The same, for a fixed ptrn-bottom-navigation.
+    --z-index-navbar: initial;
+}

@@ -1,0 +1,69 @@
+@use '../../styles/reset';
+@use '../../styles/list-item';
+@use '../../styles/menu-surface' as menu;
+@use '../../styles/menu-button';
+
+// The rules of packages/react/src/components/MenuButton/menu-button.scss, on the React Button, Menu and ListItem this
+// element draws in its shadow root.
+
+:host {
+    display: inline-block;
+    max-width: 100%;
+}
+
+:host([width='fill']) {
+    display: block;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@include menu-button.trigger;
+
+[data-menu-trigger] {
+    [data-button-icon] ::slotted(svg) {
+        width: var(--usa-spacing-205);
+        height: var(--usa-spacing-205);
+    }
+
+    &[data-size='large'] [data-button-icon] ::slotted(svg) {
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+    }
+
+    &[data-size='x-small'] [data-button-icon] ::slotted(svg) {
+        width: var(--usa-spacing-2);
+        height: var(--usa-spacing-2);
+    }
+}
+
+// Fits its items, within a readable range, instead of the panel's fixed default width.
+[role='menu'] {
+    @include menu.menu-popover;
+
+    --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+
+    width: fit-content;
+    min-width: var(--usa-spacing-card);
+    max-width: min(var(--usa-spacing-mobile), 100vw);
+
+    [data-list-item] {
+        @include list-item.list-item;
+
+        cursor: pointer;
+
+        &[data-disabled] {
+            cursor: not-allowed;
+        }
+    }
+
+    [data-leading] svg {
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+    }
+}

@@ -1,0 +1,8 @@
+@use '../../styles/reset';
+@use '../../styles/avatar';
+@use '../../styles/tooltip';
+
+// The host steps out of the layout, so the avatar is laid out as React's div is, for example as a flex item of a group.
+:host {
+    display: contents;
+}

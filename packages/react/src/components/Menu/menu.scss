@@ -1,0 +1,16 @@
+[data-ptrn-utility='menu'] {
+    --overflow-y: hidden;
+
+    width: 332px;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+    background-color: var(--theme-body-background-color);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--theme-border-radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden auto;
+    height: fit-content;
+    z-index: var(--z-index-dropdown);
+}

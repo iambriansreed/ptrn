@@ -1,0 +1,103 @@
+ul[data-ptrn='segmented-control'] {
+    background: var(--theme-color-base-lighter);
+    border-radius: var(--theme-border-radius-md);
+    padding: var(--usa-spacing-05);
+
+    /* Never wider than its container. When the segments do not fit on one row they move to a second row, so the
+       control grows taller rather than cutting or overlapping text. */
+    max-width: 100%;
+    flex-wrap: wrap;
+    row-gap: var(--usa-spacing-05);
+
+    /* The tab-list utility fixes the height; the extra attribute outranks it so a second row has room. */
+    &[data-ptrn-utility] {
+        height: auto;
+        min-height: var(--height);
+
+        /* Segments share any spare width. On one row a hugging control has none, so nothing changes; once segments
+           wrap, each row fills the control instead of leaving a ragged edge. */
+        --item-flex-grow: 1;
+
+        li {
+            min-width: auto; /* a segment never shrinks narrower than its label */
+            min-height: calc(var(--height) - 2 * var(--usa-spacing-05));
+        }
+    }
+
+    --padding: var(--usa-spacing-2);
+
+    &[data-size='small'] {
+        --padding: var(--usa-spacing-105);
+    }
+
+    &[data-size='large'] {
+        --padding: var(--usa-spacing-205);
+    }
+
+    /* On a phone the segments give up a little side padding before a label has to wrap, but never come down to the
+       control's own 4px inset: a selected segment keeps at least twice that around its label, so it doesn't hug it. */
+    @media (width < 640px) {
+        --padding: var(--usa-spacing-105);
+
+        &[data-size='small'] {
+            --padding: var(--usa-spacing-1);
+        }
+
+        &[data-size='large'] {
+            --padding: var(--usa-spacing-2);
+        }
+    }
+
+    %active {
+        background: var(--usa-color-black-transparent-10);
+
+        &[aria-selected='true'] {
+            background:
+                linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+                linear-gradient(var(--theme-body-background-color), var(--theme-body-background-color));
+        }
+    }
+
+    li {
+        color: var(--theme-body-text-color);
+        padding: 0 var(--padding);
+        border-radius: var(--theme-border-radius-md);
+
+        &:has([data-icon]) {
+            /* smaller padding for icon-only items */
+            padding: 0 calc(var(--padding) - var(--usa-spacing-05));
+
+            &:has([data-label]) {
+                padding-right: var(--padding);
+            }
+        }
+
+        &:not([aria-disabled]) {
+            &[aria-selected='true'] {
+                background: var(--theme-body-background-color);
+                box-shadow:
+                    0 0 1px 0 var(--usa-color-black-transparent-20),
+                    0 1px 1px 0 var(--usa-color-black-transparent-30);
+            }
+
+            &:hover {
+                @extend %active;
+            }
+
+            &:active {
+                background: var(--usa-color-black-transparent-20);
+            }
+        }
+
+        &[aria-disabled] {
+            color: var(--theme-color-disabled-dark);
+            cursor: not-allowed;
+        }
+    }
+
+    &:focus-within {
+        li:not([aria-disabled])[data-active] {
+            @extend %active;
+        }
+    }
+}

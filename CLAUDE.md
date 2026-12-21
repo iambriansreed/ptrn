@@ -1,0 +1,5 @@
+- Never skip, disable or quarantine a test to get a green build; fix the cause or ask for help.
+- Run `npm run build` before `npm test`, because several suites run on `dist`.
+- Keep the built token files in `packages/styles` matching `tokens/`, since CI checks that they match.
+- Add a changeset with `npx changeset` when a published package changes.
+- Scaffold new components with `npm run newc -- ComponentName` inside the package.

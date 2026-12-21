@@ -1,0 +1,255 @@
+# Quality gates. Runs on every pull request, and on every push to main through main.yml, which deploys the docs and
+# runs the release step only after these pass. These jobs are the required status checks on main.
+
+name: CI
+
+on:
+    pull_request:
+    workflow_call:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+    FORCE_COLOR: 1
+
+# Every job has a timeout: GitHub's default is six hours, so a stalled download once held the accessibility job for
+# 40 minutes and counting before anything ran.
+jobs:
+    commits:
+        name: Commit messages
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+    lint:
+        name: Lint and typecheck
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:plugin
+            # The docs and the MCP package lint against generated metadata.
+            - run: npm run build:data --workspace @ptrn/mcp
+            - run: npm run lint
+            - run: npx tsx .scripts/tasks/lint-components.ts
+              working-directory: packages/react
+            # Every component spec is consistent with the React suite and, where one exists, the Web Component suite.
+            - run: npm run lint:specs --workspace @ptrn/react
+            - run: npm run check:css-vars --workspace @ptrn/react --workspace @ptrn/web
+            - run: npx prettier --check .
+            # The stylesheets and the token module in @ptrn/styles are built from tokens/ and committed; they must match.
+            - name: Built token files match the committed ones
+              run: git diff --exit-code --stat -- packages/styles
+
+    unit:
+        name: Unit tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:data --workspace @ptrn/mcp
+            - run: npm test --workspace @ptrn/react
+            - run: npm test --workspace @ptrn/mcp
+            # The token build's conversions (Figma weight names to numbers, keywords left unquoted) and the Figma export importer.
+            - run: npm test --workspace @ptrn/styles
+            # Runs the compiled Figma plugin against a fake file and builds its token files with @ptrn/styles.
+            - run: npm test --workspace ptrn-figma-plugin
+
+    consumer:
+        name: Consumer smoke test (React ${{ matrix.react }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                react: [18, 19]
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            # Packs the publishable packages, installs the tarballs into a fresh project next to this React major,
+            # type-checks against the export maps and server-renders a component with react-dom/server.
+            - run: node scripts/consumer-smoke.mjs ${{ matrix.react }}
+
+    web:
+        name: Web Components (Playwright)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            # apt mirrors and the browser download can stall; fail fast instead of holding a runner for hours.
+            - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
+            - run: npm test --workspace @ptrn/web
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: playwright-web
+                  path: packages/web/playwright-report
+                  retention-days: 7
+
+    docs:
+        name: Docs site (Playwright)
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:docs
+            # apt mirrors and the browser download can stall; fail fast instead of holding a runner for hours.
+            - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
+            - run: npm test --workspace ptrn-docs
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: playwright-docs
+                  path: docs/playwright-report
+                  retention-days: 7
+
+    accessibility:
+        name: Accessibility matrix (${{ matrix.theme }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        # Blocking since every theme passed: a violation in any theme fails the run. Fix the component or the token,
+        # never skip, quarantine or retry the row. The color themes share two jobs, light and dark, to keep the job
+        # count down.
+        strategy:
+            fail-fast: false
+            matrix:
+                theme:
+                    - default
+                    - default-dark
+                    - project-theme
+                    - project-theme-dark
+                    - forest,lagoon,plum,berry,clay
+                    - forest-dark,lagoon-dark,plum-dark,berry-dark,clay-dark
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:docs
+            # apt mirrors and the browser download can stall; fail fast instead of holding a runner for hours.
+            - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
+            - run: npm run test:a11y --workspace ptrn-docs
+              env:
+                  PTRN_THEME: ${{ matrix.theme }}
+            # What axe-core passed, per component and theme. The docs deploy in main.yml publishes it as the evidence
+            # behind each component's "WCAG passed" tag.
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: accessibility-results-${{ strategy.job-index }}
+                  path: docs/accessibility-results
+                  if-no-files-found: error
+                  retention-days: 7
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: a11y-${{ matrix.theme }}
+                  path: docs/playwright-report
+                  retention-days: 7
+
+    visual:
+        name: Visual regression (${{ matrix.theme }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        strategy:
+            fail-fast: false
+            matrix:
+                theme: [default, default-dark, project-theme, project-theme-dark]
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - run: npm run build:docs
+            # apt mirrors and the browser download can stall; fail fast instead of holding a runner for hours.
+            - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
+            # Every component's main example, and the Web Component tab where one exists, against the baselines in
+            # docs/tests/visual/__screenshots__. Only these four themes have baselines (see components.spec.ts). A change is reviewed and the baselines updated with the
+            # "Update visual baselines" workflow, never by loosening the comparison.
+            - run: npm run test:visual --workspace ptrn-docs
+              env:
+                  PTRN_THEME: ${{ matrix.theme }}
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: visual-${{ matrix.theme }}
+                  path: docs/playwright-report
+                  retention-days: 7
+            # The screenshots this run took, named like the baselines (*-actual.png): after an intended change, these
+            # are the new baselines, rendered on the platform the comparison runs on.
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: visual-actual-${{ matrix.theme }}
+                  path: docs/test-results/**/*-actual.png
+                  retention-days: 7
+
+    pack:
+        name: Package contents
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            # The same build the release script runs before it publishes, so a package the release would ship
+            # unbuilt fails here first.
+            - run: npm run build:packages
+            - name: Check what every publishable package would ship
+              run: npm run check:pack

@@ -1,0 +1,35 @@
+/* The arrow on the menu's button turns over while the menu is open, as on MenuButton. */
+[data-ptrn='button'][data-ptrn-owner='menu-language'] [data-menu-button-arrow] svg {
+    transition: transform 0.15s ease-in-out;
+}
+
+[data-ptrn='button'][data-ptrn-owner='menu-language'][data-open] [data-menu-button-arrow] svg {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ptrn='button'][data-ptrn-owner='menu-language'] [data-menu-button-arrow] svg {
+        transition: none;
+    }
+}
+
+[data-ptrn-utility='menu'][data-ptrn-owner='menu-language'] {
+    min-width: var(--usa-spacing-card);
+    max-width: min(var(--usa-spacing-mobile), 100vw);
+
+    /* Every row keeps the check's width, so the names line up whichever language is current. */
+    [data-check-space] {
+        display: block;
+        width: var(--usa-spacing-3);
+    }
+
+    [aria-checked='true'] [data-text] {
+        font-weight: 700;
+    }
+
+    // base-dark, not base-medium: on the highlighted row base-medium falls under 4.5:1.
+    [data-description] {
+        color: var(--theme-color-base-dark);
+        font-size: var(--usa-font-size-sans-3);
+    }
+}

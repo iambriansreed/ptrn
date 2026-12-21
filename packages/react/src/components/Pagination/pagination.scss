@@ -1,0 +1,31 @@
+[data-ptrn='pagination'] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--usa-spacing-05);
+    flex: 1;
+
+    [data-input-form] {
+        display: contents;
+
+        [data-ptrn='input'] {
+            max-width: var(--usa-spacing-6);
+            margin-right: var(--usa-spacing-05);
+
+            input {
+                text-align: center;
+            }
+        }
+
+        span {
+            display: block;
+            white-space: nowrap;
+            font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        }
+    }
+
+    button[data-ptrn-owner='pagination'][data-ptrn='button'][data-size='small'] {
+        padding: 6px 0;
+    }
+}

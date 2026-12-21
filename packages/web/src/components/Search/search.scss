@@ -1,0 +1,72 @@
+@use '../../styles/reset';
+@use '../../styles/field';
+@use '../../styles/button';
+@use '../../styles/input-box';
+@use '../../styles/menu';
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+// The rules of the React search.scss.
+[data-ptrn='search'] {
+    display: flex;
+    width: 100%;
+    min-width: 100px;
+
+    [data-field] {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &:not([data-hide-submit]) {
+        align-items: flex-end;
+
+        [data-ptrn='input'] {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    // The primary Button of React, joined to the field as in USWDS.
+    [data-search-submit] {
+        flex-shrink: 0;
+        color: var(--usa-color-white);
+        background-color: var(--theme-color-primary-medium);
+        border-radius: 0 var(--theme-border-radius-md) var(--theme-border-radius-md) 0;
+
+        &[data-size='small'] {
+            padding: 0;
+        }
+
+        &:hover:not([disabled]) {
+            background:
+                linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+                linear-gradient(var(--theme-color-primary-medium), var(--theme-color-primary-medium));
+        }
+
+        &:active:not([disabled]) {
+            background:
+                linear-gradient(var(--usa-color-black-transparent-20), var(--usa-color-black-transparent-20)),
+                linear-gradient(var(--theme-color-primary-medium), var(--theme-color-primary-medium));
+        }
+
+        &:focus-visible {
+            outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+            isolation: isolate;
+        }
+
+        &[disabled] {
+            color: var(--theme-color-disabled-dark);
+            background: var(--usa-color-black-transparent-10);
+            cursor: not-allowed;
+        }
+    }
+
+    // The results list is anchored to the Input box.
+    [data-ptrn='input'] {
+        anchor-name: --ptrn-field;
+    }
+}

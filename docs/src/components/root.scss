@@ -1,0 +1,1745 @@
+// The ptrn wordmark: the name in lowercase, extra bold and tightly set. The navigation bar uses it.
+@mixin wordmark($size, $weight: 800) {
+    font: $weight $size / 1 var(--usa-font-family-heading);
+    letter-spacing: -0.045em;
+}
+
+// The name ptrn in running text (`<Ptrn />`, and `Markup` in markdown): the wordmark in the text's own color, with no
+// chip or padding, so it sits on the baseline and never changes the line height, from body text to the home page's
+// display serif. Bold rather than the logo's extra bold, which looks pasted on beside a light serif.
+[data-ptrn-wordmark] {
+    @include wordmark(1em, 700);
+
+    // Looser than the logo's -0.045em: at text size the logo's tight set closes up the letters.
+    letter-spacing: -0.03em;
+}
+
+// Surfaces the docs paint themselves. Examples sit on the page background so components are scanned and screenshot in
+// the context they ship into; secondary surfaces (code, quotes, backdrops, the header) use base-lightest, one step toward
+// ink from the page. The derived dark theme mirrors the base ladder, so the same token is the dark surface there.
+
+[data-uswds-theme] {
+    color-scheme: light;
+}
+
+[data-uswds-theme$='-dark'] {
+    color-scheme: dark;
+}
+
+// Spacing for headings outside prose. :where keeps it below prose.css, whose spacing wins inside data-prose.
+:where(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: calc(var(--usa-spacing-8));
+    margin-bottom: 0.25em;
+
+    // Type names such as Pick<CheckboxOptionProps, 'label'> have no break points of their own. `anywhere` also lets a
+    // heading inside a flex row shrink, which `break-word` does not; either only breaks a word that cannot fit.
+    overflow-wrap: anywhere;
+
+    &:not(:first-child) {
+        margin-top: 1.15em;
+    }
+}
+
+// Headings outside prose (page titles, component page sections) use the same U.S. Web Design System prose scale as
+// prose.css.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--usa-font-family-heading);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--component-prose-h1-font-size);
+}
+
+h2 {
+    font-size: var(--component-prose-h2-font-size);
+}
+
+h3 {
+    font-size: var(--component-prose-h3-font-size);
+}
+
+h4 {
+    font-size: var(--component-prose-h4-font-size);
+}
+
+h5 {
+    font-size: var(--component-prose-h5-font-size);
+}
+
+h6 {
+    font-size: var(--component-prose-h6-font-size);
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+p {
+    font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
+    margin-bottom: 1rem;
+    max-width: 90ch;
+}
+
+// Docs text, not the demos inside it (a Prose demo is data-ptrn as well as data-prose, and keeps its own look): headings break into lines of even length, and paragraphs keep to prose.css's
+// reading measure and avoid a last line of one word.
+:is([data-page][data-flow], [data-page] [data-flow], [data-page] [data-prose]:where(:not([data-ptrn]))) {
+    > :where(h1, h2, h3, h4, h5, h6) {
+        text-wrap: balance;
+    }
+
+    > :where(p) {
+        max-width: 68ex;
+        text-wrap: pretty;
+    }
+}
+
+// Vertical rhythm for docs content. In a data-flow container each block sits one step below the one before it. A
+// heading has more space above it than below, so it reads with what it introduces, and a new section (a heading, or a
+// section that opens with one) takes the largest step. prose.css spaces the inside of each prose block the same way.
+// The child selectors sit in :where() so every rule here has the same weight and the last one that matches wins.
+:is([data-page][data-flow], [data-page] [data-flow]) {
+    > :where(*) {
+        margin-block: 0;
+    }
+
+    > :where(* + *) {
+        margin-top: var(--docs-space-block);
+    }
+
+    > :where(* + :is(h4, h5, h6, [data-flow]:has(> :is(h4, h5, h6):first-child))) {
+        margin-top: var(--docs-space-subsection);
+    }
+
+    > :where(* + :is(h2, h3, [data-heading-row], [data-flow]:has(> :is(h2, h3):first-child))) {
+        margin-top: var(--docs-space-section);
+    }
+
+    > :where(:is(h1, h2, h3, h4, h5, h6, [data-heading-row]) + *) {
+        margin-top: var(--docs-space-heading);
+    }
+}
+
+// A heading with controls beside it (the Demo switch, the Props preset menu), on one line while there is room.
+[data-heading-row] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--usa-spacing-1);
+
+    > :is(h2, h3, h4) {
+        margin: 0;
+    }
+}
+
+#root {
+    display: contents;
+
+    /* This makes the flash of unstyled content less noticeable */
+    & > * {
+        transition: opacity 0.5s ease-in-out;
+        opacity: 0;
+    }
+
+    &.loaded > * {
+        opacity: 1;
+    }
+}
+
+:root {
+    --docs-surface: var(--theme-color-base-lightest);
+
+    // The visual baselines screenshot each demo box at the width this leaves the page column; keep it at 260px.
+    --left-nav-width: 260px;
+    --nav-contents-width: 200px;
+    --navbar-height: var(--usa-spacing-8);
+    --docs-hairline: var(--theme-color-base-lighter);
+    --docs-muted: var(--theme-color-base-dark);
+
+    // The vertical rhythm steps (data-flow, above). Each step is clearly larger than the one before it (16, 24, 40,
+    // 80), so a reader sees which blocks belong together by the space alone: a heading sits close to what it
+    // introduces and a new section opens with the widest gap on the page.
+    --docs-space-heading: var(--usa-spacing-2);
+    --docs-space-block: var(--usa-spacing-3);
+    --docs-space-subsection: var(--usa-spacing-5);
+    --docs-space-section: var(--usa-spacing-10);
+}
+
+[data-main] {
+    // 100%, not 100vw: the viewport width includes a desktop scrollbar and made every page scroll sideways.
+    width: 100%;
+    height: fit-content;
+    margin: 0;
+
+    // The space for the fixed top bar is padding, not margin: a top margin passed through to the body and made even a
+    // short page scroll by that much.
+    padding: calc(var(--navbar-height) + var(--usa-spacing-8)) 0 0;
+
+    // At least the height of the window, as a column, so on a short page the footer's top margin ([data-footer])
+    // takes up the slack and the footer sits at the bottom of the window.
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+[data-navigation] + [data-main] {
+    padding-left: calc(var(--left-nav-width));
+}
+
+// Below desktop Nav.tsx moves the side navigation into a dialog, but only once React reads the window width. The
+// prerendered page and the first paint still carry the desktop side navigation, which pushed the page 260px right and
+// made a phone scroll sideways until hydration caught up. The CSS uses the same 1024px line as UIProvider's isDesktop,
+// so a phone never lays out with the side navigation at all.
+@media (width < 1024px) {
+    [data-navigation]:not([data-dialog-box] [data-navigation]) {
+        display: none;
+    }
+
+    [data-navigation] + [data-main] {
+        padding-left: 0;
+    }
+}
+
+[data-ptrn='fab'][data-placement][data-nav-button] {
+    top: calc(var(--navbar-height) + var(--usa-spacing-105));
+
+    // On a phone the top-right corner holds the page title's tags, so the contents button moves to the thumb.
+    @media (width < 640px) {
+        top: auto;
+        bottom: var(--usa-spacing-2);
+    }
+}
+
+[data-nav-contents] {
+    padding: var(--usa-spacing-105);
+    z-index: var(--z-index-fab);
+    margin-top: calc(var(--usa-spacing-5) * -1);
+    background-color: none;
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+        margin-top: var(--usa-spacing-105);
+
+        a {
+            &[data-level='1'] {
+                padding-left: var(--usa-spacing-1);
+                font-weight: normal;
+            }
+
+            &[data-level='2'] {
+                padding-left: calc(var(--usa-spacing-1) * 2);
+                font-weight: normal;
+            }
+
+            &[data-level='3'] {
+                padding-left: calc(var(--usa-spacing-1) * 3);
+                font-weight: normal;
+            }
+
+            &[data-level='4'] {
+                padding-left: calc(var(--usa-spacing-1) * 4);
+                font-weight: normal;
+            }
+        }
+    }
+}
+
+[data-page] {
+    // The full width up to the maximum, as a block would be. In the [data-main] column, auto side margins would
+    // otherwise shrink a short page to its content.
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 calc(var(--usa-spacing-10) + var(--usa-spacing-2)) calc(var(--usa-spacing-10) + var(--usa-spacing-2));
+}
+
+// Below desktop the side navigation moves into a dialog (Nav.tsx), so pages take the full width with smaller gutters.
+@media (width < 1024px) {
+    [data-page] {
+        padding: 0 var(--usa-spacing-4) var(--usa-spacing-8);
+    }
+}
+
+@media (width < 640px) {
+    [data-page] {
+        padding: 0 var(--usa-spacing-2) var(--usa-spacing-6);
+    }
+
+    h1 {
+        font-size: var(--usa-font-size-sans-11);
+        line-height: 36px;
+    }
+
+    h2 {
+        font-size: var(--usa-font-size-sans-10);
+        line-height: 32px;
+    }
+
+    h3 {
+        font-size: var(--usa-font-size-sans-9);
+        line-height: 28px;
+    }
+
+    // Demos keep their layout and scroll inside their own box rather than pushing the page sideways.
+    section[data-variants] [data-option-render] {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+// Long identifiers in prose break instead of widening the page; code blocks scroll inside themselves.
+:is(p, li, td, dd) > code {
+    overflow-wrap: anywhere;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+// A theme's paint chip: primary, secondary and the two accents, in four bands. The chip sets data-uswds-theme, so that
+// theme's tokens apply inside it (see loadSwatchStyles in utils/themes.ts). The theme menu in the header uses this size;
+// the theme list on the home page (welcome.scss) makes the chips wider and taller.
+[data-swatch] {
+    flex: none;
+    width: var(--usa-spacing-4);
+    height: var(--usa-spacing-205);
+    border-radius: var(--theme-border-radius-sm);
+    background: linear-gradient(
+        90deg,
+        var(--theme-color-primary-medium) 0 40%,
+        var(--theme-color-secondary-medium) 40% 65%,
+        var(--theme-color-accent-cool-medium) 65% 85%,
+        var(--theme-color-accent-warm-medium) 85%
+    );
+    box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
+}
+
+[data-show-touch-targets] {
+    [data-touch-target] {
+        border: 3px dashed var(--usa-color-magenta-40v);
+        display: block;
+        opacity: 1 !important;
+        z-index: 2 !important;
+    }
+}
+
+// The "Passed WCAG 2.1 AA" tag is a button that opens the test results; it keeps the tag's look and the site's focus ring.
+[data-accessibility-tested] {
+    padding: 0;
+    border: none;
+    border-radius: var(--theme-border-radius-sm);
+    background: none;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover [data-ptrn='tag'] {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+        outline-offset: var(--usa-spacing-2px);
+    }
+}
+
+// The dialog renders outside the page, so the page's vertical rhythm does not reach it: each block sits one step below
+// the last, a heading two steps, and a table close under its heading.
+[data-accessibility-evidence] {
+    > * {
+        margin: 0;
+    }
+
+    > * + * {
+        margin-top: var(--usa-spacing-2);
+    }
+
+    > h4 {
+        margin-top: var(--usa-spacing-4);
+    }
+
+    > h4 + * {
+        margin-top: var(--usa-spacing-1);
+    }
+
+    [data-nowrap] {
+        white-space: nowrap;
+    }
+}
+
+[data-dotted-background] {
+    background-size: var(--usa-spacing-1) var(--usa-spacing-1);
+    background-image: radial-gradient(circle at center, var(--usa-color-black-transparent-30) 1px, transparent 1px);
+    background-repeat: repeat;
+    background-color: var(--theme-page-background-color);
+}
+
+[data-code-editor] {
+    width: 100%;
+
+    [data-preview] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        border-bottom: solid 1px var(--theme-color-base-lighter);
+        padding: var(--usa-spacing-2);
+        position: relative; // for absolute children
+        background-color: var(--theme-body-background-color);
+    }
+
+    [data-error] {
+        color: var(--usa-color-white);
+        background-color: var(--theme-color-error-medium);
+        margin: 0;
+        padding: var(--usa-spacing-105);
+        opacity: 0.9;
+    }
+
+    [data-editor] {
+        height: 100%;
+        width: 100%;
+        font-family: monospace;
+        padding: 0;
+        border: none;
+        font-size: inherit;
+        min-height: calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05));
+        border-bottom: solid 1px var(--theme-color-base-lighter);
+
+        span:hover {
+            background-color: var(--docs-surface);
+        }
+    }
+
+    [data-code-options] {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 0;
+        padding: var(--usa-spacing-05);
+        justify-content: flex-end;
+
+        [data-variant='secondary'] {
+            margin-right: var(--usa-spacing-1);
+        }
+    }
+}
+
+[data-example-code] {
+    border: solid 1px var(--theme-color-base-lighter);
+    border-top-left-radius: var(--theme-border-radius-sm);
+    border-top-right-radius: var(--theme-border-radius-sm);
+    position: relative;
+    background-color: var(--theme-body-background-color);
+
+    [data-ptrn='tab-group'] {
+        background: var(--theme-body-background-color);
+        border-top-left-radius: var(--theme-border-radius-sm);
+        border-top-right-radius: var(--theme-border-radius-sm);
+    }
+
+    [data-example-render] {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        padding: var(--usa-spacing-2);
+
+        @media (width < 640px) {
+            padding: var(--usa-spacing-1);
+        }
+    }
+
+    > section:not([data-active-tab]) {
+        position: absolute;
+        opacity: 0;
+        left: -9999px;
+    }
+
+    [data-example] {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: var(--theme-border-radius-md);
+        min-height: calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05));
+        position: relative;
+    }
+
+    [data-code] {
+        border-radius: var(--theme-border-radius-md);
+        border-top: solid 1px var(--theme-color-base-lighter);
+        min-height: calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05));
+
+        [data-syntax] {
+            margin: 0;
+
+            code {
+                min-height: calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05));
+            }
+        }
+    }
+
+    // The action and error log sits along the bottom of whichever tab is open.
+    :is([data-example], [data-code]):has(~ [data-actions-errors]) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    [data-actions-errors] {
+        pointer-events: none;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        max-height: 100%;
+        width: 100%;
+        overflow: hidden;
+        z-index: var(--z-index-footer);
+        padding: var(--usa-spacing-1);
+        display: flex;
+        flex-direction: column-reverse;
+        gap: var(--usa-spacing-05);
+
+        [data-ptrn='inline-alert'] {
+            justify-content: unset;
+            width: fit-content;
+            padding: var(--usa-spacing-1);
+            transition: opacity 1s;
+            opacity: 1;
+        }
+
+        [data-informational] {
+            display: flex;
+            flex-direction: column-reverse;
+
+            [data-variant='informational'] {
+                width: fit-content;
+                justify-content: unset;
+                position: relative;
+                opacity: 0.25;
+                padding: var(--usa-spacing-1) var(--usa-spacing-2);
+            }
+
+            // actually last shown - column-reverse
+            [data-variant='informational']:first-child {
+                position: relative;
+                animation: slide-in 0.5s ease-in-out forwards;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: var(--theme-page-background-color);
+                    opacity: 0.85;
+                    z-index: 1;
+                }
+
+                & > * {
+                    position: relative;
+                    z-index: 2;
+                }
+
+                @keyframes slide-in {
+                    0% {
+                        opacity: 0;
+                        right: 50%;
+                    }
+
+                    70% {
+                        opacity: 0.15;
+                    }
+
+                    100% {
+                        right: 0;
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+
+    [data-errors] {
+        opacity: 0.7;
+        padding: 0.5rem 1rem;
+        background-color: var(--theme-color-error-medium);
+        border-radius: var(--theme-border-radius-md);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top: 0;
+        color: var(--usa-color-white);
+        font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        font-family: monospace;
+        width: 100%;
+    }
+
+    [data-actions] {
+        width: 100%;
+    }
+
+    [data-usage] {
+        p {
+            padding: var(--usa-spacing-1) var(--usa-spacing-1) 0 var(--usa-spacing-1);
+            width: 100%;
+        }
+
+        [data-syntax] {
+            margin: 0;
+        }
+
+        // ok
+    }
+}
+
+[data-type-props] {
+    [data-cell='controls'] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+        padding-bottom: var(--usa-spacing-2);
+        position: relative;
+
+        label:empty {
+            display: none;
+        }
+    }
+}
+
+// A type's value tags, in the React props table and the Web Component attribute tables.
+:is([data-type-props], [data-wc-api]) [data-type-options] {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.5rem;
+    max-width: 300px;
+}
+
+// On a phone the prop and attribute tables give the description its own full-width line under the name and default,
+// so the description isn't squeezed into a narrow middle column. Every row fills its grid rows, so dense placement
+// pulls each default up beside its name. The description and controls headers go, since their cells now span.
+@media (width < 640px) {
+    :is([data-type-props], [data-wc-api] [data-ptrn='table']) table {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-auto-flow: row dense;
+
+        &:not(:has([data-cell='default'])) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        thead th:is(:nth-child(2), :nth-child(4)) {
+            display: none;
+        }
+
+        td:is([data-cell^='description'], [data-cell='controls']) {
+            grid-column: 1 / -1;
+            border-left: var(--border);
+            padding-top: 0;
+        }
+
+        // One row reads as one block: no rule between the name and its description, or the description and its
+        // controls.
+        td:is([data-cell='name'], [data-cell='default']),
+        td[data-cell^='description']:has(~ [data-cell='controls']) {
+            border-bottom: 0;
+        }
+
+        // The name and default share a line, so no rule runs between them either.
+        td[data-cell='name']:has(~ [data-cell='default']),
+        &:has([data-cell='default']) thead th:first-child {
+            border-right: 0;
+        }
+    }
+}
+
+[data-example-presets] {
+    width: 80%;
+    margin: var(--usa-spacing-05) auto 0 auto;
+}
+
+section[data-variants] {
+    [data-ptrn='card'] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-5);
+        padding: var(--usa-spacing-2);
+        margin-bottom: var(--usa-spacing-3);
+
+        [data-option-container] {
+            display: flex;
+            flex-direction: column;
+            gap: var(--usa-spacing-5);
+
+            &:has([data-position]) {
+                position: relative;
+            }
+
+            [data-option-render] {
+                position: relative;
+            }
+        }
+    }
+}
+
+[data-nav-target] {
+    position: relative;
+
+    &:hover,
+    &:focus-within {
+        [data-nav-link] {
+            opacity: 1;
+        }
+    }
+
+    // Centered on the heading's (last) line of text, not on its box: a section heading has a hairline and padding above
+    // its text, so the box's middle sits above the words. The link inherits the heading's line height, so 0.5lh is half
+    // a line of it, measured up from the bottom of the text.
+    [data-nav-link] {
+        position: absolute;
+        bottom: 0.5lh;
+        right: calc(100% + var(--usa-spacing-1));
+        transform: translateY(50%);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        text-decoration: none;
+
+        // A 24px target (2.5.8) around the 20px icon.
+        display: grid;
+        place-items: center;
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+
+        &:focus,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        svg {
+            width: var(--usa-spacing-205);
+            height: var(--usa-spacing-205);
+            fill: var(--theme-color-base-dark);
+        }
+    }
+}
+
+[data-search-modal] {
+    [data-dialog-box] {
+        padding: var(--usa-spacing-105);
+    }
+}
+
+[data-syntax] {
+    position: relative;
+    margin-bottom: var(--usa-spacing-3);
+
+    .hljs-doctag,
+    .hljs-keyword,
+    .hljs-meta .hljs-keyword,
+    .hljs-template-tag,
+    .hljs-template-variable,
+    .hljs-type,
+    /* stylelint-disable-next-line selector-class-pattern */
+    .hljs-variable.language_ {
+        color: var(--theme-color-error-dark);
+    }
+
+    .hljs-name,
+    .hljs-quote,
+    .hljs-selector-tag,
+    .hljs-selector-pseudo {
+        color: var(--theme-color-success-darker);
+    }
+
+    /* stylelint-disable-next-line selector-class-pattern */
+    .hljs-built_in,
+    .hljs-symbol {
+        color: var(--theme-color-accent-warm-darker);
+    }
+
+    .hljs-comment,
+    .hljs-code,
+    .hljs-formula {
+        color: var(--theme-color-base-dark);
+    }
+
+    pre code.hljs {
+        background-color: var(--docs-surface) !important;
+        font-size: 14px;
+    }
+
+    [data-copy-code] {
+        opacity: 0;
+    }
+
+    &:hover [data-copy-code] {
+        opacity: 0.7;
+    }
+}
+
+[data-navbar] {
+    display: flex;
+    justify-content: space-between;
+    place-items: center center;
+    padding: 0 var(--usa-spacing-3);
+    border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
+    height: var(--navbar-height);
+    position: fixed;
+    width: 100%;
+    z-index: var(--z-index-navbar);
+    backdrop-filter: blur(8px);
+    top: 0;
+
+    [data-backdrop] {
+        position: absolute;
+        inset: 0;
+        background: var(--theme-body-background-color);
+        opacity: 0.9;
+        z-index: -1;
+    }
+
+    // The menu button and the wordmark are set as a pair. The menu glyph is drawn as tall as the wordmark's x-height,
+    // and the x-height is lifted onto the bar's middle, so the top of the "p" lines up with the glyph's top bar and its
+    // baseline with the bottom bar. The descender hangs below, as it does in a line of text. The space from the glyph
+    // to the "p" matches the space from the "n" to the build label's rule.
+    // --brand-icon: the menu icon's size; its bars fill 3/4 of it across and 1/2 down (Menu.svg).
+    // --brand-gap: the white space on each side of the wordmark, ink to ink.
+    // --brand-bearing: the wordmark's own space before the "p", about 0.047em.
+    // --brand-lift: how far the wordmark moves up to put its x-height on the bar's middle.
+    [data-header] {
+        --brand-icon: 34px;
+        --brand-gap: var(--usa-spacing-2);
+        --brand-bearing: 1.5px;
+        --brand-lift: 3px;
+
+        margin-right: var(--usa-spacing-105);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        min-width: 0;
+    }
+
+    // The name, the menu button and the controls on the right keep their size; only the build label gives way.
+    [data-menu-button],
+    [data-identity],
+    [data-navbar-right] {
+        flex-shrink: 0;
+    }
+
+    [data-menu-button] {
+        // The button stays 48px for the pointer; only the glyph grows. The margin takes back what the button's own
+        // space around the glyph would add to the gap.
+        margin-right: calc(var(--brand-gap) - (48px - var(--brand-icon) * 0.75) / 2 - var(--brand-bearing));
+
+        // Past the Button's own icon size for its large size.
+        &[data-size] [data-button-icon] svg {
+            width: var(--brand-icon);
+            height: var(--brand-icon);
+        }
+    }
+
+    > * {
+        margin: 0;
+    }
+
+    // The site name. The footer says which version the site documents.
+    [data-identity] {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-105);
+        min-width: 0;
+    }
+
+    [data-brand] {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        font: 400 var(--usa-font-size-sans-7) / 28px var(--usa-font-family-body);
+        color: var(--theme-body-text-color);
+        white-space: nowrap;
+
+        // The largest thing in the bar.
+        [data-name] {
+            @include wordmark(var(--usa-font-size-sans-12));
+
+            position: relative;
+            top: calc(-1 * var(--brand-lift));
+        }
+    }
+
+    // The build label (a local or preview build's branch), after a rule. A branch name can be long, so it gives way.
+    [data-build] {
+        margin-left: var(--brand-gap);
+        padding-left: var(--usa-spacing-105);
+        border-left: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
+        font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+        color: var(--theme-body-text-color);
+        white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // On phones the search button keeps its icon and its accessible name, not its text.
+    @media (width < 640px) {
+        padding: 0 var(--usa-spacing-1);
+
+        // The phone wordmark's x-height is about the 24px glyph's height already, so the glyph keeps its size. The gap
+        // stays 16px: the 48px button already leaves 15px beside its glyph, and a smaller gap would push the button
+        // into the name.
+        [data-header] {
+            --brand-icon: 24px;
+            --brand-bearing: 1px;
+            --brand-lift: 2.5px;
+
+            margin-right: var(--usa-spacing-05);
+        }
+
+        [data-brand] [data-name] {
+            font-size: var(--usa-font-size-sans-10);
+            line-height: 24px;
+        }
+
+        [data-search-text] {
+            display: none;
+        }
+
+        // A phone has no room for the build label beside the name and the buttons.
+        [data-build] {
+            display: none;
+        }
+    }
+
+    [data-navbar-right] {
+        display: flex;
+        gap: var(--usa-spacing-105);
+        align-items: center;
+        justify-content: flex-end;
+
+        // The theme menu, the dark mode button and search read as one set: each sits on the bar with no fill of its
+        // own, as a secondary button does, and takes the text color.
+        [data-ptrn='button'] {
+            color: var(--theme-body-text-color);
+        }
+
+        // The theme menu: the closed control shows only the current theme's swatch, and the names are in the menu.
+        // The control still reads as "Theme" and the theme's name (its aria-label), so hiding the text loses nothing.
+        // A Select fills with the page color, a darker box on the bar's surface, so it takes the buttons' clear fill
+        // and hover shades.
+        // A phone header has no room for it next to the name and version, so there only the dark mode button shows.
+        [data-theme-menu] {
+            --select-background: transparent;
+
+            width: auto;
+
+            // The chevron's icon box has blank room on each side of the glyph, so half the usual end padding leaves
+            // the same space from the swatch to the glyph and from the glyph to the edge as before the swatch.
+            padding-inline-end: calc(var(--select-padding) / 2);
+
+            // Only the swatch shows, so the item drops its own padding and the control's padding alone spaces it.
+            [data-ptrn='list-item'] {
+                width: auto;
+                padding: 0;
+            }
+
+            [data-item-label] {
+                display: none;
+            }
+
+            &:hover {
+                --select-background: var(--usa-color-black-transparent-10);
+            }
+
+            &:active {
+                --select-background: var(--usa-color-black-transparent-20);
+            }
+
+            @media (width < 640px) {
+                display: none;
+            }
+        }
+
+        // The theme menu's list: the themes as paint chips in rows of two, each with its name under it, like the
+        // theme list on the home page. Two across keeps the menu narrow enough to stay clear of the page's contents
+        // button, which sits above the header. The list stays one list in reading order, so the arrow keys still step
+        // through it one theme at a time. The chip for the theme in use gets a ring, so the pick reads from the color
+        // as well as the weight.
+        [data-theme-menu] + [data-ptrn-utility='menu'] {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--usa-spacing-05);
+            padding: var(--usa-spacing-1);
+
+            [data-ptrn='list-item'] {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--usa-spacing-1);
+                height: auto;
+                min-height: 0;
+            }
+
+            // In a row the chip and label each take the row's full height; stacked, each keeps its own.
+            [data-leading],
+            [data-item-label] {
+                flex: none;
+                width: 100%;
+                min-height: 0;
+            }
+
+            [data-swatch] {
+                width: 100%;
+                height: var(--usa-spacing-5);
+            }
+
+            // The ring takes the page's text color, resolved here on the option: inside the chip the theme's own
+            // tokens apply, and a light theme's text color would vanish on a dark page.
+            [aria-selected='true'] {
+                --chip-ring: var(--theme-body-text-color);
+
+                [data-swatch] {
+                    outline: var(--usa-spacing-2px) solid var(--chip-ring);
+                    outline-offset: var(--usa-spacing-2px);
+                }
+
+                [data-text] {
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    [data-search-button] {
+        display: flex;
+        gap: var(--usa-spacing-05);
+        align-items: center;
+        padding: 0 var(--usa-spacing-105);
+        font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
+        box-shadow: none;
+
+        svg {
+            width: var(--usa-spacing-205);
+            height: var(--usa-spacing-205);
+        }
+
+        [data-txt] {
+            color: var(--theme-color-base-dark);
+            margin-left: var(--usa-spacing-105);
+        }
+    }
+}
+
+[data-navigation] {
+    background-color: var(--theme-body-background-color);
+    height: calc(100vh - var(--navbar-height));
+    width: var(--left-nav-width);
+    position: fixed;
+    flex: 0 0 var(--left-nav-width);
+    margin: var(--navbar-height) 0 0;
+    padding: var(--usa-spacing-4) 0 0;
+    border-right: var(--usa-spacing-1px) solid var(--docs-hairline);
+    overflow: hidden scroll;
+    top: 0;
+
+    [data-nav-sections] {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--theme-body-background-color);
+        gap: 0;
+
+        // Space, not a rule, separates the sections: a label in the monospaced label voice the home page uses, with
+        // the section's links close under it.
+        [data-header] {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 0 var(--usa-spacing-3);
+            margin: var(--usa-spacing-5) 0 var(--usa-spacing-1);
+            font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--docs-muted);
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--usa-spacing-05) * 0.5);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a[data-link] {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: var(--usa-spacing-4);
+            position: relative;
+            margin: 0;
+            text-decoration: none;
+            font: 400 var(--usa-font-size-sans-4) / 20px var(--usa-font-family-ui);
+            color: var(--theme-body-text-color);
+            padding: 0 var(--usa-spacing-3);
+
+            &:hover {
+                color: var(--theme-color-primary-dark);
+            }
+
+            // The current page. primary-dark holds 4.5:1 on the page in the light themes and the dark ones, where
+            // primary-medium fell to 2.5:1. Weight and the bar mark it too, so color is not the only sign (1.4.1).
+            &[data-selected] {
+                color: var(--theme-color-primary-dark);
+                font-weight: 700;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: var(--usa-spacing-05);
+                    height: 100%;
+                    background-color: var(--theme-color-primary-dark);
+                    border-top-right-radius: var(--theme-border-radius-md);
+                    border-bottom-right-radius: var(--theme-border-radius-md);
+                }
+            }
+        }
+    }
+
+    > [data-button] {
+        margin-bottom: 3rem;
+    }
+
+    [data-dialog-root] & {
+        width: 100%;
+        position: relative;
+    }
+}
+
+[data-dialog-box] {
+    overflow: hidden;
+
+    [data-navigation] {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: var(--usa-spacing-2) 0;
+    }
+}
+
+[data-links-grid] {
+    width: 100%;
+    display: grid;
+
+    // Seven states side by side; on a narrow screen the grid scrolls inside itself instead of widening the page.
+    grid-template-columns: repeat(7, minmax(max-content, 1fr));
+    overflow-x: auto;
+    margin: var(--usa-spacing-2) 0;
+
+    & > span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    & > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--usa-spacing-205) 0;
+
+        &[data-kind='subtle-inverse'] {
+            background: var(--theme-color-base-darkest);
+        }
+    }
+}
+
+body[data-ptrn-code-demo] {
+    background-color: var(--theme-color-base-lighter) !important;
+
+    ul {
+        padding: 0;
+        margin: 0;
+        margin-bottom: 1.5rem;
+        list-style: none;
+
+        li {
+            list-style: disc;
+            margin: 0;
+            margin-left: 1.5rem;
+            padding: 0;
+        }
+    }
+
+    blockquote {
+        background-color: var(--docs-surface);
+        padding: 0.75rem 1.5rem;
+        margin: 1.5rem 0;
+        border-left: 6px solid var(--theme-color-primary-medium);
+        position: relative;
+        font-style: italic;
+        color: var(--theme-body-text-color);
+
+        &::before {
+            content: '“';
+            font-size: 4rem;
+            line-height: 1;
+            position: absolute;
+            left: 0.25rem;
+            top: -0.5rem;
+            color: var(--theme-color-primary-medium);
+            font-family: serif;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+[data-framework-tabs] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--usa-spacing-2);
+    margin-bottom: var(--usa-spacing-2);
+    position: relative;
+
+    // The note explains the disabled Web Component tab, so it sits at the end of the tab row beside that tab rather than
+    // on a line of its own under the React tab. On a phone there is no room, so it wraps under the row.
+    [data-muted] {
+        color: var(--theme-color-base-dark);
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+
+        @media (width < 640px) {
+            position: static;
+        }
+    }
+}
+
+// The Web Component reference: one section per element, spaced by data-flow.
+[data-wc-api] h4 code {
+    font-size: inherit;
+}
+
+// Typography examples read like a page: full width and left aligned, not centered like a component demo.
+[data-typography-example] {
+    align-self: stretch;
+}
+
+// The home page hero, its title and the sections under it are styled in home/home.scss.
+
+// The home page install box (InstallCommand.tsx): the package picker over one npm command and its copy button.
+[data-install] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--usa-spacing-2);
+    width: 100%;
+    max-width: 34rem;
+}
+
+[data-install-command] {
+    display: flex;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    width: 100%;
+    padding: var(--usa-spacing-05) var(--usa-spacing-05) var(--usa-spacing-05) var(--usa-spacing-2);
+    border: 1px solid var(--theme-color-base-lighter);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-color-base-lightest);
+
+    // On a narrow phone the command wraps at its spaces rather than widening the page or hiding behind a scroll.
+    code {
+        flex: 1;
+        min-width: 0;
+        font: 400 var(--usa-font-size-mono-4) / 1.5 var(--usa-font-family-mono);
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+}
+
+// The site footer (Footer.tsx), lined up with the page column above it: the wordmark set large in the left margin, the
+// link columns beside it, and the license text in small type under both, after a rule.
+[data-footer] {
+    // The top margin pushes the footer to the bottom of a short page ([data-main]). It runs the full width of the main
+    // area, past the page's measure.
+    width: 100%;
+    margin: auto auto 0;
+    padding: var(--usa-spacing-8) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-8);
+    border-top: var(--usa-spacing-2px) solid var(--theme-body-text-color);
+    color: var(--docs-muted);
+    font: 400 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--usa-spacing-6) var(--usa-spacing-5);
+
+    // The USWDS footer pattern's return link, on its own line above the wordmark and the columns.
+    [data-footer-return] {
+        grid-column: 1 / -1;
+        margin: 0;
+        font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--theme-body-text-color);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+    }
+
+    [data-footer-mark] {
+        @include wordmark(var(--usa-font-size-sans-17));
+
+        margin: 0;
+        color: var(--theme-body-text-color);
+    }
+
+    // Two equal columns sharing the row's full width, each left aligned.
+    [data-footer-columns] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--usa-spacing-4) var(--usa-spacing-10);
+
+        @media (width < 640px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    [data-footer-title] {
+        margin: 0 0 var(--usa-spacing-2);
+        font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--docs-muted);
+    }
+
+    // The links are 44px rows (the accessibility pass, below), so the rows need no gap to keep targets apart.
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // The legal text, one short paragraph a point, with the documented packages in a column on the right.
+    [data-footer-legal] {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 80ch) auto;
+        justify-content: space-between;
+        align-items: start;
+        gap: var(--usa-spacing-3) var(--usa-spacing-6);
+        padding-top: var(--usa-spacing-3);
+        border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+        font-size: var(--usa-font-size-sans-3);
+
+        p {
+            margin: 0;
+        }
+
+        @media (width < 640px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    [data-footer-about] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+    }
+
+    // Stacked under the legal text on a phone, where it no longer fits beside it, and then left aligned with it.
+    [data-footer-packages] {
+        text-align: right;
+
+        @media (width < 640px) {
+            text-align: left;
+        }
+
+        li {
+            font: 400 var(--usa-font-size-mono-2) / 1.8 var(--usa-font-family-mono);
+            color: var(--theme-body-text-color);
+
+            span {
+                color: var(--docs-muted);
+            }
+        }
+    }
+
+    // Under the legal text, without the grid's row gap between them: the credit on the left, when the monorepo last
+    // changed on the right, stacked when they do not fit on one line.
+    [data-footer-credit] {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 var(--usa-spacing-4);
+        margin-top: calc(-1 * var(--usa-spacing-4));
+        font-size: var(--usa-font-size-sans-3);
+
+        p {
+            margin: 0;
+            font-size: inherit;
+        }
+    }
+
+    [data-footer-heart] {
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+        fill: var(--theme-color-error-medium);
+    }
+
+    @media (width < 1024px) {
+        padding: var(--usa-spacing-6) var(--usa-spacing-4) var(--usa-spacing-6);
+    }
+
+    @media (width < 640px) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--usa-spacing-5) var(--usa-spacing-2) var(--usa-spacing-5);
+
+        [data-footer-mark] {
+            font-size: var(--usa-font-size-sans-14);
+        }
+    }
+}
+
+// On the home page the footer takes the home page's gutters.
+[data-main]:has([data-home]) [data-footer] {
+    padding-inline: clamp(var(--usa-spacing-3), 6vw, calc(var(--usa-spacing-10) + var(--usa-spacing-2)));
+}
+
+// Page heads. A docs page opens with its title in the serif, light and large, the way the home page sets its titles,
+// and the sentence after it as a lede. The serif comes from the theme's tokens, so a theme that swaps it swaps it here.
+:is(
+    [data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child,
+    [data-component-header] > h1,
+    [data-page-title]
+) {
+    font-family: var(--usa-font-family-serif);
+    font-size: clamp(var(--usa-font-size-serif-14), 4.4vw, var(--usa-font-size-serif-16));
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+[data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child + p {
+    max-width: 52ch;
+    color: var(--docs-muted);
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.5;
+}
+
+// Sections open on a hairline with the title under it, so a long page reads as a run of chapters, not one column of
+// text. Prose spaces its own blocks (prose.css); this gives its sections the same wide step as the component pages.
+[data-page] [data-prose]:where(:not([data-ptrn])) > h2 {
+    margin-top: var(--docs-space-section);
+    padding-top: var(--usa-spacing-3);
+    border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+}
+
+[data-page] [data-prose]:where(:not([data-ptrn])) > h3 {
+    margin-top: var(--docs-space-subsection);
+}
+
+[data-component-page] article[data-flow] > :is(h3, [data-heading-row]) {
+    padding-top: var(--usa-spacing-3);
+    border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+}
+
+// The component title row: the title alone on its line, the source link and the status tags under it in a quiet row.
+// The title's own margin is in em, which put the demos below it on a fraction of a pixel and moved every visual
+// baseline. The space comes from the header instead, in whole pixels.
+[data-component-header] {
+    margin-bottom: var(--usa-spacing-5);
+
+    > h1 {
+        margin-bottom: 0;
+    }
+}
+
+// "On this page" on a component page (PageRail.tsx). Only on wide screens, where it takes the right side of the page:
+// the article narrows to the column beside it, so the text, the rules and the demos end where the rail begins and the
+// space to the right of a paragraph reads as a margin. Narrower screens keep the "On this page" button. The visual
+// baselines render at 1280px, below the breakpoint, so the rail never moves a demo there.
+[data-page-rail] {
+    display: none;
+}
+
+@media (width >= 1440px) {
+    [data-component-page]:has(> [data-page-rail]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--nav-contents-width);
+        column-gap: var(--usa-spacing-8);
+
+        > * {
+            grid-column: 1;
+        }
+
+        > [data-component-header] {
+            grid-column: 1 / -1;
+        }
+
+        > [data-page-rail] {
+            display: block;
+            grid-column: 2;
+            grid-row: 2 / span 2;
+            align-self: start;
+            position: sticky;
+            top: calc(var(--navbar-height) + var(--usa-spacing-4));
+            max-height: calc(100dvh - var(--navbar-height) - var(--usa-spacing-8));
+            overflow-y: auto;
+        }
+    }
+
+    // The rail is the same list, so the floating button would only repeat it.
+    [data-main]:has([data-page-rail]) [data-ptrn='fab'][data-nav-button] {
+        display: none;
+    }
+}
+
+// The same monospaced label voice as the home page's part numbers and the side navigation's group titles.
+[data-page-rail-title] {
+    font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--docs-muted);
+}
+
+[data-page] [data-page-rail] ol {
+    margin: var(--usa-spacing-2) 0 0;
+    padding: 0;
+    list-style: none;
+    border-left: var(--usa-spacing-1px) solid var(--docs-hairline);
+
+    a {
+        display: block;
+        margin-left: calc(var(--usa-spacing-1px) * -1);
+        padding: var(--usa-spacing-05) 0 var(--usa-spacing-05) var(--usa-spacing-2);
+        border-left: var(--usa-spacing-1px) solid transparent;
+        font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        color: var(--docs-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--theme-body-text-color);
+        }
+
+        &[aria-current] {
+            border-left-color: var(--theme-body-text-color);
+            color: var(--theme-body-text-color);
+        }
+    }
+}
+
+@media (width < 640px) {
+    :is([data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child, [data-component-header] > h1) {
+        font-size: var(--usa-font-size-serif-13);
+    }
+
+    [data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child + p {
+        font-size: var(--usa-font-size-sans-6);
+    }
+}
+
+// Accessibility pass (WCAG 2.2 AA and beyond).
+
+// Skip link (2.4.1): the first stop in the tab order, hidden until it has focus, then a clear button-sized target. It
+// sits above the fixed bar, and takes the text color as its fill and the page color as its text, a pair that inverts
+// with the theme and so reads in dark mode too (base-darkest is near white there).
+a[data-skip-link] {
+    position: fixed;
+    top: var(--usa-spacing-1);
+    left: var(--usa-spacing-1);
+    z-index: calc(var(--z-index-navbar, 100) + 1000);
+    padding: var(--usa-spacing-2) var(--usa-spacing-3);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-body-text-color);
+    color: var(--theme-body-background-color) !important; // beats the link color set by the link styles
+    font: 700 var(--usa-font-size-sans-5) / 1.2 var(--usa-font-family-body);
+    text-decoration: none;
+    transform: translateY(-200%);
+
+    &:focus {
+        transform: none;
+    }
+}
+
+// The main area takes focus from the skip link and after a page change (Nav.tsx). It is the whole page, so it shows no
+// ring of its own.
+[data-main]:focus {
+    outline: none;
+}
+
+// A heading that a link jumped to takes focus without a ring around the whole line; the mark below shows it.
+[data-main] :where(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
+    outline: none;
+}
+
+// A focus indicator that holds on any background (2.4.11, 2.4.13): a 3px ring in the theme's focus color with a 2px
+// ring of the page background inside it, so it reads on both a light surface and a dark one, and in every theme.
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
+    outline-offset: var(--usa-spacing-2px);
+    box-shadow: 0 0 0 var(--usa-spacing-05) var(--theme-body-background-color);
+}
+
+// Pointer targets (2.5.8, and 2.5.5 where there is room): the bar's controls and the footer's link lists are at least
+// 44px, the size iOS and Android ask for. The menu button in [data-header] is 48px already; the theme menu, the dark
+// mode button and search in [data-navbar-right] were 40px.
+// The links inside the footer's sentence stay inline: a 44px box there pushed the lines apart and stopped a long link
+// from wrapping, and links in a sentence are the exception 2.5.8 makes.
+[data-navbar] [data-navbar-right] :is(button, [role='button'], [role='combobox']) {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+[data-footer] ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+// Links in the footer's sentence are told from the text around them by an underline, not by weight alone (1.4.1).
+[data-footer] :is([data-footer-legal], [data-footer-credit]) a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+// The heading a link points at (2.4.7): it is marked, not just scrolled to. :target covers a plain anchor link, :focus
+// a link the router followed (Nav.tsx moves focus to the heading).
+:where(h1, h2, h3, h4, h5, h6):is(:target, [tabindex='-1']:focus) {
+    text-decoration: underline;
+    text-decoration-color: var(--theme-global-focus-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+}
+
+// Text size and spacing (1.4.12): nothing in the docs shell clips when a reader widens line height or letter spacing.
+[data-hero-lede],
+[data-uswds-facts] p {
+    line-height: 1.6;
+}
+
+// The side nav's rows grow with their text instead of clipping it at a fixed height (1.4.4, 1.4.12).
+[data-navigation] [data-nav-sections] :is(a[data-link], [data-header]) {
+    height: auto;
+    min-height: var(--usa-spacing-4);
+}
+
+// A code block that scrolls sideways is a tab stop (Syntax.tsx), so the keyboard can scroll it (2.1.1).
+pre[tabindex='0']:focus-visible {
+    outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
+    outline-offset: var(--usa-spacing-2px);
+}
+
+// Reduced motion (2.3.3): the docs shell's own fades and slides stop. Components follow the setting themselves.
+@media (prefers-reduced-motion: reduce) {
+    #root > *,
+    [data-nav-link],
+    [data-actions-errors] [data-ptrn='inline-alert'] {
+        transition: none;
+    }
+
+    [data-actions-errors] [data-informational] [data-variant='informational']:first-child {
+        animation: none;
+    }
+
+    // The "On this page" list's open fade lives in motion.scss, which stops it under the same setting.
+}
+
+// Increased contrast (1.4.6, 1.4.11): secondary text and hairlines go to full ink for people who ask for more contrast.
+@media (prefers-contrast: more) {
+    [data-uswds-facts] p,
+    [data-footer],
+    [data-framework-tabs] [data-muted],
+    [data-navigation] [data-nav-sections] [data-header],
+    [data-navbar] [data-search-button] [data-txt] {
+        color: var(--theme-body-text-color);
+    }
+
+    [data-install-command],
+    [data-footer] {
+        border-color: var(--theme-body-text-color);
+    }
+
+    // The bar is see-through over the page by default; solid, text never sits on scrolling content.
+    [data-navbar] {
+        backdrop-filter: none;
+
+        [data-backdrop] {
+            opacity: 1;
+        }
+    }
+}
+
+// Windows High Contrast and other forced colors: the system palette replaces ours, so the focus ring and the borders
+// that make a control findable are drawn in system colors rather than dropped with the background.
+@media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+    pre[tabindex='0']:focus-visible {
+        outline: 3px solid Highlight;
+        box-shadow: none;
+    }
+
+    [data-install-command],
+    a[data-skip-link] {
+        border: 1px solid CanvasText;
+    }
+
+    a[data-skip-link] {
+        background: Canvas;
+        color: CanvasText !important;
+    }
+
+    [data-nav-link] svg {
+        fill: LinkText;
+    }
+
+    // The bar's shadow and the current page's bar are fills, which forced colors drop: draw them as borders.
+    [data-navbar] {
+        border-bottom: 1px solid CanvasText;
+    }
+
+    [data-navigation] a[data-link][data-selected]::before {
+        forced-color-adjust: none;
+        background-color: Highlight;
+    }
+}

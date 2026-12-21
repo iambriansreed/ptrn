@@ -1,0 +1,39 @@
+# Generated or vendored files. Source files are formatted; run `npm run pretty`.
+node_modules
+dist
+package-lock.json
+*.tgz
+
+# Icon assets and the build output @ptrn/icons writes into its package root
+packages/icons/assets
+packages/icons/*.js
+packages/icons/*.d.ts
+packages/icons/*.svg
+packages/icons/meta
+packages/icons/SvgIcon
+packages/icons/src
+
+# Design tokens: the DTCG source the Figma plugin writes and the files @ptrn/styles builds from it
+packages/styles/tokens
+packages/styles/tokens.css
+packages/styles/tokens.js
+packages/styles/tokens.d.ts
+packages/styles/themes
+
+# Generated metadata and data
+docs/src/meta
+packages/react/types.json
+packages/mcp/data
+
+# Figma plugin build output
+figma-plugin/code.js
+figma-plugin/ui.js
+figma-plugin/ui.html
+
+# Playwright output
+test-results
+playwright-report
+blob-report
+
+# Planning documents keep their own formatting
+plans

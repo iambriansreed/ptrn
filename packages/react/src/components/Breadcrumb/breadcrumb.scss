@@ -1,0 +1,16 @@
+[data-ptrn='breadcrumb'] {
+    width: 100%;
+
+    ol {
+        display: flex;
+        align-items: center;
+        flex-flow: row wrap;
+        list-style: none;
+        gap: var(--usa-spacing-1);
+
+        li {
+            display: flex;
+            gap: var(--usa-spacing-1);
+        }
+    }
+}

@@ -1,0 +1,113 @@
+@use '../../styles/reset';
+@use '../../styles/internal-button';
+@use '../../styles/list-item';
+@use '../../styles/menu-surface' as menu;
+
+:host {
+    --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+
+    display: block;
+    width: 100%;
+}
+
+[data-ptrn='breadcrumb'] {
+    width: 100%;
+
+    ol {
+        display: flex;
+        align-items: center;
+        flex-flow: row wrap;
+        list-style: none;
+        gap: var(--usa-spacing-1);
+
+        li {
+            display: flex;
+            gap: var(--usa-spacing-1);
+        }
+    }
+
+    // The chevrons, at the React icon's default width.
+    li > svg {
+        width: var(--usa-spacing-3);
+    }
+}
+
+// React's small Link.
+[data-link] {
+    color: var(--component-link-color);
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--usa-spacing-05);
+    font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+
+    &:hover {
+        color: var(--component-link-hover-color);
+    }
+
+    &:active {
+        color: var(--component-link-color);
+        filter: brightness(80%);
+    }
+
+    &:visited {
+        color: var(--component-link-visited-color);
+    }
+
+    &[data-subtle] {
+        text-decoration: none;
+        color: var(--theme-body-text-color);
+
+        &:hover,
+        &:active {
+            text-decoration: underline;
+            color: var(--theme-color-ink);
+        }
+
+        &:visited {
+            color: var(--theme-body-text-color);
+        }
+    }
+
+    &[data-subtle-inverse] {
+        text-decoration: none;
+        color: var(--theme-color-ink-reverse);
+
+        &:hover {
+            text-decoration: underline;
+            color: var(--component-link-reverse-hover-color);
+        }
+
+        &:active {
+            text-decoration: underline;
+            color: var(--component-link-reverse-active-color);
+        }
+
+        &:visited {
+            color: var(--theme-color-ink-reverse);
+        }
+    }
+}
+
+// React's Txt labels-small.
+[data-current] {
+    overflow-wrap: break-word;
+    font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+}
+
+// React's small tertiary icon-only Button.
+[data-overflow] {
+    @include internal-button.button;
+}
+
+[role='menu'] {
+    @include menu.menu-popover;
+
+    // React asks for fit-content, but Menu's own width prop overrides it, so the menu is its 332px capped at 300px.
+    max-width: 300px;
+    min-width: 150px;
+
+    [data-list-item] {
+        @include list-item.list-item;
+    }
+}

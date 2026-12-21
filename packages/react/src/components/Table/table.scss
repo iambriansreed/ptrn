@@ -1,0 +1,271 @@
+/*
+ * The USWDS table (usa-table, striped): every cell bordered in ink, a gray header row, odd rows striped, the sorted
+ * column tinted. Colors come from the USWDS Design Kit's table tokens, so every theme restyles it.
+ */
+[data-ptrn='table'] {
+    /*! --template-columns: is set via inline style */
+
+    --white-background: var(--component-table-background-color);
+    --grey-background: var(--component-table-stripe-background-color);
+    --header-background: var(--component-table-header-background-color);
+    --border: var(--usa-spacing-1px) solid var(--component-table-border-color);
+    --icon-size: var(--usa-spacing-205);
+
+    display: block;
+    min-width: 100%;
+
+    // Never wider than its container, so a wide table scrolls inside itself even in a centered or flex layout.
+    max-width: 100%;
+    text-align: left;
+    color: var(--component-table-text-color);
+    font: 400 var(--theme-body-font-size) / 1.5 var(--usa-font-family-body);
+
+    /* [data-size='medium'] */
+    --min-height: var(--usa-spacing-5);
+    --padding-y: var(--usa-spacing-1);
+
+    &[data-size='x-large'] {
+        --min-height: var(--usa-spacing-7);
+        --padding-y: var(--usa-spacing-2);
+    }
+
+    &[data-size='large'] {
+        --min-height: var(--usa-spacing-6);
+        --padding-y: var(--usa-spacing-105);
+    }
+
+    &[data-size='small'] {
+        --min-height: var(--usa-spacing-4);
+        --padding-y: var(--usa-spacing-05);
+    }
+
+    // Only the table scrolls sideways. The footer is outside this element, at the width of the box, so on a narrow
+    // screen the paging controls stay in view however wide the table is.
+    [data-scroll-container] {
+        max-width: 100%;
+        overflow: auto hidden;
+    }
+
+    table {
+        display: grid;
+        grid-template-columns: var(--template-columns);
+        border-collapse: collapse;
+        min-width: 100%;
+
+        tr,
+        tbody,
+        thead {
+            display: contents;
+        }
+
+        // Above the grid, outside the borders, as USWDS places it.
+        caption {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: row;
+            justify-content: start;
+            align-items: center;
+            font: 700 var(--theme-body-font-size) / 1.5 var(--usa-font-family-body);
+            padding-bottom: var(--usa-spacing-105);
+            overflow: hidden;
+        }
+
+        // A grid does not collapse borders, so each cell draws its right and bottom edge, the header row its top
+        // edge and the first column its left edge.
+        th,
+        td {
+            border-right: var(--border);
+            border-bottom: var(--border);
+
+            &:first-child {
+                border-left: var(--border);
+            }
+        }
+
+        th {
+            display: flex;
+            min-height: var(--min-height);
+            overflow: hidden;
+            flex-direction: row;
+            background: var(--header-background);
+            color: var(--component-table-header-text-color);
+            font: 700 var(--theme-body-font-size) / 1.3 var(--usa-font-family-body);
+            border-top: var(--border);
+            white-space: nowrap;
+            z-index: 1;
+            position: relative;
+
+            &[aria-sort='ascending'],
+            &[aria-sort='descending'] {
+                --header-background: var(--component-table-sorted-header-background-color);
+            }
+
+            &:not([data-sortable]) {
+                padding: calc(var(--padding-y) + var(--usa-spacing-2px)) var(--usa-spacing-2);
+                pointer-events: none;
+            }
+
+            &[data-sortable] {
+                button {
+                    display: flex;
+                    min-height: var(--min-height);
+                    border: none;
+                    overflow: hidden;
+                    flex-direction: row;
+                    padding: calc(var(--padding-y) + var(--usa-spacing-2px)) var(--usa-spacing-2);
+                    background: var(--header-background);
+                    color: inherit;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: var(--usa-spacing-1);
+                    width: 100%;
+                    cursor: pointer;
+                    font: inherit;
+                    outline: none;
+                    position: relative;
+
+                    &:hover {
+                        background:
+                            linear-gradient(
+                                var(--usa-color-black-transparent-10),
+                                var(--usa-color-black-transparent-10)
+                            ),
+                            linear-gradient(var(--header-background), var(--header-background));
+                    }
+
+                    &:active {
+                        background:
+                            linear-gradient(
+                                var(--usa-color-black-transparent-20),
+                                var(--usa-color-black-transparent-20)
+                            ),
+                            linear-gradient(var(--header-background), var(--header-background));
+                    }
+
+                    [data-sort-icon] {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+
+                        svg {
+                            width: var(--icon-size);
+                        }
+                    }
+
+                    &:focus-visible {
+                        position: absolute;
+                        z-index: var(--z-index-focus);
+                        inset: 0;
+                        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+                        isolation: isolate;
+                    }
+                }
+            }
+
+            &[data-align='right'] {
+                align-items: flex-end;
+
+                button {
+                    justify-content: flex-end;
+                }
+            }
+
+            &[data-align='center'] {
+                align-items: center;
+
+                button {
+                    justify-content: center;
+                }
+            }
+
+            &[data-align='left'] {
+                align-items: flex-start;
+
+                button {
+                    justify-content: space-between;
+                }
+            }
+        }
+
+        td {
+            display: flex;
+            min-height: var(--min-height);
+            overflow: hidden;
+            padding: calc(var(--padding-y) + var(--usa-spacing-2px)) var(--usa-spacing-2);
+            flex-direction: column;
+            background: var(--white-background);
+            font: inherit;
+
+            &[data-align='right'] {
+                align-items: flex-end;
+            }
+
+            &[data-align='center'] {
+                align-items: center;
+            }
+
+            &[data-align='left'] {
+                align-items: flex-start;
+            }
+
+            &[data-valign='top'] {
+                justify-content: flex-start;
+            }
+
+            &[data-valign='bottom'] {
+                justify-content: flex-end;
+            }
+
+            &[data-valign='center'] {
+                justify-content: center;
+            }
+
+            p {
+                margin: 0;
+                padding: 0;
+                font: inherit;
+            }
+
+            &[data-sorted] {
+                --white-background: var(--component-table-sorted-background-color);
+                --grey-background: var(--component-table-sorted-stripe-background-color);
+            }
+
+            &[data-action]:hover {
+                background:
+                    linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+                    linear-gradient(var(--white-background), var(--white-background));
+            }
+        }
+
+        tbody tr:nth-child(odd) td {
+            background: var(--grey-background);
+            color: var(--component-table-stripe-text-color);
+
+            &[data-action]:hover {
+                background:
+                    linear-gradient(var(--usa-color-black-transparent-10), var(--usa-color-black-transparent-10)),
+                    linear-gradient(var(--grey-background), var(--grey-background));
+            }
+        }
+    }
+
+    [data-pagination] {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--usa-spacing-1) var(--usa-spacing-2);
+        padding: var(--usa-spacing-105) var(--usa-spacing-2);
+        width: 100%;
+
+        [data-pagination-label] {
+            font: inherit;
+            min-width: fit-content;
+        }
+
+        [data-ptrn='pagination'] {
+            flex-grow: 0;
+        }
+    }
+}

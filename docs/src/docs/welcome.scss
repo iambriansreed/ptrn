@@ -1,0 +1,752 @@
+// The home page under the hero, set like a printed standards manual rather than a landing page: a twelve-column grid,
+// numbered parts whose titles hang in a left margin in the serif, rules instead of cards, and the space between parts
+// doing the separating. Everything a reader acts on stays in the sans. Every value is a USWDS token or one of the local
+// steps below, so a theme or the dark mode repaints the page. The hero over the wall of components is home/home.scss.
+
+[data-page][data-home] {
+    // The page's own rhythm. Parts sit a full screen-height step apart on a desktop and shrink with the window.
+    --home-gutter: clamp(var(--usa-spacing-3), 6vw, calc(var(--usa-spacing-10) + var(--usa-spacing-2)));
+    --home-column-gap: clamp(var(--usa-spacing-2), 2.5vw, var(--usa-spacing-5));
+    --home-part-gap: clamp(var(--usa-spacing-10), 14vw, calc(var(--usa-spacing-15) + var(--usa-spacing-5)));
+    --home-rule: var(--theme-body-text-color);
+    --home-hairline: var(--theme-color-base-lighter);
+    --home-muted: var(--theme-color-base-dark);
+    --home-label-font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+
+    // The hero (home/home.scss) runs edge to edge; everything after it sits in the page column below.
+    max-width: none;
+    padding: 0;
+}
+
+[data-home-body] {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--home-gutter) var(--home-part-gap);
+
+    // The hero's own bottom space already separates it from the first part.
+    > [data-home-part]:first-child {
+        margin-top: var(--usa-spacing-10);
+    }
+}
+
+// The small label voice: monospaced capitals, used for the eyebrow, part numbers, figure captions and the hero's
+// figures. One voice for every label is what keeps the page from looking assembled.
+@mixin label {
+    font: var(--home-label-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--home-muted);
+}
+
+@mixin twelve {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--home-column-gap);
+}
+
+// A link with an arrow that moves when the link is hovered, for the ledger.
+[data-ledger-link] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    color: var(--theme-color-primary-dark);
+    font: 600 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
+    text-decoration: none;
+
+    svg {
+        width: var(--usa-spacing-205);
+        height: var(--usa-spacing-205);
+        fill: currentcolor;
+        transition: translate 150ms ease-out;
+    }
+
+    &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+
+        svg {
+            translate: var(--usa-spacing-05) 0;
+        }
+    }
+
+    &:focus-visible {
+        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+        outline-offset: var(--usa-spacing-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        svg {
+            transition: none;
+        }
+    }
+}
+
+// Numbered parts -----------------------------------------------------------------------------------------------------
+
+[data-home-part] {
+    @include twelve;
+
+    margin-top: var(--home-part-gap);
+    padding-top: var(--usa-spacing-3);
+    border-top: var(--usa-spacing-2px) solid var(--home-rule);
+    align-items: start;
+}
+
+// The part's title hangs in the left margin and stays in view while its content scrolls past.
+[data-home-part-head] {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--usa-spacing-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-2);
+    padding-right: var(--usa-spacing-4);
+
+    // h2 by name as well: the docs heading spacing (root.scss) matches it with the same weight as a bare `*`.
+    > :is(*, h2) {
+        margin: 0;
+    }
+
+    [data-home-part-number] {
+        @include label;
+
+        font-variant-numeric: tabular-nums;
+    }
+
+    h2 {
+        font: 300 var(--usa-font-size-serif-14) / 1.1 var(--usa-font-family-serif);
+        letter-spacing: -0.015em;
+    }
+
+    [data-home-part-intro] p {
+        max-width: 34ch;
+        margin: 0;
+        color: var(--home-muted);
+        font: 400 var(--usa-font-size-sans-5) / 1.55 var(--usa-font-family-body);
+        text-wrap: pretty;
+    }
+}
+
+[data-home-part-body] {
+    grid-column: 5 / -1;
+    min-width: 0;
+}
+
+@media (width < 1024px) {
+    [data-home-part-head] {
+        grid-column: 1 / -1;
+        position: static;
+        padding-right: 0;
+        margin-bottom: var(--usa-spacing-6);
+
+        // The head spans the page here, so the intro takes a full reading measure instead of the margin column's 34ch.
+        [data-home-part-intro] p {
+            max-width: 60ch;
+        }
+    }
+
+    [data-home-part-body] {
+        grid-column: 1 / -1;
+    }
+}
+
+// 01: the ledger of what comes from USWDS --------------------------------------------------------------------------
+
+[data-ledger] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: var(--usa-spacing-8) minmax(0, 13rem) minmax(0, 1fr);
+        grid-template-areas:
+            'number title text'
+            'number title link';
+        gap: var(--usa-spacing-2) var(--home-column-gap);
+        padding: var(--usa-spacing-5) 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        > * {
+            margin: 0;
+        }
+    }
+
+    [data-ledger-number] {
+        grid-area: number;
+        font: 300 var(--usa-font-size-serif-12) / 1 var(--usa-font-family-serif);
+        color: var(--home-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    // Sized to its own text rather than stretched down both rows, so the permalink icon, which centers on the heading,
+    // sits beside the title instead of dropping into the number's gutter.
+    h3 {
+        grid-area: title;
+        align-self: start;
+        font: 700 var(--usa-font-size-sans-8) / 1.25 var(--usa-font-family-heading);
+    }
+
+    p {
+        grid-area: text;
+        max-width: 46ch;
+        font: 400 var(--usa-font-size-sans-6) / 1.55 var(--usa-font-family-body);
+        color: var(--home-muted);
+    }
+
+    [data-ledger-link] {
+        grid-area: link;
+        justify-self: start;
+    }
+
+    @media (width < 640px) {
+        li {
+            grid-template-columns: var(--usa-spacing-6) minmax(0, 1fr);
+            grid-template-areas:
+                'number title'
+                'number text'
+                'number link';
+        }
+    }
+}
+
+// 02: your assistant looks it up -----------------------------------------------------------------------------------
+
+[data-home-part][data-ai] [data-home-part-body] {
+    container: ai / inline-size;
+}
+
+// The loop and the way in, in two unequal columns: the transcript carries the weight, the command sits beside it.
+[data-ai-layout] {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--usa-spacing-8) var(--home-column-gap);
+    align-items: start;
+
+    @container ai (width < 46rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// The transcript is the one inverted plate on the page: the page's text color as its ground, in light and dark alike,
+// so it reads as a terminal pinned into the manual.
+[data-ai-transcript] {
+    --ai-ink: var(--theme-body-background-color);
+    --ai-muted: color-mix(in srgb, var(--ai-ink) 68%, transparent);
+    --ai-rule: color-mix(in srgb, var(--ai-ink) 18%, transparent);
+
+    margin: 0;
+    padding: clamp(var(--usa-spacing-3), 3.5vw, var(--usa-spacing-6));
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-body-text-color);
+    color: var(--ai-ink);
+
+    figcaption {
+        @include label;
+
+        margin-bottom: var(--usa-spacing-4);
+        color: var(--ai-muted);
+
+        code {
+            font: inherit;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--ai-ink);
+        }
+    }
+
+    [data-ai-step] {
+        font: 500 var(--usa-font-size-mono-2) / 1.9 var(--usa-font-family-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ai-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    [data-ai-request],
+    li {
+        display: grid;
+        grid-template-columns: var(--usa-spacing-6) minmax(0, 1fr);
+        column-gap: var(--usa-spacing-2);
+        margin: 0;
+    }
+
+    [data-ai-request] {
+        padding-bottom: var(--usa-spacing-3);
+        border-bottom: var(--usa-spacing-1px) solid var(--ai-rule);
+
+        q {
+            font: 400 var(--usa-font-size-serif-7) / 1.4 var(--usa-font-family-serif);
+        }
+    }
+
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: var(--usa-spacing-205) 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--ai-rule);
+
+        code {
+            font: 700 var(--usa-font-size-mono-5) / 1.5 var(--usa-font-family-mono);
+            color: var(--ai-ink);
+        }
+
+        p {
+            grid-column: 2;
+            margin: var(--usa-spacing-05) 0 0;
+            max-width: 52ch;
+            color: var(--ai-muted);
+            font: 400 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+        }
+    }
+
+    [data-ai-result] {
+        margin: var(--usa-spacing-3) 0 0;
+        padding-left: calc(var(--usa-spacing-6) + var(--usa-spacing-2));
+        font: 600 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
+    }
+}
+
+// The way in, after the loop: the command takes the part's full width, so it never truncates.
+[data-ai-connect-row] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-105);
+    margin-top: var(--usa-spacing-8);
+
+    > p {
+        margin: 0;
+        max-width: 60ch;
+        color: var(--home-muted);
+        font: 400 var(--usa-font-size-sans-5) / 1.55 var(--usa-font-family-body);
+    }
+
+    [data-ai-label] {
+        @include label;
+    }
+}
+
+[data-ai-connect] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--usa-spacing-2);
+
+    [data-ai-facts] {
+        width: 100%;
+        margin: 0 0 var(--usa-spacing-2);
+        border-top: var(--usa-spacing-2px) solid var(--home-rule);
+
+        > div {
+            padding: var(--usa-spacing-3) 0;
+            border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+        }
+
+        dt {
+            font: 700 var(--usa-font-size-sans-6) / 1.3 var(--usa-font-family-heading);
+        }
+
+        dd {
+            margin: var(--usa-spacing-05) 0 0;
+            color: var(--home-muted);
+            font: 400 var(--usa-font-size-sans-5) / 1.5 var(--usa-font-family-body);
+        }
+    }
+}
+
+// The command box: the hero's install box (home/home.scss), set on the page ground.
+[data-ai-command] {
+    display: flex;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    width: 100%;
+    max-width: 40rem;
+    padding: var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-2);
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-light);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-color-base-lightest);
+
+    code {
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        font: 500 var(--usa-font-size-mono-4) / 1.5 var(--usa-font-family-mono);
+    }
+}
+
+// 03: the specimen sheet -------------------------------------------------------------------------------------------
+
+// The theme list under the specimen's title: each theme as a chip of its own colors, from the theme itself (the swatch sets data-uswds-theme, so the theme's tokens apply inside it).
+[data-theme-picker] {
+    margin-top: var(--usa-spacing-3);
+
+    [data-theme-picker-label] {
+        @include label;
+
+        margin: 0 0 var(--usa-spacing-1);
+    }
+
+    // The themes sit in a grid of equal cells, never fewer than two rows: four across where there's room, two across
+    // on a narrow screen. Seven themes can't split evenly, so the grid keeps the columns lined up and the short row
+    // stays on the left. Three across is skipped on purpose, since it would leave one theme alone on the last row.
+    container-type: inline-size;
+
+    ul {
+        display: grid;
+
+        // Cells stop growing at 120px, so a full-width picker on a tablet doesn't stretch the chips into bars.
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        gap: var(--usa-spacing-2) var(--usa-spacing-105);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    @container (width >= 18rem) {
+        ul {
+            grid-template-columns: repeat(4, minmax(0, 7.5rem));
+        }
+    }
+
+    [data-theme-option] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--usa-spacing-1);
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--theme-body-text-color);
+        font: 400 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--theme-color-primary-dark);
+        }
+
+        // The ring around the chip takes the page's text color, resolved here on the button: inside the chip the
+        // theme's own tokens apply, and a light theme's text color would vanish on a dark page.
+        &[aria-pressed='true'] {
+            --chip-ring: var(--theme-body-text-color);
+
+            font-weight: 700;
+
+            [data-swatch] {
+                outline: var(--usa-spacing-2px) solid var(--chip-ring);
+                outline-offset: var(--usa-spacing-2px);
+            }
+        }
+
+        &:focus-visible {
+            outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+            outline-offset: var(--usa-spacing-2px);
+        }
+    }
+
+    // The paint chip (root.scss) as a band the width of its cell. The chip for the theme in use gets a ring, so the
+    // pick reads from the color as well as the weight.
+    [data-swatch] {
+        width: 100%;
+        height: var(--usa-spacing-5);
+    }
+}
+
+// On a wide screen the specimen takes the same shape as part 01: number, title, intro and theme list hang in the left
+// column and stay in view, so a theme can be picked while the sheet beside it scrolls past.
+@media (width >= 1024px) {
+    [data-home-part][data-specimen] [data-theme-picker] {
+        margin-top: var(--usa-spacing-2);
+
+        // Taller chips on a wide screen, where the specimen beside them is big too.
+        [data-swatch] {
+            height: var(--usa-spacing-6);
+        }
+    }
+}
+
+[data-home-part][data-specimen] [data-home-part-body] {
+    container: specimen / inline-size;
+}
+
+// The sheet: drafting-paper dots behind the plates, so the examples read as specimens pinned to a board rather than
+// cards in a feed. The figures are laid out in two unequal columns by name, not in a grid of equal boxes.
+[data-specimen-sheet] {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+        'form menu'
+        'form team'
+        'schedule feedback'
+        'choice feedback';
+    gap: var(--usa-spacing-6) var(--home-column-gap);
+    padding: clamp(var(--usa-spacing-3), 4vw, var(--usa-spacing-8));
+    background-color: var(--theme-color-base-lightest);
+    background-image: radial-gradient(circle at center, var(--theme-color-base-lighter) 1px, transparent 1px);
+    background-size: var(--usa-spacing-205) var(--usa-spacing-205);
+
+    [data-figure='form'] {
+        grid-area: form;
+    }
+
+    [data-figure='menu'] {
+        grid-area: menu;
+
+        // The menu brings its own surface and shadow, so its plate is only the space it sits in.
+        [data-specimen-plate] {
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+    }
+
+    [data-figure='team'] {
+        grid-area: team;
+    }
+
+    [data-figure='schedule'] {
+        grid-area: schedule;
+    }
+
+    [data-figure='feedback'] {
+        grid-area: feedback;
+    }
+
+    [data-figure='choice'] {
+        grid-area: choice;
+    }
+
+    // Stacked by the sheet's own width rather than the screen's: beside the margin column on a laptop it can be as
+    // narrow as on a tablet.
+    @container specimen (width < 46rem) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'form' 'menu' 'team' 'schedule' 'feedback' 'choice';
+    }
+}
+
+[data-specimen-figure] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-105);
+    margin: 0;
+    min-width: 0;
+
+    figcaption {
+        @include label;
+
+        display: flex;
+        gap: var(--usa-spacing-1);
+    }
+
+    [data-figure-number] {
+        color: var(--theme-body-text-color);
+    }
+}
+
+[data-specimen-plate] {
+    flex: 1;
+    padding: var(--usa-spacing-4);
+    border: var(--usa-spacing-1px) solid var(--home-hairline);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-body-background-color);
+
+    p {
+        margin: 0;
+        color: var(--home-muted);
+        font: 400 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+    }
+
+    [data-muted] {
+        color: var(--theme-color-base-medium);
+    }
+
+    @media (width < 640px) {
+        padding: var(--usa-spacing-2);
+    }
+}
+
+[data-specimen-form] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-4);
+
+    fieldset {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-2);
+        margin: 0;
+        padding: 0 0 var(--usa-spacing-4);
+        border: 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+        min-width: 0;
+    }
+
+    legend {
+        padding: 0;
+        margin-bottom: var(--usa-spacing-05);
+        font: 700 var(--usa-font-size-sans-6) / 1.3 var(--usa-font-family-heading);
+    }
+
+    [data-form-actions] {
+        display: flex;
+        gap: var(--usa-spacing-1);
+    }
+}
+
+[data-field-row] {
+    display: grid;
+    align-items: end;
+    gap: var(--usa-spacing-2);
+
+    &[data-field-row='wide-narrow'] {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    &[data-field-row='even'] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    &[data-field-row='date-time'] {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    // On a phone each pair stacks, so a date keeps its full width instead of cutting off at "12/1".
+    @media (width < 640px) {
+        &[data-field-row] {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+[data-specimen-stack] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--usa-spacing-3);
+}
+
+[data-specimen-team] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--usa-spacing-2);
+
+    [data-specimen-title] {
+        margin-bottom: var(--usa-spacing-05);
+        color: var(--theme-body-text-color);
+        font: 700 var(--usa-font-size-sans-6) / 1.3 var(--usa-font-family-heading);
+    }
+}
+
+// 04: packages -----------------------------------------------------------------------------------------------------
+
+[data-packages-table] {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: var(--usa-spacing-205) var(--usa-spacing-2) var(--usa-spacing-205) 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+        text-align: left;
+        vertical-align: baseline;
+    }
+
+    thead th {
+        @include label;
+
+        padding-top: 0;
+        border-bottom-color: var(--home-rule);
+    }
+
+    tbody th {
+        width: 15rem;
+        font-weight: 400;
+    }
+
+    a {
+        color: var(--theme-color-primary-dark);
+        text-decoration: none;
+
+        &:hover code {
+            text-decoration: underline;
+        }
+    }
+
+    code {
+        font: 500 var(--usa-font-size-mono-5) / 1.4 var(--usa-font-family-mono);
+    }
+
+    td {
+        color: var(--home-muted);
+        font: 400 var(--usa-font-size-sans-6) / 1.5 var(--usa-font-family-body);
+    }
+
+    @media (width < 640px) {
+        thead {
+            display: none;
+        }
+
+        tr {
+            display: flex;
+            flex-direction: column;
+            padding: var(--usa-spacing-2) 0;
+            border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+        }
+
+        th,
+        td {
+            width: auto;
+            padding: 0;
+            border: 0;
+        }
+    }
+}
+
+// Closing: one sentence and one action, set large, before the footer ----------------------------------------------
+
+[data-home-closing] {
+    @include twelve;
+
+    margin-top: var(--home-part-gap);
+    padding-top: var(--usa-spacing-6);
+    border-top: var(--usa-spacing-2px) solid var(--home-rule);
+    row-gap: var(--usa-spacing-5);
+
+    [data-closing-line] {
+        grid-column: 1 / span 9;
+        max-width: none;
+        margin: 0;
+        font: 300 clamp(var(--usa-font-size-serif-12), 3.6vw, var(--usa-font-size-serif-16)) / 1.15
+            var(--usa-font-family-serif);
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+
+        code {
+            font-family: var(--usa-font-family-mono);
+            font-size: 0.8em;
+            letter-spacing: 0;
+        }
+    }
+
+    > [data-ptrn='button'] {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    @media (width < 1024px) {
+        [data-closing-line] {
+            grid-column: 1 / -1;
+        }
+    }
+}

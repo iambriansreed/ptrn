@@ -1,0 +1,27 @@
+[data-ptrn='combo-box'] {
+    position: relative;
+    width: 100%;
+
+    // The clear and toggle buttons sit flush at the end of the field, as in USWDS.
+    [data-ptrn='input'][data-ptrn-owner='combo-box'] {
+        padding-right: 0;
+
+        [data-trailing] {
+            gap: 0;
+        }
+    }
+
+    [data-combo-box-toggle] svg {
+        transition: transform 0.15s ease-in-out;
+    }
+
+    &[data-open] [data-combo-box-toggle] svg {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-combo-box-toggle] svg {
+            transition: none;
+        }
+    }
+}

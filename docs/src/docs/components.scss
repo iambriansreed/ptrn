@@ -1,0 +1,103 @@
+// The components overview (components.tsx), set as an index: groups by first letter flow down columns, each letter
+// hanging in the group's margin in the serif the page title uses.
+[data-component-index] {
+    columns: 13rem auto;
+    column-gap: var(--usa-spacing-5);
+
+    [data-index-group] {
+        display: grid;
+        grid-template-columns: var(--usa-spacing-4) minmax(0, 1fr);
+        column-gap: var(--usa-spacing-1);
+        padding: var(--usa-spacing-1) 0 var(--usa-spacing-3);
+        break-inside: avoid;
+    }
+
+    [data-index-letter] {
+        font: 300 var(--usa-font-size-serif-10) / 1 var(--usa-font-family-serif);
+        color: var(--theme-color-base-dark);
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+    }
+
+    li > a {
+        color: var(--theme-body-text-color);
+        font: 400 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--theme-color-primary-dark);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+    }
+}
+
+[data-phase-dot] {
+    display: inline-block;
+    flex: none;
+    width: var(--usa-spacing-1);
+    height: var(--usa-spacing-1);
+    border-radius: 50%;
+}
+
+// The key under the index: one entry for each mark the names can carry.
+[data-index-key] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--usa-spacing-1) var(--usa-spacing-4);
+    margin: 0;
+    color: var(--theme-color-base-dark);
+    font-size: var(--usa-font-size-sans-3);
+
+    > div {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+    }
+
+    dt {
+        display: flex;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+// The ptrn monogram after a ptrn-only component's name, and in the key. It is set about as tall as the name's capitals,
+// in the muted text color, so the marks down the columns read as an imprint and not as a second list of links.
+[data-ptrn-only-mark='index'] {
+    display: inline-flex;
+    flex: none;
+    color: var(--theme-color-base-dark);
+
+    svg {
+        width: var(--usa-spacing-105);
+        height: var(--usa-spacing-105);
+    }
+}
+
+// The sentence under a page title that is not in prose (prose pages get theirs in root.scss).
+[data-page-lede] {
+    color: var(--theme-color-base-dark);
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.5;
+
+    [data-page] [data-flow] > &,
+    [data-page][data-flow] > & {
+        max-width: 52ch;
+    }
+}

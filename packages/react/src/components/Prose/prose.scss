@@ -1,0 +1,3 @@
+// The USWDS prose styles live in @ptrn/styles (prose.css, selected by data-prose) so plain HTML pages and @ptrn/web
+// share them. Prose only puts them in the React bundle.
+@use 'pkg:@ptrn/styles/prose';

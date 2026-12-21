@@ -1,0 +1,210 @@
+[data-ptrn='dialog'] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-dialog);
+    display: flex;
+    pointer-events: none; /* makes scrim clickable */
+
+    --height: 100vh;
+    --width: 100vw;
+
+    [data-dialog-box] {
+        pointer-events: all; /* allow pointer events on the dialog box */
+        text-align: start;
+        position: absolute;
+
+        // The border sets the box apart where the shadow cannot: on a dark page a dark shadow does not show. Menu
+        // draws the same one.
+        border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+        box-shadow: var(--card-shadow);
+        background: var(--theme-body-background-color);
+        color: var(--theme-body-text-color);
+        max-height: calc(var(--height) - calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05)));
+        z-index: 2;
+        width: calc(100% - var(--usa-spacing-4));
+
+        // The box takes focus itself when nothing inside it can. It is not a stop in the tab order, so it draws no
+        // focus ring, as in the web package.
+        outline: none;
+        animation-name: var(--box-animation-name);
+        animation-duration: 0.5s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+        animation-delay: 0;
+
+        > :first-of-type {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* we make the width responsive to the viewport */
+        @media (width >= 640px) {
+            width: 90%;
+        }
+
+        @media (width >= 768px) {
+            width: 80%;
+        }
+
+        @media (width >= 1024px) {
+            width: 60%;
+        }
+
+        @media (width >= 1280px) {
+            width: 50%;
+        }
+    }
+
+    &[data-placement='center'] {
+        --box-animation-name: fade-in;
+
+        justify-content: center;
+        align-items: center;
+
+        [data-dialog-box] {
+            border-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    &[data-placement='bottom'] {
+        --box-animation-name: placement-bottom;
+
+        justify-content: center;
+        align-items: end;
+
+        [data-dialog-box] {
+            border-top-left-radius: var(--theme-border-radius-lg);
+            border-top-right-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    &[data-placement='top'] {
+        --box-animation-name: placement-top;
+
+        justify-content: center;
+        align-items: start;
+
+        [data-dialog-box] {
+            border-bottom-left-radius: var(--theme-border-radius-lg);
+            border-bottom-right-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    &[data-placement='left'] {
+        --box-animation-name: placement-left;
+
+        justify-content: flex-start;
+
+        [data-dialog-box] {
+            max-height: unset;
+            width: 280px;
+            height: var(--height);
+            border-bottom-right-radius: var(--theme-border-radius-lg);
+            border-top-right-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    &[data-placement='right'] {
+        --box-animation-name: placement-right;
+
+        justify-content: flex-end;
+
+        [data-dialog-box] {
+            max-height: unset;
+            width: 280px;
+            height: var(--height);
+            border-bottom-left-radius: var(--theme-border-radius-lg);
+            border-top-left-radius: var(--theme-border-radius-lg);
+        }
+    }
+
+    [data-width-full='true'] {
+        width: 100%;
+    }
+
+    &[data-contained] {
+        position: absolute;
+
+        --height: 100%;
+        --width: 100%;
+    }
+
+    @keyframes fade-in {
+        0% {
+            opacity: 0;
+            transform: translate(var(--usa-spacing-05), var(--usa-spacing-05));
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes placement-left {
+        0% {
+            opacity: 0;
+        }
+
+        1% {
+            transform: translateX(calc(-1 * var(--width, 100vw)));
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes placement-right {
+        0% {
+            opacity: 0;
+        }
+
+        1% {
+            opacity: 1;
+            transform: translateX(var(--width, 100vw));
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes placement-top {
+        0% {
+            opacity: 0;
+        }
+
+        1% {
+            opacity: 1;
+            transform: translateY(calc(-1 * var(--height, 100vh)));
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes placement-bottom {
+        0% {
+            opacity: 0;
+        }
+
+        1% {
+            opacity: 1;
+            transform: translateY(var(--height, 100vh));
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

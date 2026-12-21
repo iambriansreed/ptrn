@@ -1,0 +1,94 @@
+@use '../../styles/reset';
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+[data-ptrn='navigation-side'] {
+    --indent: var(--usa-spacing-2);
+
+    width: 100%;
+    font-family: var(--component-sidenav-font-family);
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Top-level pages sit between hairlines, like the rows of a list. */
+    > ul > li {
+        border-top: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+
+        &:last-child {
+            border-bottom: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+        }
+    }
+
+    a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: var(--usa-spacing-5);
+        padding: var(--usa-spacing-1) var(--usa-spacing-2);
+        color: var(--theme-color-base-dark);
+        font-size: var(--usa-font-size-sans-5);
+        line-height: 1.4;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--component-link-color);
+            background-color: var(--usa-color-black-transparent-10);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: var(--usa-spacing-2px) solid var(--theme-global-focus-color);
+            outline-offset: calc(-1 * var(--usa-spacing-2px));
+        }
+
+        &[aria-current='page'],
+        &[data-current-branch] {
+            color: var(--component-link-color);
+            font-weight: 700;
+        }
+    }
+
+    /* The bar marks the open branch (or the current page) at the top level only, as in USWDS. */
+    > ul > li > a:is([aria-current='page'], [data-current-branch])::before {
+        content: '';
+        position: absolute;
+        inset-block: var(--usa-spacing-05);
+        inset-inline-start: 0;
+        width: var(--component-sidenav-current-border-width);
+        border-radius: var(--usa-radius-pill);
+        background-color: var(--component-link-color);
+    }
+
+    /* Nested levels indent, read smaller, and drop the parent's bold unless they are on the path. */
+    ul ul {
+        margin-bottom: var(--usa-spacing-1);
+
+        a {
+            min-height: var(--usa-spacing-4);
+            padding-block: var(--usa-spacing-05);
+            padding-inline-start: calc(var(--usa-spacing-2) + var(--indent));
+            font-size: var(--usa-font-size-sans-3);
+        }
+
+        ul a {
+            padding-inline-start: calc(var(--usa-spacing-2) + 2 * var(--indent));
+        }
+
+        a[data-current-branch]:not([aria-current]) {
+            color: var(--theme-color-base-dark);
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    [data-ptrn='navigation-side'] a[aria-current='page'] {
+        text-decoration: underline;
+    }
+}

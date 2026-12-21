@@ -1,0 +1,14 @@
+/* The arrow after a labelled MenuButton's text turns over while its menu is open. */
+[data-ptrn='button'] [data-menu-button-arrow] svg {
+    transition: transform 0.15s ease-in-out;
+}
+
+[data-ptrn='button'][data-open] [data-menu-button-arrow] svg {
+    transform: rotate(180deg);
+}
+
+/* Fits its items, within a readable range, instead of the panel's fixed default width. */
+[data-ptrn-utility='menu'][data-ptrn-owner='menu-button'] {
+    min-width: var(--usa-spacing-card);
+    max-width: min(var(--usa-spacing-mobile), 100vw);
+}

@@ -1,0 +1,44 @@
+@use '../../styles/reset';
+@use '../../styles/field';
+@use '../../styles/button';
+@use '../../styles/input-box';
+@use '../../styles/tooltip-box' as tooltip;
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+// The same rules as the React date picker (packages/react/src/components/DatePicker/date-picker.scss).
+[data-ptrn='date-picker'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+
+    [data-ptrn='input'] {
+        padding-right: 0;
+    }
+}
+
+// The calendar popup, a popover in the top layer; `place()` sets top and left, so the UA popover box is undone. The
+// border sets the popup apart where the shadow cannot: on a dark page a dark shadow does not show. Menu draws the same
+// one.
+[data-ptrn='calendar-popup'] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+    background: transparent;
+    overflow: visible;
+    color: inherit;
+    border-radius: var(--theme-border-radius-lg);
+    box-shadow: var(--card-shadow);
+    width: fit-content;
+}
+
+[data-ptrn='tooltip'] {
+    @include tooltip.tooltip;
+}

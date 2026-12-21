@@ -1,0 +1,225 @@
+// The USWDS step indicator (usa-step-indicator). Segments sit in a row; from 640px (tablet) up they show their labels
+// and, with counters, a numbered circle on each segment.
+
+[data-ptrn='step-indicator'] {
+    --step-indicator-segment-height: var(--usa-spacing-1);
+    --step-indicator-segment-gap: var(--usa-spacing-2px);
+    --step-indicator-counter-size: var(--usa-spacing-5);
+    --step-indicator-counter-gap: var(--usa-spacing-05);
+    --step-indicator-counter-border: var(--usa-spacing-05);
+
+    // USWDS's step indicator settings, from the theme's component tokens.
+    --step-indicator-pending: var(--component-step-indicator-segment-color-pending);
+    --step-indicator-complete: var(--component-step-indicator-segment-color-complete);
+    --step-indicator-current: var(--component-step-indicator-segment-color-current);
+    --step-indicator-text-pending: var(--component-step-indicator-text-pending-color);
+    --step-indicator-background: var(--component-step-indicator-background-color);
+
+    // Text in the current step's color: the link color, which each theme keeps readable on its background. In light
+    // themes it is the segment color; dark themes lighten it, where the segment's blue is too dark for text.
+    --step-indicator-current-text: var(--component-link-color);
+
+    // How far a counter reaches above and below its segment, and how far a label sits below the segment's middle.
+    --step-indicator-counter-offset: calc(
+        (var(--step-indicator-counter-size) - var(--step-indicator-segment-height)) / 2
+    );
+    --step-indicator-label-offset: calc(
+        (var(--step-indicator-counter-size) + var(--step-indicator-segment-height)) / 2
+    );
+
+    margin: 0 calc(var(--step-indicator-segment-gap) / -2);
+    color: var(--theme-color-ink);
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--theme-font-size-sans-sm);
+    line-height: 1.4;
+
+    @media (width >= 640px) {
+        margin-inline: 0;
+    }
+
+    [data-segments] {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step-indicator;
+    }
+
+    [data-segment] {
+        position: relative;
+        flex: 1 1 0;
+        max-width: calc(var(--usa-spacing-10) * 3);
+        min-height: var(--step-indicator-segment-height);
+        margin: 0 calc(var(--step-indicator-segment-gap) / 2);
+        counter-increment: step-indicator;
+
+        &::after {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            display: block;
+            height: var(--step-indicator-segment-height);
+            background-color: var(--step-indicator-pending);
+            content: '';
+        }
+
+        &[data-status='complete'] {
+            &::after {
+                background-color: var(--step-indicator-complete);
+            }
+
+            [data-segment-label] {
+                color: var(--step-indicator-complete);
+            }
+        }
+
+        &[data-status='current'] {
+            &::after {
+                background-color: var(--step-indicator-current);
+            }
+
+            [data-segment-label] {
+                color: var(--step-indicator-current-text);
+                font-weight: 700;
+            }
+        }
+    }
+
+    // Labels show only from 640px up, as in USWDS.
+    [data-segment-label] {
+        display: none;
+
+        @media (width >= 640px) {
+            display: block;
+            margin-top: calc(var(--step-indicator-segment-height) + var(--usa-spacing-1));
+            padding-right: var(--usa-spacing-4);
+            color: var(--step-indicator-text-pending);
+            text-align: left;
+        }
+    }
+
+    [data-header] {
+        display: flex;
+        align-items: baseline;
+    }
+
+    [data-heading] {
+        margin: var(--usa-spacing-2) 0 0;
+        color: var(--theme-color-ink);
+        font-family: var(--usa-font-family-ui);
+        font-size: var(--theme-font-size-sans-md);
+        font-weight: 700;
+        line-height: 1.2;
+
+        @media (width >= 640px) {
+            margin-top: var(--usa-spacing-4);
+            font-size: var(--theme-font-size-sans-lg);
+        }
+    }
+
+    [data-current-step] {
+        display: inline-block;
+        width: var(--usa-spacing-5);
+        height: var(--usa-spacing-5);
+        border-radius: 50%;
+        background-color: var(--step-indicator-current);
+        color: var(--step-indicator-background);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+        line-height: var(--usa-spacing-5);
+        text-align: center;
+    }
+
+    [data-total-steps] {
+        margin-right: var(--usa-spacing-1);
+        color: var(--step-indicator-current-text);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // Counters: a numbered circle on each segment, from 640px up. The last segment's bar hides behind its circle.
+    &[data-counters='small'] {
+        --step-indicator-counter-size: var(--usa-spacing-3);
+    }
+
+    @media (width >= 640px) {
+        &[data-counters] {
+            [data-segment] {
+                margin-inline: 0;
+                margin-top: calc(var(--step-indicator-counter-offset) + var(--step-indicator-counter-gap));
+
+                &::before {
+                    position: absolute;
+                    top: calc(-1 * var(--step-indicator-counter-offset));
+                    left: 0;
+                    z-index: 1;
+                    display: block;
+                    width: var(--step-indicator-counter-size);
+                    height: var(--step-indicator-counter-size);
+                    border-radius: 50%;
+                    background-color: var(--step-indicator-background);
+                    box-shadow:
+                        inset 0 0 0 var(--step-indicator-counter-border) var(--step-indicator-pending),
+                        0 0 0 var(--step-indicator-counter-gap) var(--step-indicator-background);
+                    color: var(--step-indicator-text-pending);
+                    content: counter(step-indicator);
+                    font-variant-numeric: tabular-nums;
+                    font-weight: 700;
+                    line-height: var(--step-indicator-counter-size);
+                    text-align: center;
+                }
+
+                &:last-child::after {
+                    display: none;
+                }
+
+                &[data-status='complete']::before {
+                    background-color: var(--step-indicator-complete);
+                    box-shadow: 0 0 0 var(--step-indicator-counter-gap) var(--step-indicator-background);
+                    color: var(--step-indicator-background);
+                }
+
+                &[data-status='current']::before {
+                    background-color: var(--step-indicator-current);
+                    box-shadow: 0 0 0 var(--step-indicator-counter-gap) var(--step-indicator-background);
+                    color: var(--step-indicator-background);
+                }
+            }
+
+            [data-segment-label] {
+                margin-top: calc(var(--step-indicator-label-offset) + var(--usa-spacing-1));
+            }
+        }
+
+        &[data-counters='small'] [data-segment]::before {
+            font-size: var(--usa-font-size-sans-3);
+        }
+
+        &[data-counters][data-centered] [data-segment] {
+            &:first-child::after {
+                left: 50%;
+            }
+
+            &:last-child::after {
+                right: 50%;
+                display: block;
+            }
+        }
+    }
+
+    &:not([data-labels]) [data-heading] {
+        margin-top: var(--usa-spacing-2);
+    }
+
+    &[data-centered] {
+        [data-segment]::before {
+            left: calc(50% - var(--step-indicator-counter-size) / 2);
+        }
+
+        [data-segment-label] {
+            padding-inline: var(--usa-spacing-1);
+            text-align: center;
+        }
+    }
+}

@@ -1,0 +1,24 @@
+[data-ptrn='date-picker'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+
+    [data-ptrn='input'] {
+        padding-right: 0;
+    }
+
+    [data-ptrn='calendar-popup'] {
+        // The border sets the popup apart where the shadow cannot: on a dark page a dark shadow does not show. Menu
+        // draws the same one.
+        border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+        border-radius: var(--theme-border-radius-lg);
+        box-shadow: var(--card-shadow);
+        z-index: var(--z-index-dropdown);
+        width: fit-content;
+    }
+
+    [data-ptrn='inline-alert'] {
+        margin-top: var(--usa-spacing-05);
+    }
+}

@@ -1,0 +1,64 @@
+[data-ptrn='snackbar'] {
+    position: fixed;
+    z-index: var(--z-index-dialog);
+    display: flex;
+    flex-direction: column-reverse;
+    max-height: 100%;
+    overflow: hidden;
+    inset: 0;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    pointer-events: none;
+    padding: var(--usa-spacing-1);
+
+    [data-snackbar-content] {
+        pointer-events: auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: var(--theme-border-radius-lg);
+        padding: var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-2);
+        gap: var(--usa-spacing-105);
+
+        // Never wider than the screen, so it fits a phone.
+        width: min(600px, 100%);
+        box-shadow:
+            0 0 1px 0 var(--usa-color-black-transparent-30),
+            0 0 12px 0 var(--usa-color-black-transparent-20);
+        background-color: var(--theme-color-ink);
+        color: var(--theme-color-ink-reverse);
+
+        // At least one line tall, and taller when the message wraps.
+        min-height: var(--usa-spacing-7);
+
+        [data-snackbar-icon-text] {
+            flex: 1 1 0; /* allow to grow and shrink, but not overflow */
+            min-width: 0; /* Prevent overflow from long content */
+            max-width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: var(--usa-spacing-105);
+        }
+
+        [data-label] {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        [data-snackbar-icon] {
+            flex: 0 0 auto; /* keep its size beside a message that wraps */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--usa-spacing-205);
+            height: var(--usa-spacing-205);
+        }
+
+        [data-ptrn='button'][data-variant='tertiary'] {
+            flex: 0 0 auto; /* prevent button from shrinking */
+            color: inherit;
+        }
+    }
+}

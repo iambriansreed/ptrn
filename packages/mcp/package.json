@@ -1,0 +1,54 @@
+{
+    "name": "@ptrn/mcp",
+    "version": "0.0.1",
+    "description": "MCP server for the ptrn design system: look up components, tokens and icons, and validate generated UI code.",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "type": "module",
+    "files": [
+        "dist",
+        "data",
+        "guide.md",
+        "README.md",
+        "LICENSE",
+        "NOTICE.md"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/iambriansreed/ptrn",
+        "directory": "packages/mcp"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "bin": {
+        "ptrn-mcp": "./dist/stdio.js"
+    },
+    "main": "./dist/core/index.js",
+    "types": "./dist/core/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/core/index.d.ts",
+            "default": "./dist/core/index.js"
+        }
+    },
+    "scripts": {
+        "build:data": "tsx scripts/build-data.ts",
+        "build": "npm run build:data && tsc -p tsconfig.build.json",
+        "lint": "tsc --noEmit",
+        "test": "tsx --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+        "prepack": "node ../../scripts/copy-license.mjs",
+        "postpack": "node ../../scripts/copy-license.mjs --clean"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.32.3",
+        "typescript": "^5.9.3",
+        "zod": "^4.6.5"
+    },
+    "devDependencies": {
+        "@types/node": "^24.0.0",
+        "tsx": "^4.23.16"
+    }
+}

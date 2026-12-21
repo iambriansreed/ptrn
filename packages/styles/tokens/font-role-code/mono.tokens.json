@@ -1,0 +1,297 @@
+{
+    "font-role-code": {
+        "usa": {
+            "font-family": {
+                "code": {
+                    "$value": "{font-type-mono.usa.font-family.mono}",
+                    "$extensions": {
+                        "ptrn": {
+                            "css": "--usa-font-family-code",
+                            "figma": "!-usa/font-family/code"
+                        }
+                    }
+                }
+            },
+            "font-size": {
+                "code": {
+                    "1": {
+                        "$value": "{font-type-mono.usa.font-size.mono.1}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-1",
+                                "figma": "!-usa/font-size/code/1"
+                            }
+                        }
+                    },
+                    "2": {
+                        "$value": "{font-type-mono.usa.font-size.mono.2}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-2",
+                                "figma": "!-usa/font-size/code/2"
+                            }
+                        }
+                    },
+                    "3": {
+                        "$value": "{font-type-mono.usa.font-size.mono.3}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-3",
+                                "figma": "!-usa/font-size/code/3"
+                            }
+                        }
+                    },
+                    "4": {
+                        "$value": "{font-type-mono.usa.font-size.mono.4}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-4",
+                                "figma": "!-usa/font-size/code/4"
+                            }
+                        }
+                    },
+                    "5": {
+                        "$value": "{font-type-mono.usa.font-size.mono.5}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-5",
+                                "figma": "!-usa/font-size/code/5"
+                            }
+                        }
+                    },
+                    "6": {
+                        "$value": "{font-type-mono.usa.font-size.mono.6}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-6",
+                                "figma": "!-usa/font-size/code/6"
+                            }
+                        }
+                    },
+                    "7": {
+                        "$value": "{font-type-mono.usa.font-size.mono.7}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-7",
+                                "figma": "!-usa/font-size/code/7"
+                            }
+                        }
+                    },
+                    "8": {
+                        "$value": "{font-type-mono.usa.font-size.mono.8}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-8",
+                                "figma": "!-usa/font-size/code/8"
+                            }
+                        }
+                    },
+                    "9": {
+                        "$value": "{font-type-mono.usa.font-size.mono.10}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-9",
+                                "figma": "!-usa/font-size/code/9"
+                            }
+                        }
+                    },
+                    "10": {
+                        "$value": "{font-type-mono.usa.font-size.mono.9}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-10",
+                                "figma": "!-usa/font-size/code/10"
+                            }
+                        }
+                    },
+                    "11": {
+                        "$value": "{font-type-mono.usa.font-size.mono.11}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-11",
+                                "figma": "!-usa/font-size/code/11"
+                            }
+                        }
+                    },
+                    "12": {
+                        "$value": "{font-type-mono.usa.font-size.mono.12}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-12",
+                                "figma": "!-usa/font-size/code/12"
+                            }
+                        }
+                    },
+                    "13": {
+                        "$value": "{font-type-mono.usa.font-size.mono.13}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-13",
+                                "figma": "!-usa/font-size/code/13"
+                            }
+                        }
+                    },
+                    "14": {
+                        "$value": "{font-type-mono.usa.font-size.mono.14}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-14",
+                                "figma": "!-usa/font-size/code/14"
+                            }
+                        }
+                    },
+                    "15": {
+                        "$value": "{font-type-mono.usa.font-size.mono.15}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-15",
+                                "figma": "!-usa/font-size/code/15"
+                            }
+                        }
+                    },
+                    "16": {
+                        "$value": "{font-type-mono.usa.font-size.mono.16}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-16",
+                                "figma": "!-usa/font-size/code/16"
+                            }
+                        }
+                    },
+                    "17": {
+                        "$value": "{font-type-mono.usa.font-size.mono.17}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-17",
+                                "figma": "!-usa/font-size/code/17"
+                            }
+                        }
+                    },
+                    "18": {
+                        "$value": "{font-type-mono.usa.font-size.mono.18}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-18",
+                                "figma": "!-usa/font-size/code/18"
+                            }
+                        }
+                    },
+                    "19": {
+                        "$value": "{font-type-mono.usa.font-size.mono.19}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-19",
+                                "figma": "!-usa/font-size/code/19"
+                            }
+                        }
+                    },
+                    "20": {
+                        "$value": "{font-type-mono.usa.font-size.mono.20}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-20",
+                                "figma": "!-usa/font-size/code/20"
+                            }
+                        }
+                    },
+                    "micro": {
+                        "$value": "{font-type-mono.usa.font-size.mono.micro}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--usa-font-size-code-micro",
+                                "figma": "!-usa/font-size/code/micro"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "theme": {
+            "font-size": {
+                "code": {
+                    "3xs": {
+                        "$value": "{uswds-theme.theme.font-size.mono.3xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-3xs",
+                                "figma": "#-theme/font-size/code/3xs"
+                            }
+                        }
+                    },
+                    "2xs": {
+                        "$value": "{uswds-theme.theme.font-size.mono.2xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-2xs",
+                                "figma": "#-theme/font-size/code/2xs"
+                            }
+                        }
+                    },
+                    "xs": {
+                        "$value": "{uswds-theme.theme.font-size.mono.xs}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-xs",
+                                "figma": "#-theme/font-size/code/xs"
+                            }
+                        }
+                    },
+                    "sm": {
+                        "$value": "{uswds-theme.theme.font-size.mono.sm}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-sm",
+                                "figma": "#-theme/font-size/code/sm"
+                            }
+                        }
+                    },
+                    "md": {
+                        "$value": "{uswds-theme.theme.font-size.mono.md}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-md",
+                                "figma": "#-theme/font-size/code/md"
+                            }
+                        }
+                    },
+                    "lg": {
+                        "$value": "{uswds-theme.theme.font-size.mono.lg}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-lg",
+                                "figma": "#-theme/font-size/code/lg"
+                            }
+                        }
+                    },
+                    "xl": {
+                        "$value": "{uswds-theme.theme.font-size.mono.xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-xl",
+                                "figma": "#-theme/font-size/code/xl"
+                            }
+                        }
+                    },
+                    "2xl": {
+                        "$value": "{uswds-theme.theme.font-size.mono.2xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-2xl",
+                                "figma": "#-theme/font-size/code/2xl"
+                            }
+                        }
+                    },
+                    "3xl": {
+                        "$value": "{uswds-theme.theme.font-size.mono.3xl}",
+                        "$extensions": {
+                            "ptrn": {
+                                "css": "--theme-font-size-code-3xl",
+                                "figma": "#-theme/font-size/code/3xl"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
