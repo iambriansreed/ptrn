@@ -69,7 +69,7 @@ export const spec: ComponentSpec = {
         {
             id: 'opens-on-click',
             description:
-                'Clicking the country button opens a listbox of every supported country in order of name, with the current one selected, active and scrolled into view.',
+                'Clicking the country button opens a listbox of every supported country in order of name, with the current one selected, active and scrolled into view. Only the rows in view (and a few each side) are in the page, each with aria-setsize and aria-posinset for its place in the whole list.',
         },
         {
             id: 'choose-country',

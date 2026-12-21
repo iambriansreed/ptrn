@@ -24,6 +24,15 @@ const COUNTRIES_BY_NAME = [...countryCodes].sort((a, b) =>
 /** How long typed letters keep adding to one search, as in a native select. */
 const TYPE_AHEAD_MS = 500;
 
+/**
+ * The list holds every country (over 200), so only the rows in view are rendered, plus this many each side; margins
+ * stand in for the rest. Rendering them all made opening the list slow on a slow phone.
+ */
+const OVERSCAN = 8;
+
+/** A row's height until one has been measured. */
+const FALLBACK_ROW_HEIGHT = 40;
+
 const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
 
@@ -67,6 +76,7 @@ export class PtrnInputPhone extends InputBase {
         renderFlag: { attribute: false },
         _active: { state: true },
         _announcement: { state: true },
+        _scrollTop: { state: true },
     };
 
     static styles = styles;
@@ -101,8 +111,12 @@ export class PtrnInputPhone extends InputBase {
     /** The active country in the open list; null while it is closed. */
     declare _active: SupportedCountryCode | null;
     declare _announcement: string;
+    /** How far the open list is scrolled, which decides the rows it renders. */
+    declare _scrollTop: number;
 
     private _announcements = 0;
+    private _rowHeight = FALLBACK_ROW_HEIGHT;
+    private _scrollFrame = 0;
 
     constructor() {
         super();
@@ -114,6 +128,7 @@ export class PtrnInputPhone extends InputBase {
         this.renderFlag = undefined;
         this._active = null;
         this._announcement = '';
+        this._scrollTop = 0;
     }
 
     private get _country(): SupportedCountryCode {
@@ -145,12 +160,68 @@ export class PtrnInputPhone extends InputBase {
     protected willUpdate(changed: PropertyValues) {
         super.willUpdate(changed);
         if (this._locked || !this.international) this._active = null;
+        // An active country past the rendered rows (opening on it, or type-ahead) scrolls the list to it first, so
+        // aria-activedescendant never names a row that isn't there. A rendered one scrolls itself into view in updated.
+        if (changed.has('_active') && this._active) {
+            const index = COUNTRIES_BY_NAME.indexOf(this._active);
+            const { start, end, viewport } = this._rows();
+            if (index < start || index >= end) {
+                const top = index * this._rowHeight;
+                this._scrollTop = Math.max(0, top < this._scrollTop ? top : top + this._rowHeight - viewport);
+            }
+        }
+    }
+
+    /** The rows to render: those in view and OVERSCAN each side. */
+    private _rows() {
+        const height = this._rowHeight;
+        const menu = this.renderRoot?.querySelector<HTMLElement>(`#${MENU_ID}`);
+        const viewport = menu?.clientHeight || Math.max(1, Number(this.scrollLimit) || 5) * height;
+        const start = Math.max(0, Math.floor(this._scrollTop / height) - OVERSCAN);
+        const end = Math.min(COUNTRIES_BY_NAME.length, Math.ceil((this._scrollTop + viewport) / height) + OVERSCAN);
+        return { start, end, viewport };
+    }
+
+    private _onListScroll(event: Event) {
+        const menu = event.currentTarget as HTMLElement;
+        cancelAnimationFrame(this._scrollFrame);
+        this._scrollFrame = requestAnimationFrame(() => {
+            this._scrollTop = menu.scrollTop;
+        });
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        cancelAnimationFrame(this._scrollFrame);
     }
 
     protected updated(changed: PropertyValues) {
         super.updated(changed);
         const menu = this.renderRoot.querySelector<HTMLElement>(`#${MENU_ID}`);
         if (menu && this._open && !menu.matches(':popover-open')) menu.showPopover();
+        if (menu) {
+            // Rows are the same height (labels truncate to one line), so one measured row sizes them all.
+            const measured = menu.querySelector<HTMLElement>('[role="option"]')?.offsetHeight;
+            if (measured && measured !== this._rowHeight) {
+                // The scroll position was worked out with the old height: keep it on the same row, and the active row
+                // in view.
+                const scaled = (this._scrollTop / this._rowHeight) * measured;
+                const index = this._active ? COUNTRIES_BY_NAME.indexOf(this._active) : -1;
+                const top = index * measured;
+                const viewport = menu.clientHeight;
+                this._rowHeight = measured;
+                if (index < 0 || (top >= scaled && top + measured <= scaled + viewport)) this._scrollTop = scaled;
+                else this._scrollTop = top < scaled ? top : Math.max(0, top + measured - viewport);
+                // The rows and margins for that height render in the next update; scroll then, or the browser would
+                // stop short at the old height.
+                this.requestUpdate();
+            } else if (
+                Math.abs(menu.scrollTop - this._scrollTop) >= 1 &&
+                menu.scrollHeight - menu.clientHeight >= this._scrollTop - 1
+            ) {
+                menu.scrollTop = this._scrollTop;
+            }
+        }
         if (changed.has('_active') && this._active) {
             this.renderRoot
                 .querySelector(`#${optionId(this._active)}`)
@@ -293,6 +364,7 @@ export class PtrnInputPhone extends InputBase {
         if (!this._open) return nothing;
         const limit = Number(this.scrollLimit);
         const country = this._country;
+        const { start, end } = this._rows();
         return html`<div
             aria-label="Select country code"
             data-ptrn-owner="input-phone"
@@ -307,16 +379,25 @@ export class PtrnInputPhone extends InputBase {
             )}
             tabindex="-1"
             @mousedown=${(event: MouseEvent) => event.preventDefault()}
+            @scroll=${this._onListScroll}
         >
-            ${COUNTRIES_BY_NAME.map((code) => {
+            ${COUNTRIES_BY_NAME.slice(start, end).map((code, offset) => {
                 const flag = this._flag(code);
+                const index = start + offset;
                 return html`<div
+                    aria-posinset=${index + 1}
                     aria-selected=${String(code === country)}
+                    aria-setsize=${COUNTRIES_BY_NAME.length}
                     data-action
                     data-ptrn="list-item"
                     id=${optionId(code)}
                     role="option"
                     tabindex="-1"
+                    style=${styleMap({
+                        marginBlockStart: index === start ? `${start * this._rowHeight}px` : undefined,
+                        marginBlockEnd:
+                            index === end - 1 ? `${(COUNTRIES_BY_NAME.length - end) * this._rowHeight}px` : undefined,
+                    })}
                     ?data-active=${code === this._active}
                     @click=${() => this._choose(code)}
                 >

@@ -2,6 +2,7 @@ import './input-phone.scss';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
 import { KeyboardEvent, lazy, ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useVirtualRows } from './useVirtualRows';
 import { Button } from '-/components/Button';
 import { useFieldLabelId } from '-/components/Field/context';
 import { FlagCode } from '-/components/Flag';
@@ -242,6 +243,11 @@ export function InputPhone({
         if (match) setActiveElementId(match.id);
     };
 
+    // The list holds every country (over 200), so only the rows in view are rendered: mounting them all made opening it
+    // take a second or more on a slow phone.
+    const activeIndex = open ? items.findIndex((item) => item.id === activeElementId) : -1;
+    const rows = useVirtualRows(items.length, activeIndex, scrollLimit);
+
     const { elements, floatingStyles } = useFloating({
         hide: !open,
         offsetOptions: 4,
@@ -380,7 +386,10 @@ export function InputPhone({
                     aria-autocomplete={undefined}
                     as="div"
                     id={menuId}
-                    innerRef={elements.setFloating}
+                    innerRef={(node: HTMLDivElement | null) => {
+                        elements.setFloating(node);
+                        rows.listRef(node);
+                    }}
                     label="Select country code"
                     onClickCapture={() => {
                         // Prevent the menu from closing when clicking inside it
@@ -398,11 +407,14 @@ export function InputPhone({
                     }}
                     tabIndex={-1}
                 >
-                    {items.map(({ countryCallingCode, ...item }) => (
+                    {items.slice(rows.start, rows.end).map(({ countryCallingCode, ...item }, offset) => (
                         <ListItem
                             {...item}
                             active={item.id === activeElementId}
+                            // Only some countries are in the page at a time, so each says where it sits in the whole list.
+                            aria-posinset={rows.start + offset + 1}
                             aria-selected={item.value === countryCode}
+                            aria-setsize={items.length}
                             key={item.id}
                             leading={
                                 renderFlag && <span aria-hidden>{renderFlag(item.value as SupportedCountryCode)}</span>
@@ -414,6 +426,10 @@ export function InputPhone({
                                 inputInternalRef.current?.focus();
                             }}
                             role="option"
+                            style={{
+                                marginBlockStart: offset === 0 ? rows.before : undefined,
+                                marginBlockEnd: rows.start + offset === rows.end - 1 ? rows.after : undefined,
+                            }}
                             trailing={`(+${countryCallingCode})`}
                         />
                     ))}

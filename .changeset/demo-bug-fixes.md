@@ -7,7 +7,7 @@
 Fix bugs found by rebuilding the demo app on 0.1.0:
 
 - Table: the `date` sorter sorts date strings (they all compared as equal in React), and a click on another column replaces the sort instead of adding a hidden tie-breaker, so only one header carries `aria-sort`.
-- InputPhone: the React flag sprite (about 91 KB gzipped) loads only when a flag is shown. The country list is sorted by name, opens on the chosen country, takes type-ahead, and the button is named "Country code, United States +1".
+- InputPhone: the React flag sprite (about 91 KB gzipped) loads only when a flag is shown. The country list is sorted by name, opens on the chosen country, takes type-ahead, and the button is named "Country code, United States +1". The list renders only the countries in view (each with `aria-setsize` and `aria-posinset`), so it opens several times faster.
 - TimePicker: the value is documented as 24-hour `HH:mm`; pasted and dictated text, and keyboards that send no key names, now set the time; and the React hidden input no longer warns about switching from uncontrolled to controlled when the field starts empty.
 - Modal: with a destructive call to action, focus opens on Cancel (or on the modal without one), so Enter cannot confirm it by accident. Dialog passes over any control marked `data-dialog-no-initial-focus`.
 - SwitchOption, CheckboxOption, RadioOption, RadioGroup and CheckboxGroup: the label alone names the control and the description is linked with `aria-describedby`.

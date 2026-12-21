@@ -8,7 +8,7 @@ import { Field } from '-/components/Field';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen, waitFor } from '-/rtl/util';
-import { countryCodes, SupportedCountryCode } from '-/utils/countryCodes';
+import { countryCodeData, countryCodes, SupportedCountryCode } from '-/utils/countryCodes';
 
 const TestBed = () => (
     <InputPhone
@@ -60,6 +60,8 @@ const isOpen = () => countryButton().getAttribute('aria-expanded') === 'true';
 /** The index of a country in the open list. */
 const listOptionsIndex = (country: string) => listOptions().indexOf(optionFor(country));
 const listbox = () => document.querySelector('[role="listbox"]') as HTMLElement | null;
+/** Every country's name, in the order the list shows them. */
+const COUNTRY_NAMES = countryCodes.map((code) => `${countryCodeData[code]?.name}`).sort((a, b) => a.localeCompare(b));
 const listOptions = () => Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'));
 const optionFor = (country: string) =>
     listOptions().find((item) => item.querySelector('[data-text]')?.textContent === country) as HTMLElement;
@@ -99,7 +101,8 @@ describe('InputPhone (RTL)', () => {
         fireEvent.click(button);
 
         await waitFor(() =>
-            expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'fr'),
+            // The list renders only the rows around the United Kingdom, where it opens; Ukraine is one of them.
+            expect(optionFor('Ukraine').querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'ua'),
         );
     });
 
@@ -134,7 +137,9 @@ describe('InputPhone (RTL)', () => {
 
         // plain DOM queries: the floating menu has no layout in jsdom, so role queries skip it (and are slow on 200+ items)
         const options = Array.from(document.querySelectorAll('[role="option"]'));
-        expect(options).toHaveLength(countryCodes.length);
+        // Only the rows around the chosen country are rendered.
+        expect(options.length).toBeGreaterThan(0);
+        expect(options.length).toBeLessThan(countryCodes.length);
         options.forEach((option) => expect(option.querySelector('[data-test-flag]')).toBeInTheDocument());
     });
 });
@@ -183,16 +188,31 @@ describeBehaviors(spec, {
         expect(countryButton()).toHaveAttribute('aria-controls', list.id);
         expect(countryButton()).toHaveAttribute('aria-owns', list.id);
         expect(list).toHaveAccessibleName('Select country code');
-        expect(listOptions()).toHaveLength(countryCodes.length);
         // It opens on the chosen country, and lists the countries by name rather than by code.
         expect(activeOption()).toBe(optionFor('United Kingdom'));
         expect(optionFor('United Kingdom')).toHaveAttribute('data-active');
-        const names = listOptions().map((item) => item.querySelector('[data-text]')?.textContent ?? '');
-        expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
-        expect(names[0]).toBe('Afghanistan');
+        // Only the rows around it are in the page, each placed in the whole list by aria-setsize and aria-posinset.
+        const rendered = listOptions();
+        expect(rendered.length).toBeLessThan(30);
+        const first = Number(rendered[0].getAttribute('aria-posinset'));
+        rendered.forEach((item, index) => {
+            expect(item).toHaveAttribute('aria-setsize', String(countryCodes.length));
+            expect(item).toHaveAttribute('aria-posinset', String(first + index));
+        });
+        const names = rendered.map((item) => item.querySelector('[data-text]')?.textContent ?? '');
+        expect(names).toEqual(COUNTRY_NAMES.slice(first - 1, first - 1 + rendered.length));
+        expect(optionFor('United Kingdom')).toHaveAttribute(
+            'aria-posinset',
+            String(COUNTRY_NAMES.indexOf('United Kingdom') + 1),
+        );
         const selected = listOptions().filter((item) => item.getAttribute('aria-selected') === 'true');
         expect(selected).toEqual([optionFor('United Kingdom')]);
         expect(optionFor('United Kingdom')).toHaveTextContent('(+44)');
+        // Scrolling to the top renders the rows there.
+        list.scrollTop = 0;
+        fireEvent.scroll(list);
+        await waitFor(() => expect(listOptions()[0]).toHaveAttribute('aria-posinset', '1'));
+        expect(listOptions()[0].querySelector('[data-text]')).toHaveTextContent('Afghanistan');
     },
     'choose-country': async () => {
         const user = userEvent.setup();
@@ -200,17 +220,17 @@ describeBehaviors(spec, {
         render(<Subject onChange={onChange} />);
 
         await openList(user);
-        await user.click(optionFor('France'));
+        await user.click(optionFor('Ukraine'));
         expect(isOpen()).toBe(false);
         expect(listbox()).toBeNull();
-        expect(countryButton()).toHaveTextContent('+33');
-        expect(liveRegion()).toHaveTextContent('Selected country code France');
+        expect(countryButton()).toHaveTextContent('+380');
+        expect(liveRegion()).toHaveTextContent('Selected country code Ukraine');
         expect(liveRegion()).toHaveAttribute('aria-live', 'polite');
         expect(input()).toHaveFocus();
         // The country alone does not call onChange; it travels with the next value.
         expect(onChange).not.toHaveBeenCalled();
         await user.keyboard('6');
-        expect(onChange).toHaveBeenCalledWith('6', 'FR');
+        expect(onChange).toHaveBeenCalledWith('6', 'UA');
     },
     keyboard: async () => {
         const user = userEvent.setup();
@@ -398,7 +418,7 @@ describeBehaviors(spec, {
         expect(flag?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
         await user.click(countryButton());
-        const optionFlag = optionFor('France').querySelector('[data-test-flag="FR"]');
+        const optionFlag = optionFor('Ukraine').querySelector('[data-test-flag="UA"]');
         expect(optionFlag).toBeInTheDocument();
         expect(optionFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
         expect(document.querySelector('[data-ptrn="flag"]')).toBeNull();
@@ -408,7 +428,7 @@ describeBehaviors(spec, {
         expect(countryButton().querySelector('[aria-hidden] > [data-ptrn="flag"]')).toBeNull();
         expect(countryButton()).toHaveTextContent('+44');
         await user.click(countryButton());
-        expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toBeNull();
+        expect(optionFor('Ukraine').querySelector('[data-ptrn="flag"]')).toBeNull();
     },
     international: async () => {
         const user = userEvent.setup();

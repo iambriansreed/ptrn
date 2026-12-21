@@ -51,10 +51,10 @@ test.describe('ptrn-input-phone', () => {
             ['phone-country-code', 'GB'],
         ]);
         await button(page).click();
-        await optionFor(page, 'France').click();
+        await optionFor(page, 'Ukraine').click();
         expect(await entries()).toEqual([
             ['phone', '07700 900123'],
-            ['phone-country-code', 'FR'],
+            ['phone-country-code', 'UA'],
         ]);
         await page.getByRole('button', { name: 'Reset' }).click();
         await expect(button(page)).toHaveText('+44');
@@ -128,14 +128,35 @@ describeBehaviors(spec, {
         const id = (await listbox(page).getAttribute('id'))!;
         await expect(button(page)).toHaveAttribute('aria-controls', id);
         await expect(button(page)).toHaveAttribute('aria-owns', id);
-        expect(await options(page).count()).toBeGreaterThan(200);
         // It opens on the chosen country, and lists the countries by name rather than by code.
         expect(await active(page)).toBe('United Kingdom');
         await expect(optionFor(page, 'United Kingdom')).toHaveAttribute('data-active', '');
         await expect(optionFor(page, 'United Kingdom')).toBeInViewport();
+        // Only the rows around it are in the page, each placed in the whole list by aria-setsize and aria-posinset.
+        const count = await options(page).count();
+        expect(count).toBeLessThan(40);
+        const places = await options(page).evaluateAll((rows) =>
+            rows.map((row) => [row.getAttribute('aria-posinset'), row.getAttribute('aria-setsize')]),
+        );
+        const first = Number(places[0][0]);
+        const total = Number(places[0][1]);
+        expect(total).toBeGreaterThan(200);
+        expect(places).toEqual(places.map((_, index) => [String(first + index), String(total)]));
         const names = await options(page).locator('[data-text]').allTextContents();
         expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
-        expect(names[0]).toBe('Afghanistan');
+        // Scrolling to the top renders the rows there.
+        await listbox(page).evaluate((list) => list.scrollTo({ top: 0 }));
+        await expect(options(page).first()).toHaveAttribute('aria-posinset', '1');
+        await expect(options(page).first().locator('[data-text]')).toHaveText('Afghanistan');
+        await expect(options(page).first()).toBeInViewport();
+        // And scrolling to the bottom, the last.
+        await listbox(page).evaluate((list) => list.scrollTo({ top: list.scrollHeight }));
+        await expect(options(page).last()).toHaveAttribute('aria-posinset', String(total));
+        await expect(options(page).last()).toBeInViewport();
+        await listbox(page).evaluate((list) => list.scrollTo({ top: 0 }));
+        await page.keyboard.press('Escape');
+        await button(page).click();
+        await expect(optionFor(page, 'United Kingdom')).toBeInViewport();
         await expect(page.locator('ptrn-input-phone [role="option"][aria-selected="true"] [data-text]')).toHaveText([
             'United Kingdom',
         ]);
@@ -145,18 +166,18 @@ describeBehaviors(spec, {
         await mount(page, phone());
         const log = await recordChanges(page);
         await button(page).click();
-        await optionFor(page, 'France').click();
+        await optionFor(page, 'Ukraine').click();
         await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
         await expect(page.locator('ptrn-input-phone [role="listbox"]')).toHaveCount(0);
-        await expect(button(page)).toHaveText('+33');
+        await expect(button(page)).toHaveText('+380');
         const live = page.locator('ptrn-input-phone [aria-live]');
-        await expect(live).toHaveText('Selected country code France');
+        await expect(live).toHaveText('Selected country code Ukraine');
         await expect(live).toHaveAttribute('aria-live', 'polite');
         await expect(input(page)).toBeFocused();
         // The country alone fires nothing; it travels with the next value.
         expect(await log()).toEqual([]);
         await page.keyboard.type('6');
-        expect(await log()).toEqual([{ value: '6', countryCode: 'FR' }]);
+        expect(await log()).toEqual([{ value: '6', countryCode: 'UA' }]);
     },
     keyboard: async ({ page }) => {
         await mount(page, phone());
@@ -343,7 +364,7 @@ describeBehaviors(spec, {
         await expect(flag).toHaveCount(1);
         expect(await flag.evaluate((el) => el.parentElement!.getAttribute('aria-hidden'))).toBe('true');
         await button(page).click();
-        const optionFlag = optionFor(page, 'France').locator('[data-test-flag="FR"]');
+        const optionFlag = optionFor(page, 'Ukraine').locator('[data-test-flag="UA"]');
         await expect(optionFlag).toHaveCount(1);
         expect(await optionFlag.evaluate((el) => el.parentElement!.getAttribute('aria-hidden'))).toBe('true');
     },
