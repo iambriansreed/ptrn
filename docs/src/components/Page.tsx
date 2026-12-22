@@ -1,4 +1,5 @@
 import { PropsWithChildren, CSSProperties, useEffect } from 'react';
+import { updateHead } from 'src/utils/pageHead';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
 
 interface PageProps extends PropsWithChildren {
@@ -13,12 +14,8 @@ export function Page({ children, flow, style, ...data }: PageProps) {
     const routeMeta = useRouteMeta();
 
     useEffect(() => {
-        if (routeMeta?.title) {
-            document.title = `ptrn - ${routeMeta.title} `;
-        } else {
-            document.title = 'ptrn';
-        }
-    }, [routeMeta?.title]);
+        updateHead(routeMeta);
+    }, [routeMeta]);
 
     return (
         <div data-flow={flow || undefined} data-page style={style} {...data}>

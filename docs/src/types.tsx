@@ -9,7 +9,10 @@ export type Noop = () => void;
 export type RouteLink = Omit<RouteObject, 'children'> & {
     title: string;
     hide?: boolean;
+    /** The page's summary for search results and link previews, about 160 characters at most (see pageHead.ts). */
     description?: string;
+    /** The page's title in a browser tab and a search result, when `title` alone is too vague there. */
+    headTitle?: string;
     children?: RouteLink[];
     active?: boolean;
     noIndex?: boolean;
