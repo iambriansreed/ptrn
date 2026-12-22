@@ -13,15 +13,18 @@ export function MoreInfoLink({ href }: { href?: string }) {
     return (
         <span data-more-info>
             Learn more about {kind ? 'the ' : ''}
-            <Link
-                aria-label={`${label} (opens in a new tab)`}
-                href={href}
-                label={label}
-                rel={EXTERNAL_LINK_PROPS.rel}
-                size="small"
-                trailingIcon="external"
-            />
-            .
+            {/* Kept on one line, so the period never wraps to a line of its own after the icon. */}
+            <span data-more-info-link>
+                <Link
+                    aria-label={`${label} (opens in a new tab)`}
+                    href={href}
+                    label={label}
+                    rel={EXTERNAL_LINK_PROPS.rel}
+                    size="small"
+                    trailingIcon="external"
+                />
+                .
+            </span>
         </span>
     );
 }
