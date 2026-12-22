@@ -1,6 +1,6 @@
 {
     "name": "@ptrn/web",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "ptrn Web Components: framework-free custom elements built with Lit.",
     "license": "MIT",
     "publishConfig": {
