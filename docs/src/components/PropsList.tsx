@@ -1,5 +1,7 @@
+import { SvgLink } from '@ptrn/icons/Link';
 import { useId } from '@ptrn/react/hooks/useId';
-import { Fragment, useState } from 'react';
+import { useOutsideClick } from '@ptrn/react/hooks/useOutsideClick';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Markup } from 'components/Markup';
 import { MoreInfoLink } from 'components/MoreInfoLink';
 import { FunctionSignature } from 'src/meta';
@@ -15,7 +17,7 @@ export type PropsListEntry = {
     default?: string;
     minimum?: number;
     maximum?: number;
-    /** What a function is called with and returns. The type then says "function" and this spells it out. */
+    /** What a function is called with and returns. The type then says "function", which opens this. */
     signature?: FunctionSignature;
 };
 
@@ -27,11 +29,88 @@ const SHOWN_MEMBERS = 8;
 const breakable = (name: string) =>
     name.split(/(?<=[a-z])(?=[A-Z])|(?<=-)/).flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
 
+/** An entry's id on the page. The name keeps its case, which can be all that tells two props apart. */
+const entryId = (prefix: string, name: string) => `${prefix}-${name.replace(/[^\w-]+/g, '')}`;
+
 /** The description closed with a period where it has none, so the reference link's sentence can follow it. */
 const sentence = (description?: string) => description?.replace(/([\w)`])\s*$/, '$1.');
 
+// A signature longer than this puts each parameter on a line of its own, as a formatter would.
+const LONG_SIGNATURE = 64;
+
+const signatureCode = ({ params, returns }: FunctionSignature) => {
+    const written = params.map(({ name, optional, type }) => `${name}${optional ? '?' : ''}: ${type}`);
+    const line = `(${written.join(', ')}) => ${returns}`;
+    return line.length > LONG_SIGNATURE && params.length > 1
+        ? `(\n${written.map((param) => `    ${param},\n`).join('')}) => ${returns}`
+        : line;
+};
+
+// The prerender has no layout to measure, and React warns about a layout effect there.
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/**
+ * The "function" pill: a button that opens the signature in a popover under it. Not the library's Popover, whose
+ * header, close button and focus trap are for a message with actions; this is one piece of code to glance at. A click
+ * elsewhere, Escape or Tab closes it.
+ */
+function FunctionType({ name, signature }: { name: string; signature: FunctionSignature }) {
+    const [open, setOpen] = useState(false);
+    const [root, setRoot] = useState<HTMLElement | null>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const panelRef = useRef<HTMLSpanElement>(null);
+    const id = useId();
+
+    useOutsideClick({ elements: [root], callback: () => setOpen(false), disabled: !open, handleTabs: true });
+
+    // Placed within the entry, which is as wide as the column: under the pill, or as far left as it takes to fit.
+    useBrowserLayoutEffect(() => {
+        if (!open) return;
+        const place = () => {
+            const button = buttonRef.current;
+            const panel = panelRef.current;
+            const entry = panel?.offsetParent;
+            if (!button || !panel || !entry) return;
+            panel.style.top = `${button.offsetTop + button.offsetHeight + 6}px`;
+            panel.style.left = `${Math.max(0, Math.min(button.offsetLeft, entry.clientWidth - panel.offsetWidth))}px`;
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpen(false);
+        };
+        place();
+        window.addEventListener('resize', place);
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('resize', place);
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [open]);
+
+    return (
+        <span ref={setRoot}>
+            <button
+                aria-controls={open ? id : undefined}
+                aria-expanded={open}
+                aria-label={`function, signature of ${name}`}
+                data-function
+                onClick={() => setOpen(!open)}
+                ref={buttonRef}
+                type="button"
+            >
+                <code>function</code>
+            </button>
+            {open && (
+                <span data-signature id={id} ref={panelRef}>
+                    <code>{signatureCode(signature)}</code>
+                </span>
+            )}
+        </span>
+    );
+}
+
 /** The type, with the end of a long union behind a button that opens it in place. */
-function Type({ members }: { members: string[] }) {
+// eslint-disable-next-line react/no-multi-comp
+function Type({ entry, members }: { entry: PropsListEntry; members: string[] }) {
     const [open, setOpen] = useState(false);
     const long = members.length > LONG_UNION;
     const shown = long && !open ? members.slice(0, SHOWN_MEMBERS) : members;
@@ -42,7 +121,11 @@ function Type({ members }: { members: string[] }) {
             {shown.map((member, index) => (
                 <Fragment key={member}>
                     {index > 0 && <span data-sr-only> or </span>}
-                    <code data-word={/^[\w-]{1,28}$/.test(member) || undefined}>{member}</code>{' '}
+                    {member === 'function' && entry.signature ? (
+                        <FunctionType name={entry.name} signature={entry.signature} />
+                    ) : (
+                        <code data-word={/^[\w-]{1,28}$/.test(member) || undefined}>{member}</code>
+                    )}{' '}
                 </Fragment>
             ))}
             {long && (
@@ -54,37 +137,27 @@ function Type({ members }: { members: string[] }) {
     );
 }
 
-// A signature longer than this puts each parameter on a line of its own, as a formatter would.
-const LONG_SIGNATURE = 64;
-
-/** A function's signature as code, then what its parameters and its result mean where the source says. */
+/** What a function's parameters and its result mean, where the source says. */
 // eslint-disable-next-line react/no-multi-comp
-function Signature({ params, returns, returnsDescription }: FunctionSignature) {
-    const written = params.map(({ name, optional, type }) => `${name}${optional ? '?' : ''}: ${type}`);
-    const line = `(${written.join(', ')}) => ${returns}`;
-    const described = params.filter(({ description }) => description);
+function SignatureNotes({ params, returnsDescription }: FunctionSignature) {
+    if (!returnsDescription && !params.some(({ description }) => description)) return null;
 
     return (
-        <dd data-signature>
-            <code>
-                {line.length > LONG_SIGNATURE && params.length > 1
-                    ? `(\n${written.map((param) => `    ${param},\n`).join('')}) => ${returns}`
-                    : line}
-            </code>
-            {(!!described.length || returnsDescription) && (
-                <ul>
-                    {described.map(({ name, description }) => (
+        <dd data-signature-notes>
+            <ul>
+                {params
+                    .filter(({ description }) => description)
+                    .map(({ name, description }) => (
                         <li key={name}>
                             <code>{name}</code> <Markup as="span">{description}</Markup>
                         </li>
                     ))}
-                    {returnsDescription && (
-                        <li>
-                            <code>returns</code> <Markup as="span">{returnsDescription}</Markup>
-                        </li>
-                    )}
-                </ul>
-            )}
+                {returnsDescription && (
+                    <li>
+                        <code>returns</code> <Markup as="span">{returnsDescription}</Markup>
+                    </li>
+                )}
+            </ul>
         </dd>
     );
 }
@@ -104,7 +177,7 @@ function Facts({ entry }: { entry: PropsListEntry }) {
 
     return (
         <dd data-facts>
-            {!!entry.type?.length && <Type members={entry.type} />}
+            {!!entry.type?.length && <Type entry={entry} members={entry.type} />}
             {entry.required && (
                 <>
                     {' '}
@@ -128,9 +201,21 @@ function Facts({ entry }: { entry: PropsListEntry }) {
  * along the first line as text, and the description sits under them, ending in a sentence that links to the reference.
  * It is a description list rather than a table because an entry is read on its own, and because text wraps where table
  * columns have to scroll. Used by the React props (TypeProps) and the Web Component reference (WebComponentApi).
+ *
+ * Each entry has a permalink beside its name, like the page's headings (NavContents). The names are not headings, so
+ * neither "On this page" list picks them up. `idPrefix` keeps the ids of a page's lists apart.
  */
 // eslint-disable-next-line react/no-multi-comp
-export function PropsList({ entries, title, ...props }: { entries: PropsListEntry[]; title?: string }) {
+export function PropsList({
+    entries,
+    idPrefix,
+    title,
+    ...props
+}: {
+    entries: PropsListEntry[];
+    idPrefix: string;
+    title?: string;
+}) {
     const titleId = useId();
 
     return (
@@ -142,9 +227,16 @@ export function PropsList({ entries, title, ...props }: { entries: PropsListEntr
             )}
             <dl aria-labelledby={title ? titleId : undefined}>
                 {entries.map((entry) => (
-                    <div data-entry key={entry.name}>
+                    <div data-entry data-nav-target id={entryId(idPrefix, entry.name)} key={entry.name}>
                         <dt>
                             <code>{breakable(entry.name)}</code>
+                            <a
+                                aria-label={`Permalink: ${entry.name}`}
+                                data-nav-link
+                                href={`#${entryId(idPrefix, entry.name)}`}
+                            >
+                                <SvgLink />
+                            </a>
                         </dt>{' '}
                         <Facts entry={entry} />
                         {(entry.description || entry.moreInfo) && (
@@ -153,7 +245,7 @@ export function PropsList({ entries, title, ...props }: { entries: PropsListEntr
                                 <MoreInfoLink href={entry.moreInfo} />
                             </dd>
                         )}
-                        {entry.signature && <Signature {...entry.signature} />}
+                        {entry.signature && <SignatureNotes {...entry.signature} />}
                     </div>
                 ))}
             </dl>

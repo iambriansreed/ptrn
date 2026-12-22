@@ -87,18 +87,30 @@ export function WebComponentApi({ tag }: { tag: string }) {
                         <Markup>{element.summary || element.description}</Markup>
                     )}
                     {!!element.attributes?.length && (
-                        <PropsList entries={element.attributes.map(entry)} title="Attributes" />
+                        <PropsList
+                            entries={element.attributes.map(entry)}
+                            idPrefix={`${element.tagName}-attribute`}
+                            title="Attributes"
+                        />
                     )}
-                    {!!element.events?.length && <PropsList entries={element.events.map(entry)} title="Events" />}
+                    {!!element.events?.length && (
+                        <PropsList
+                            entries={element.events.map(entry)}
+                            idPrefix={`${element.tagName}-event`}
+                            title="Events"
+                        />
+                    )}
                     {!!element.slots?.length && (
                         <PropsList
                             entries={element.slots.map((slot) => entry({ ...slot, name: slot.name || '(default)' }))}
+                            idPrefix={`${element.tagName}-slot`}
                             title="Slots"
                         />
                     )}
                     {!!element.cssParts?.length && (
                         <PropsList
                             entries={element.cssParts.map((part) => entry({ ...part, name: part.name || '' }))}
+                            idPrefix={`${element.tagName}-part`}
                             title="Parts"
                         />
                     )}

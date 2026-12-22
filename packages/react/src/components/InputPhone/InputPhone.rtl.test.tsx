@@ -100,7 +100,7 @@ describe('InputPhone (RTL)', () => {
         expect(button.querySelector('[aria-hidden] > span')).toBeInTheDocument();
     });
 
-    it('renders a hidden flag for the selected country and each menu option with renderFlag', () => {
+    it('renders a hidden flag for the selected country and each menu option', () => {
         const { getByRole } = render(
             <InputPhone
                 aria-label="Phone number input"
@@ -108,13 +108,12 @@ describe('InputPhone (RTL)', () => {
                 international
                 name="example-name"
                 onChange={() => {}}
-                renderFlag={(code) => <i data-test-flag={code} />}
                 value=""
             />,
         );
 
         const button = getByRole('combobox', { name: 'select country code' });
-        const selected = button.querySelector('[data-test-flag="GB"]');
+        const selected = button.querySelector('[data-ptrn="flag"][data-flag="gb"]');
         expect(selected).toBeInTheDocument();
         expect(selected?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
@@ -123,7 +122,7 @@ describe('InputPhone (RTL)', () => {
         // plain DOM queries: the floating menu has no layout in jsdom, so role queries skip it (and are slow on 200+ items)
         const options = Array.from(document.querySelectorAll('[role="option"]'));
         expect(options).toHaveLength(countryCodes.length);
-        options.forEach((option) => expect(option.querySelector('[data-test-flag]')).toBeInTheDocument());
+        options.forEach((option) => expect(option.querySelector('[data-leading] [aria-hidden] > *')).toBeInTheDocument());
     });
 });
 
@@ -360,27 +359,20 @@ describeBehaviors(spec, {
         );
         expect(input()).toHaveAccessibleName('Work phone');
     },
-    'render-flag': async () => {
+    'show-flags': async () => {
         const user = userEvent.setup();
         const { unmount } = render(<Subject />);
-        const defaultFlag = countryButton().querySelector('[data-ptrn="flag"]');
-        expect(defaultFlag).toHaveAttribute('data-flag', 'gb');
-        expect(defaultFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
-
-        unmount();
-        const custom = render(<Subject renderFlag={(code) => <i data-test-flag={code} />} />);
-        const flag = countryButton().querySelector('[data-test-flag="GB"]');
-        expect(flag).toBeInTheDocument();
+        const flag = countryButton().querySelector('[data-ptrn="flag"]');
+        expect(flag).toHaveAttribute('data-flag', 'gb');
         expect(flag?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
         await user.click(countryButton());
-        const optionFlag = optionFor('France').querySelector('[data-test-flag="FR"]');
-        expect(optionFlag).toBeInTheDocument();
+        const optionFlag = optionFor('France').querySelector('[data-ptrn="flag"]');
+        expect(optionFlag).toHaveAttribute('data-flag', 'fr');
         expect(optionFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
-        expect(document.querySelector('[data-ptrn="flag"]')).toBeNull();
 
-        custom.unmount();
-        render(<Subject renderFlag={false} />);
+        unmount();
+        render(<Subject showFlags={false} />);
         expect(countryButton().querySelector('[aria-hidden] > [data-ptrn="flag"]')).toBeNull();
         expect(countryButton()).toHaveTextContent('+44');
         await user.click(countryButton());

@@ -168,7 +168,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                                 <Fragment key={ref.id}>
                                     <h4 id={kebabCase(`reference-${ref.name}`)}>{ref.name}</h4>
                                     <Markup>{ref.description}</Markup>
-                                    <TypeProps props={ref.properties!} />
+                                    <TypeProps idPrefix={kebabCase(`reference-${ref.name}`)} props={ref.properties!} />
                                 </Fragment>
                             ))}
                         </>

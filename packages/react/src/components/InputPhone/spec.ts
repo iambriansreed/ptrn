@@ -113,9 +113,9 @@ export const spec: ComponentSpec = {
                 'The Field label names the input inside a Field, else aria-label, "Phone number input" by default; aria-describedby and aria-errormessage reach it.',
         },
         {
-            id: 'render-flag',
+            id: 'show-flags',
             description:
-                "A decorative flag, hidden from assistive technology, shows in the country button and beside each option: the country's Flag by default, what a renderFlag function returns, or none when renderFlag is false.",
+                "A decorative flag, hidden from assistive technology, shows in the country button and beside each option, unless showFlags is false.",
         },
         {
             id: 'international',

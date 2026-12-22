@@ -28,7 +28,7 @@ ptrn is an independent implementation of the U.S. Web Design System (USWDS). It 
 - **One theme.** The nine real estate brand themes are removed. The remaining theme, formerly `anywhere`, became `nowhere`.
 - **USWDS tokens.** The `nowhere` theme and its design tokens were then removed too. The styles now use the USWDS design tokens, exported from the USWDS Design Kit in Figma.
 - **USWDS icons.** The original icon sets were replaced by the icons of the U.S. Web Design System (USWDS).
-- **Country icons removed.** The `country` icon set (flags and currency symbols) was dropped. `InputPhone` draws its flags with the `Flag` component instead, or with the consumer's own `renderFlag`.
+- **Country icons removed.** The `country` icon set (flags and currency symbols) was dropped. `InputPhone` draws its flags with the `Flag` component instead.
 - **Third-party logos removed.** The `brand` icon set (payment networks, social platforms, app stores) was dropped.
 - **De-branded.** Organization URLs, internal domains, issue trackers and contact addresses are removed.
 

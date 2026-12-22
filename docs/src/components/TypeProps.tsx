@@ -30,16 +30,20 @@ const GROUPS: { title: string; has: (name: string) => boolean }[] = [
 ];
 
 /** A React type's properties as reference entries: its own props first, then its events, then its ARIA attributes. */
-export function TypeProps({ props }: { props: TypePropertyDemo[] }) {
+export function TypeProps({ idPrefix = 'prop', props }: { idPrefix?: string; props: TypePropertyDemo[] }) {
     const sorted = sortProps(props);
     const own = sorted.filter((prop) => !GROUPS.some((group) => group.has(prop.name)));
 
     return (
         <div data-type-props>
-            {!!own.length && <PropsList entries={own.map(entry)} />}
+            {!!own.length && <PropsList entries={own.map(entry)} idPrefix={idPrefix} />}
             {GROUPS.map(({ title, has }) => {
                 const group = sorted.filter((prop) => has(prop.name));
-                return !!group.length && <PropsList entries={group.map(entry)} key={title} title={title} />;
+                return (
+                    !!group.length && (
+                        <PropsList entries={group.map(entry)} idPrefix={idPrefix} key={title} title={title} />
+                    )
+                );
             })}
         </div>
     );

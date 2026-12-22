@@ -125,19 +125,48 @@ test("a value field takes only what the component's own input takes", async ({ p
     await expect(page.locator('[data-main-example]')).toContainText('Option 2');
 });
 
-test('a function says what it is called with and returns', async ({ page }) => {
-    await page.goto('/components/input-phone');
+test('a function opens its signature, and the page keeps the parameter notes', async ({ page }) => {
+    await gotoUrl(page, '/components/input-phone');
 
-    const entry = page
-        .locator('[data-type-props] [data-entry]')
-        .filter({ has: page.locator('dt', { hasText: /^renderFlag\s*$/ }) })
-        .first();
+    const entry = page.locator('#prop-onChange');
+    const pill = entry.getByRole('button', { name: 'function, signature of onChange' });
+    const signature = page.locator('[data-props-list] [data-signature]');
+    await expect(pill).toHaveText('function');
+    await expect(entry.locator('[data-signature-notes] li').last()).toContainText('The two-letter code of the number');
+    await expect(signature).toHaveCount(0);
 
-    await expect(entry.locator('[data-fact="type"] code')).toHaveText(['function', 'boolean']);
-    await expect(entry.locator('[data-signature] > code')).toHaveText(
-        '(countryCode: SupportedCountryCode) => ReactNode',
-    );
-    await expect(entry.locator('[data-signature] li')).toContainText('The two-letter code of the country');
+    await pill.click();
+    await expect(pill).toHaveAttribute('aria-expanded', 'true');
+    await expect(signature).toHaveText('( next: string | undefined, countryCode: SupportedCountryCode, ) => void');
+
+    // Opening another closes the first; Escape closes it and leaves focus on the pill.
+    const other = page.locator('#prop-inputRef').getByRole('button', { name: /^function/ });
+    await other.click();
+    await expect(signature).toHaveText('(instance: HTMLInputElement | null) => void');
+    await page.keyboard.press('Escape');
+    await expect(signature).toHaveCount(0);
+    await expect(other).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(signature).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(signature).toHaveCount(0);
+});
+
+test('an open signature stays inside its column on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    for (const slug of ['input-phone', 'table', 'button']) {
+        await gotoUrl(page, `/components/${slug}`);
+        for (const pill of await page.locator('[data-type-props] [data-function]').all()) {
+            await pill.click();
+            const outside = await page.locator('[data-signature]').evaluate((panel) => {
+                const list = panel.closest('[data-props-list]')!.getBoundingClientRect();
+                const box = panel.getBoundingClientRect();
+                return box.left < list.left - 1 || box.right > list.right + 1 || panel.scrollWidth > panel.clientWidth;
+            });
+            expect(outside, `${slug}: ${await pill.getAttribute('aria-label')}`).toBe(false);
+            await page.keyboard.press('Escape');
+        }
+    }
 });
 
 test('a focused phone number draws one ring, around the field', async ({ page }) => {
@@ -162,3 +191,46 @@ test('a focused phone number draws one ring, around the field', async ({ page })
     });
     expect(rings).toHaveLength(1);
 });
+
+test('each prop has a permalink, and none is listed under "On this page"', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await gotoUrl(page, '/components/input-phone');
+
+    const entry = page.locator('#prop-showFlags');
+    const permalink = entry.getByRole('link', { name: 'Permalink: showFlags' });
+    await expect(permalink).toHaveCSS('opacity', '0');
+    await entry.hover();
+    await expect(permalink).toHaveCSS('opacity', '1');
+
+    await permalink.click();
+    await expect(page).toHaveURL(/#prop-showFlags$/);
+    await expect(entry).toBeInViewport();
+
+    const rail = page.locator('[data-page-rail]');
+    await expect(rail.getByRole('link', { name: 'Props' })).toBeVisible();
+    await expect(rail.locator('a[href^="#prop-"]')).toHaveCount(0);
+
+    // Loading the address goes straight to the prop.
+    await page.reload();
+    await expect(entry).toBeInViewport();
+});
+
+for (const { name, slug } of components) {
+    test(`${name} permalinks each have an id of their own`, async ({ page }) => {
+        const repeated = () =>
+            page.evaluate(() => {
+                const ids = [...document.querySelectorAll('[data-props-list] [data-entry]')].map(({ id }) => id);
+                return ids.filter((id) => document.querySelectorAll(`[id="${id}"]`).length !== 1);
+            });
+
+        await gotoUrl(page, `/components/${slug}`);
+        expect(await repeated(), 'React props').toEqual([]);
+
+        const webComponentTab = page.getByRole('tab', { name: 'Web Component' });
+        if (await webComponentTab.isEnabled()) {
+            await webComponentTab.click();
+            await expect(page.locator('[data-wc-api] [data-entry]').first()).toBeAttached();
+            expect(await repeated(), 'Web Component members').toEqual([]);
+        }
+    });
+}
