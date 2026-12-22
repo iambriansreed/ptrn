@@ -62,7 +62,12 @@ export function ComponentPageExample() {
                     </CodeExample>
                 </ErrorLogContext>
             )}
-            {component.showExample && <DemoControls props={component.disableProps === true ? [] : props} />}
+            {component.showExample && (
+                <DemoControls
+                    html={framework === 'web-component' && webComponent ? html : undefined}
+                    props={component.disableProps === true ? [] : props}
+                />
+            )}
             {component.props?.length > 0 && (
                 <>
                     <div data-heading-row>

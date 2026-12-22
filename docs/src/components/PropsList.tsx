@@ -1,7 +1,7 @@
 import { useId } from '@ptrn/react/hooks/useId';
 import { ReactNode } from 'react';
 import { Markup } from 'components/Markup';
-import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
+import { MoreInfoLink } from 'components/MoreInfoLink';
 
 export type PropsListEntry = {
     name: string;
@@ -23,24 +23,6 @@ const SHOWN_MEMBERS = 8;
 /** A break after each camel hump and hyphen, so a long name wraps between its words when its column is narrow. */
 const breakable = (name: string) =>
     name.split(/(?<=[a-z])(?=[A-Z])|(?<=-)/).flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
-
-/**
- * The description with its reference page, such as an MDN entry, as its last words: "The id of the element. More info."
- * Most entries have one, so its accessible name says whose it is (2.4.4).
- */
-const withMoreInfo = ({ name, description = '', moreInfo }: PropsListEntry) => {
-    if (!moreInfo) return description;
-    const { target, rel } = EXTERNAL_LINK_PROPS;
-    const label = `More info about ${name} (opens in a new tab)`;
-    const link = `<a aria-label="${label}" data-more-info href="${moreInfo}" rel="${rel}" target="${target}">More info</a>.`;
-
-    const text = description.trim();
-    if (!text) return link;
-    // After a list or a code block the link is a paragraph of its own, or it would join the last item.
-    const lastBlock = text.split(/\n\s*\n/).pop()!;
-    if (/^\s*([-*+]|\d+\.)\s|^\s*```|```$/m.test(lastBlock)) return `${text}\n\n${link}`;
-    return `${text}${/[.!?:]$/.test(text) ? '' : '.'} ${link}`;
-};
 
 function Type({ members }: { members: string[] }) {
     if (members.length <= LONG_UNION) return <code>{members.join(' | ')}</code>;
@@ -66,10 +48,10 @@ const facts = (entry: PropsListEntry) => {
 };
 
 /**
- * Props, attributes, events, slots or parts, set as reference entries: the name hangs in a left column, and beside it
- * runs the description, then its facts (type, default, range), one to a line. It is a description list rather than a
- * table because an entry is read on its own, and because text wraps where table columns have to scroll. Used by the
- * React props (TypeProps) and the Web Component reference (WebComponentApi).
+ * Props, attributes, events, slots or parts, set as reference entries in one column: the name, the description with its
+ * reference link as the last words, then the type, default and range, one to a line. It is a description list rather
+ * than a table because an entry is read on its own, and because text wraps where table columns have to scroll. Used by
+ * the React props (TypeProps) and the Web Component reference (WebComponentApi).
  */
 // eslint-disable-next-line react/no-multi-comp
 export function PropsList({ entries, title, ...props }: { entries: PropsListEntry[]; title?: string }) {
@@ -87,10 +69,15 @@ export function PropsList({ entries, title, ...props }: { entries: PropsListEntr
                     <div data-entry key={entry.name}>
                         <dt>
                             <code>{breakable(entry.name)}</code>
-                            {entry.required && <em>required</em>}
+                            {entry.required && <span data-required>required</span>}
                         </dt>
                         <dd>
-                            <Markup data-description>{withMoreInfo(entry)}</Markup>
+                            {(entry.description || entry.moreInfo) && (
+                                <div data-description>
+                                    <Markup>{entry.description}</Markup>{' '}
+                                    <MoreInfoLink href={entry.moreInfo} name={entry.name} />
+                                </div>
+                            )}
                             {facts(entry).map(([label, value]) => (
                                 <div data-fact key={label}>
                                     <span>{label}</span>

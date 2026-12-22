@@ -48,16 +48,28 @@ for (const width of [1440, 1024, 390]) {
     });
 }
 
-test('the props panel under the demo changes the demo', async ({ page }) => {
+test('the demo footer changes, copies and resets the demo', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await gotoUrl(page, '/components/button');
 
-    const toggle = page.getByRole('button', { name: 'Change props' });
-    const label = page.getByTestId('label-Input').getByRole('textbox');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    const footer = page.locator('[data-demo-controls]');
+    const label = footer.getByTestId('label-Input').getByRole('textbox');
+    const demo = page.locator('[data-main-example]');
     await expect(label).toHaveCount(0);
 
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await footer.getByRole('button', { name: 'Change props' }).click();
     await label.fill('Save the draft');
-    await expect(page.locator('[data-main-example]').getByRole('button', { name: 'Save the draft' })).toBeVisible();
+    await expect(demo.getByRole('button', { name: 'Save the draft' })).toBeVisible();
+
+    await footer.getByRole('button', { name: 'Copy code' }).click();
+    await expect
+        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+        .toMatch(/^<Button[\s\S]*label="Save the draft"/);
+
+    await footer.getByRole('button', { name: 'Reset' }).click();
+    await expect(demo.getByRole('button', { name: 'Example label' })).toBeVisible();
+    await expect(label).toHaveValue('Example label');
+
+    await footer.getByRole('button', { name: 'Hide props' }).click();
+    await expect(label).toHaveCount(0);
 });
