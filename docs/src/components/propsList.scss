@@ -14,9 +14,10 @@
     }
 
     [data-entry] {
-        padding-block: var(--usa-spacing-205);
+        // The end padding is for the pills: a line of a wrapped one is broken before its own end padding is counted.
+        padding: var(--usa-spacing-205) var(--usa-spacing-1) var(--usa-spacing-205) 0;
         border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
-        font: 400 var(--usa-font-size-mono-5) / 24px var(--usa-font-family-mono);
+        font: 400 var(--usa-font-size-mono-5) / 28px var(--usa-font-family-mono);
     }
 
     dt,
@@ -25,7 +26,7 @@
         margin: 0;
     }
 
-    // Lines are as tall as the entry's own 24px. The smaller type on them takes less, so it never adds a fraction.
+    // Lines are as tall as the entry's own 28px. The smaller type on them takes less, so it never adds a fraction.
     dt code,
     [data-facts] :is(span, code, button) {
         line-height: 1;
@@ -50,10 +51,21 @@
         font-size: var(--usa-font-size-mono-3);
         color: var(--docs-muted);
 
+        // Each value is a neutral pill, the Tag the Variants section names its values with. A long one wraps, and each
+        // of its lines keeps the pill's ends.
         code {
+            padding: 4px var(--usa-spacing-1);
+            border-radius: var(--theme-border-radius-md);
+            background: var(--theme-color-base-lighter);
+            box-decoration-break: clone;
             font-size: inherit;
             font-weight: 500;
-            color: var(--theme-body-text-color);
+            color: var(--theme-color-base-darker);
+        }
+
+        // A plain value, such as `x-small`, moves to the next line whole, rather than breaking at its hyphens.
+        [data-word] {
+            white-space: nowrap;
         }
     }
 
@@ -86,6 +98,47 @@
 
         code {
             font-size: 0.9em;
+        }
+    }
+
+    [data-signature] {
+        // Out to the rules' end, past the entry's end padding.
+        margin: var(--usa-spacing-105) calc(-1 * var(--usa-spacing-1)) 0 0;
+        font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+
+        > code {
+            display: block;
+            padding: var(--usa-spacing-1) var(--usa-spacing-105);
+            border-radius: var(--theme-border-radius-md);
+            background: var(--docs-surface);
+            font-size: var(--usa-font-size-mono-3);
+            line-height: 22px;
+            white-space: pre-wrap;
+        }
+
+        ul {
+            max-width: 72ch;
+            margin: var(--usa-spacing-1) 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        // A name and its note share a line, and the note wraps under itself.
+        li {
+            padding-left: var(--usa-spacing-2);
+            text-indent: calc(-1 * var(--usa-spacing-2));
+        }
+
+        li > code {
+            margin-right: var(--usa-spacing-05);
+            font-size: var(--usa-font-size-mono-3);
+            font-weight: 500;
+        }
+
+        // Each note is one paragraph of Markdown, set as part of its line.
+        :is([data-prose], [data-prose] > p) {
+            display: inline;
+            font: inherit;
         }
     }
 

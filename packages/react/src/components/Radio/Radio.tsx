@@ -12,6 +12,8 @@ export type RadioProps = Omit<FieldControlProps<string, ChangeEvent<HTMLInputEle
     /**
      * The function to call when the radio is checked.
      *
+     * @param checked Whether it is now checked.
+     * @param event The input's change event.
      * @required
      */
     onChange: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void;

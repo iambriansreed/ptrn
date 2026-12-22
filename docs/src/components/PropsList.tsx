@@ -2,6 +2,7 @@ import { useId } from '@ptrn/react/hooks/useId';
 import { Fragment, useState } from 'react';
 import { Markup } from 'components/Markup';
 import { MoreInfoLink } from 'components/MoreInfoLink';
+import { FunctionSignature } from 'src/meta';
 
 export type PropsListEntry = {
     name: string;
@@ -14,6 +15,8 @@ export type PropsListEntry = {
     default?: string;
     minimum?: number;
     maximum?: number;
+    /** What a function is called with and returns. The type then says "function" and this spells it out. */
+    signature?: FunctionSignature;
 };
 
 // A union longer than this (role takes 80 values) opens on its first members, with the rest behind a disclosure.
@@ -36,16 +39,53 @@ function Type({ members }: { members: string[] }) {
     return (
         <span data-fact="type">
             <span data-sr-only>Type: </span>
-            <code>{shown.join(' | ')}</code>
+            {shown.map((member, index) => (
+                <Fragment key={member}>
+                    {index > 0 && <span data-sr-only> or </span>}
+                    <code data-word={/^[\w-]{1,28}$/.test(member) || undefined}>{member}</code>{' '}
+                </Fragment>
+            ))}
             {long && (
-                <>
-                    {' '}
-                    <button aria-expanded={open} data-more onClick={() => setOpen(!open)} type="button">
-                        {open ? 'Show fewer' : `and ${members.length - SHOWN_MEMBERS} more`}
-                    </button>
-                </>
+                <button aria-expanded={open} data-more onClick={() => setOpen(!open)} type="button">
+                    {open ? 'Show fewer' : `and ${members.length - SHOWN_MEMBERS} more`}
+                </button>
             )}
         </span>
+    );
+}
+
+// A signature longer than this puts each parameter on a line of its own, as a formatter would.
+const LONG_SIGNATURE = 64;
+
+/** A function's signature as code, then what its parameters and its result mean where the source says. */
+// eslint-disable-next-line react/no-multi-comp
+function Signature({ params, returns, returnsDescription }: FunctionSignature) {
+    const written = params.map(({ name, optional, type }) => `${name}${optional ? '?' : ''}: ${type}`);
+    const line = `(${written.join(', ')}) => ${returns}`;
+    const described = params.filter(({ description }) => description);
+
+    return (
+        <dd data-signature>
+            <code>
+                {line.length > LONG_SIGNATURE && params.length > 1
+                    ? `(\n${written.map((param) => `    ${param},\n`).join('')}) => ${returns}`
+                    : line}
+            </code>
+            {(!!described.length || returnsDescription) && (
+                <ul>
+                    {described.map(({ name, description }) => (
+                        <li key={name}>
+                            <code>{name}</code> <Markup as="span">{description}</Markup>
+                        </li>
+                    ))}
+                    {returnsDescription && (
+                        <li>
+                            <code>returns</code> <Markup as="span">{returnsDescription}</Markup>
+                        </li>
+                    )}
+                </ul>
+            )}
+        </dd>
     );
 }
 
@@ -113,6 +153,7 @@ export function PropsList({ entries, title, ...props }: { entries: PropsListEntr
                                 <MoreInfoLink href={entry.moreInfo} />
                             </dd>
                         )}
+                        {entry.signature && <Signature {...entry.signature} />}
                     </div>
                 ))}
             </dl>

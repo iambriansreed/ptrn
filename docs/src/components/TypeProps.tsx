@@ -2,11 +2,13 @@ import { TypePropertyDemo } from '@ptrn/react/utils/demo';
 import { PropsList, PropsListEntry } from 'components/PropsList';
 import { sortProps, typeMembers } from 'utils/typeProps';
 
-const typeOf = ({ type, options }: TypePropertyDemo): string[] | undefined => {
+const typeOf = ({ type, options, signature }: TypePropertyDemo): string[] | undefined => {
     if (type === 'multiline') return ['string'];
     if (type === 'string,boolean') return ['string', 'boolean'];
     if (!type) return options?.map(String);
-    return typeof type === 'string' ? typeMembers(type) : type.map(String);
+    if (typeof type !== 'string') return type.map(String);
+    // The signature is spelled out under the description, so in the type it is only "function".
+    return typeMembers(type).map((member) => (signature && member.includes('=>') ? 'function' : member));
 };
 
 const entry = (prop: TypePropertyDemo): PropsListEntry => ({
@@ -18,6 +20,7 @@ const entry = (prop: TypePropertyDemo): PropsListEntry => ({
     default: prop.default?.toString(),
     minimum: prop.minimum,
     maximum: prop.maximum,
+    signature: prop.signature,
 });
 
 // The props every component shares (event handlers, ARIA attributes) sit apart from the ones that are its own.

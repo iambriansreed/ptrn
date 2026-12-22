@@ -179,6 +179,7 @@ export type FieldControlProps<
     /**
      * The function to call when the value changes.
      *
+     * @param next The new value, to pass back as `value`.
      * @required
      */
     onChange: (next: ValueType | undefined, event?: ChangeContext) => void;

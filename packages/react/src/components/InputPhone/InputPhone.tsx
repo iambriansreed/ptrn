@@ -76,6 +76,8 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
          * Fires as the number is typed or cleared, with the value to show, formatted for the country unless
          * disableFormatting, and the country code it belongs to.
          *
+         * @param next The number as the input shows it, to pass back as `value`. Undefined once it is cleared.
+         * @param countryCode The two-letter code of the number's country, such as `US`.
          * @required
          */
         onChange: (next: string | undefined, countryCode: SupportedCountryCode) => void;
@@ -96,13 +98,16 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
          */
         disableFormatting?: boolean;
         /**
-         * The decorative flag shown in the country button and beside each country in the menu, which only an
-         * `international` field has. `true`, the default, shows the country's Flag, `false` shows no flags, and a
-         * function renders your own flag (or any icon) for a country. Either way the flag is hidden from assistive
-         * technology.
+         * The flag shown in the country button and beside each country in the menu, which only an `international` field
+         * has. It is decorative, so it is hidden from assistive technology.
+         *
+         * - `true` shows the country's Flag.
+         * - `false` shows no flags.
+         * - A function returns your own flag, or any icon, for each country.
          *
          * @default true
          * @type ((countryCode: SupportedCountryCode) => ReactNode) | boolean
+         * @param countryCode The two-letter code of the country to draw a flag for, such as `US`.
          */
         renderFlag?: boolean | ((countryCode: SupportedCountryCode) => ReactNode);
         /**

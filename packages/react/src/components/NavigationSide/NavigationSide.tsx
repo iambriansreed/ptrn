@@ -54,7 +54,8 @@ export type NavigationSideProps = CommonProps<'aria-label' | 'id' | 'owner'> & {
      * Runs when a link is followed, with the item. Call `event.preventDefault()` to route in a single-page app instead
      * of loading the page.
      *
-     * @type (item: NavigationSideItem, event: MouseEvent) => void
+     * @param item The item whose link was followed.
+     * @param event The link's click event.
      */
     onNavigate?: (item: NavigationSideItem, event: MouseEvent<HTMLAnchorElement>) => void;
 };

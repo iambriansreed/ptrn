@@ -75,6 +75,21 @@ export type TypeProperty = {
     maximum?: number;
     example?: string;
     arrayType?: string;
+    /** What a function is called with and what it returns, for a prop that takes one (`onChange`, `renderFlag`). */
+    signature?: FunctionSignature;
+};
+
+export type FunctionSignature = {
+    params: {
+        name: string;
+        type: string;
+        optional?: boolean;
+        /** From the prop's `@param` tag. */
+        description?: string;
+    }[];
+    returns: string;
+    /** From the prop's `@returns` tag. */
+    returnsDescription?: string;
 };
 
 export type ComponentMeta = BaseMeta & {

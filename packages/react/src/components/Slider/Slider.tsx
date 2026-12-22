@@ -56,6 +56,10 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
      * Optional function to format the display of each number.
      *
      * Useful for currency and percentages.
+     *
+     * @param value The number to format.
+     * @param context Which number it is: an end of the scale, or a handle of a range slider.
+     * @returns The text to show, such as `$50`.
      */
     formatNumber?: (value: number, context?: 'max' | 'min' | 'rangeEnd' | 'rangeStart') => string;
     /**

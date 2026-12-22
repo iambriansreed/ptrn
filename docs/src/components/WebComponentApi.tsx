@@ -3,6 +3,7 @@ import { Markup } from 'components/Markup';
 import { PropsList, PropsListEntry } from 'components/PropsList';
 import { webComponents } from 'src/wc';
 import { splitMoreInfo } from 'utils/moreInfo';
+import { typeMembers as unionMembers } from 'utils/typeProps';
 
 type Typed = { name: string; type?: { text: string }; default?: string; description?: string };
 type Named = { name?: string; description?: string };
@@ -32,7 +33,7 @@ const ownerTag = (tagName: string) =>
         .filter((tag) => tagName === tag || tagName.startsWith(`${tag}-`))
         .sort((a, b) => b.length - a.length)[0];
 
-/** A type's members: one per value of a union of string literals (`'large' | 'small'`), else the whole type. */
+/** A type's members: one per value of a union of string literals (`'large' | 'small'`), else one per type. */
 const typeMembers = (text?: string) => {
     if (!text) return undefined;
     // An attribute that can be absent is optional, which the entry says by not being required; the type need not.
@@ -41,7 +42,7 @@ const typeMembers = (text?: string) => {
         .map((member) => member.trim())
         .filter((member) => member !== 'undefined' && member !== 'null');
     const literals = members.every((member) => /^'[^']*'$/.test(member));
-    return literals ? members.map((member) => member.slice(1, -1)) : [members.join(' | ')];
+    return literals ? members.map((member) => member.slice(1, -1)) : unionMembers(members.join(' | '));
 };
 
 /** A default as the React props show it: the value without its quotes, or nothing when there is none or it is empty. */

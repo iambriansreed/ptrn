@@ -124,3 +124,41 @@ test("a value field takes only what the component's own input takes", async ({ p
     await page.getByRole('option', { name: 'Option 2' }).filter({ visible: true }).click();
     await expect(page.locator('[data-main-example]')).toContainText('Option 2');
 });
+
+test('a function says what it is called with and returns', async ({ page }) => {
+    await page.goto('/components/input-phone');
+
+    const entry = page
+        .locator('[data-type-props] [data-entry]')
+        .filter({ has: page.locator('dt', { hasText: /^renderFlag\s*$/ }) })
+        .first();
+
+    await expect(entry.locator('[data-fact="type"] code')).toHaveText(['function', 'boolean']);
+    await expect(entry.locator('[data-signature] > code')).toHaveText(
+        '(countryCode: SupportedCountryCode) => ReactNode',
+    );
+    await expect(entry.locator('[data-signature] li')).toContainText('The two-letter code of the country');
+});
+
+test('a focused phone number draws one ring, around the field', async ({ page }) => {
+    await page.goto('/components/input-phone');
+
+    const input = page.locator('[data-main-example] [data-ptrn="input-phone"] input').filter({ visible: true }).first();
+    await input.click();
+    await expect(input).toBeFocused();
+
+    // The input and everything around it, up to the demo, that paints an outline.
+    const rings = await input.evaluate((element) => {
+        const drawn: string[] = [];
+        for (
+            let node: Element | null = element;
+            node && !node.matches('[data-main-example]');
+            node = node.parentElement
+        ) {
+            const { outlineStyle, outlineWidth } = getComputedStyle(node);
+            if (outlineStyle !== 'none' && parseFloat(outlineWidth) > 0) drawn.push(node.outerHTML.slice(0, 80));
+        }
+        return drawn;
+    });
+    expect(rings).toHaveLength(1);
+});
