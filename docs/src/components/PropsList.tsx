@@ -23,7 +23,6 @@ const SHOWN_MEMBERS = 8;
 const breakable = (name: string) =>
     name.split(/(?<=[a-z])(?=[A-Z])|(?<=-)/).flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
 
-// eslint-disable-next-line react/no-multi-comp
 function Type({ members }: { members: string[] }) {
     if (members.length <= LONG_UNION) return <code>{members.join(' | ')}</code>;
     return (
@@ -43,6 +42,7 @@ function Type({ members }: { members: string[] }) {
  * than a table because an entry is read on its own, and because text wraps where table columns have to scroll. Used by
  * the React props (TypeProps) and the Web Component reference (WebComponentApi).
  */
+// eslint-disable-next-line react/no-multi-comp
 export function PropsList({ entries, title, ...props }: { entries: PropsListEntry[]; title?: string }) {
     const titleId = useId();
 
