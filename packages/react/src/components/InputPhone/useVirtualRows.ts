@@ -45,6 +45,8 @@ export function useVirtualRows(count: number, activeIndex: number, visibleRows: 
     const [scrollTop, setScrollTop] = useState(0);
     const rowHeight = useRef(FALLBACK_ROW_HEIGHT);
     const [, remeasured] = useState(0);
+    /** Whether the list has been laid out since it mounted. */
+    const shown = useRef(false);
     /** A scroll position this hook chose, for the list to take once the rows rendered for it make it reachable. */
     const wanted = useRef<number | null>(null);
 
@@ -84,22 +86,29 @@ export function useVirtualRows(count: number, activeIndex: number, visibleRows: 
     const start = Math.max(0, firstVisible - OVERSCAN);
     const end = Math.min(count, lastVisible + OVERSCAN);
 
-    // Rows are the same height (ListItem truncates its label to one line), so one measured row sizes them all.
+    // Rows are the same height (ListItem truncates its label to one line), so one measured row sizes them all. The list
+    // mounts hidden (useFloating keeps it display: none until it has a place), where nothing has a height and
+    // scrollIntoView does nothing, so this looks after every render and puts the active row in view once the list shows.
+    // It settles in one pass: the next render finds the height it just stored.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useLayoutEffect(() => {
         const row = list?.firstElementChild as HTMLElement | null;
         const measured = row?.offsetHeight;
-        if (measured && measured !== rowHeight.current) {
-            // The scroll position was worked out with the old height: keep it on the same row, and the active row in
-            // view.
-            const scaled = (scrollTop / rowHeight.current) * measured;
-            const next =
-                activeIndex < 0 ? scaled : nearest(activeIndex * measured, measured, scaled, list?.clientHeight || 0);
+        if (!list || !measured) {
+            shown.current = false;
+            return;
+        }
+        if (shown.current && measured === rowHeight.current) return;
+        shown.current = true;
+        // A scroll position worked out with another height is kept on the same row.
+        const scaled = (scrollTop / rowHeight.current) * measured;
+        const next = activeIndex < 0 ? scaled : nearest(activeIndex * measured, measured, scaled, list.clientHeight);
+        if (measured !== rowHeight.current) {
             rowHeight.current = measured;
             remeasured((n) => n + 1);
-            scrollTo(next);
         }
-        // scrollTo is a plain function remade each render; it only sets state.
-    }, [list, scrollTop, activeIndex]);
+        scrollTo(next);
+    });
 
     // Bring the active row into the rendered rows. A row already rendered scrolls itself into view (the list's arrow
     // keys call scrollIntoView), so only a jump past the rendered rows is handled here.
