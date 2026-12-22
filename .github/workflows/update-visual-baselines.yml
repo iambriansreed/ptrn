@@ -1,8 +1,15 @@
-# Renders a fresh set of visual regression baselines on the platform CI compares against (Linux, Playwright's pinned
-# Chromium) for the branch it runs on, then opens a pull request into that branch with the shots that are new or
-# changed. Changed shots appear in the pull request with the old and new images side by side, so each one is reviewed
-# before it lands; nothing is committed to the branch itself. Run it after an intended visual change, never to make a
-# red check pass unreviewed. The same shots are also uploaded as the visual-baselines artifact.
+# Opens a pull request into the branch it runs on with new visual regression baselines. Changed shots appear in it with
+# the old and new images side by side, so each one is reviewed before it lands; nothing is committed to the branch
+# itself. Run it after an intended visual change, never to make a red check pass unreviewed.
+#
+# The baselines come from one of two places:
+#   - by default, the screenshots CI took when its visual jobs failed on the branch's latest commit. They were rendered
+#     on the platform CI compares on, so there is nothing to render again and this takes about a minute. It stops if CI
+#     hasn't run on that commit or its visual jobs haven't finished (see scripts/ci-baselines.mjs);
+#   - with "Render every screenshot again", a full render on the same platform, about ten minutes. For when CI has no
+#     run to use, or for a Playwright upgrade, where shots that still pass may have drifted within the tolerance.
+#
+# The same shots are also uploaded as the visual-baselines artifact.
 #
 # Needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General), which the release
 # workflow already uses. A pull request the workflow opens doesn't start CI by itself; merging it into the branch does.
@@ -11,6 +18,11 @@ name: Update visual baselines
 
 on:
     workflow_dispatch:
+        inputs:
+            render:
+                description: Render every screenshot again (about 10 minutes) instead of using CI's
+                type: boolean
+                default: false
 
 permissions:
     contents: read
@@ -22,6 +34,7 @@ concurrency:
 jobs:
     render:
         name: Render baselines (${{ matrix.theme }})
+        if: inputs.render
         runs-on: ubuntu-latest
         timeout-minutes: 25
         # One job per theme, as in CI's visual job, so the four render side by side instead of one after another.
@@ -52,9 +65,12 @@ jobs:
     pull-request:
         name: Open a baselines pull request
         needs: render
+        # The render is skipped when CI's screenshots are used.
+        if: ${{ !cancelled() && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
         runs-on: ubuntu-latest
         timeout-minutes: 10
         permissions:
+            actions: read
             contents: write
             pull-requests: write
         env:
@@ -63,8 +79,12 @@ jobs:
             SCREENSHOTS: docs/tests/visual/__screenshots__
         steps:
             - uses: actions/checkout@v7
+            - name: Collect the screenshots CI took
+              if: ${{ !inputs.render }}
+              run: node scripts/ci-baselines.mjs "$GITHUB_REPOSITORY" "$BASE" "$GITHUB_SHA" "$RUNNER_TEMP/baselines"
             # Every theme's screenshot names end in its theme, so the four sets merge without clashing.
             - uses: actions/download-artifact@v8
+              if: inputs.render
               with:
                   pattern: visual-baselines-*
                   merge-multiple: true
@@ -73,11 +93,13 @@ jobs:
               with:
                   name: visual-baselines
                   path: ${{ runner.temp }}/baselines
+                  if-no-files-found: ignore
                   retention-days: 7
             - name: Commit the new and changed shots to a baselines branch
               id: commit
               run: |
-                  cp "$RUNNER_TEMP"/baselines/*.png "$SCREENSHOTS/"
+                  # No screenshots means every visual job passed.
+                  find "$RUNNER_TEMP/baselines" -name '*.png' -exec cp -t "$SCREENSHOTS/" {} +
                   git add "$SCREENSHOTS"
                   git diff --cached --name-status -- "$SCREENSHOTS" > "$RUNNER_TEMP/changes.txt"
                   if [ ! -s "$RUNNER_TEMP/changes.txt" ]; then
@@ -90,7 +112,7 @@ jobs:
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
                   git checkout -b "$HEAD_BRANCH"
                   git commit -q -m "test(docs): update the visual baselines for $BASE" \
-                      -m "Rendered by the Update visual baselines workflow, run $GITHUB_RUN_ID."
+                      -m "From the Update visual baselines workflow, run $GITHUB_RUN_ID."
                   # The branch belongs to this workflow: each run replaces what the last one pushed.
                   git push --force origin "$HEAD_BRANCH"
                   {
@@ -111,7 +133,7 @@ jobs:
                   modified=$(awk '$1 == "M"' "$RUNNER_TEMP/changes.txt" | wc -l)
                   body="$RUNNER_TEMP/body.md"
                   {
-                      echo "Visual baselines for \`$BASE\`, rendered on CI's platform by [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Merge this into \`$BASE\` once every change below is one you meant."
+                      echo "Visual baselines for \`$BASE\`, collected by [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Merge this into \`$BASE\` once every change below is one you meant."
                       echo
                       if [ "$modified" -gt 0 ]; then
                           echo "## ⚠️ $modified changed: check each one"
