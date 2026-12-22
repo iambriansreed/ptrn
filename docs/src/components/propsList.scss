@@ -1,8 +1,7 @@
 // The props reference (PropsList) and the demo's controls (DemoControls).
 
-// Reference entries in one column: the name, the description at reading size, then the type and default, one to a line.
-// Type and space tell the parts apart, so there are no cells, tints or tags, and nothing in an entry has a width that
-// could push it sideways.
+// Reference entries in one column. The first line runs as text (the name, a dot, the type, the default) and wraps like
+// it, so nothing in an entry has a width that could push it sideways. The description sits under it at reading size.
 [data-props-list] {
     code {
         font-family: var(--usa-font-family-mono);
@@ -15,35 +14,73 @@
     }
 
     [data-entry] {
-        display: grid;
-        gap: var(--usa-spacing-1);
-        padding-block: var(--usa-spacing-3);
+        padding-block: var(--usa-spacing-205);
         border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+        font: 400 var(--usa-font-size-mono-5) / 24px var(--usa-font-family-mono);
     }
 
-    dt {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0 var(--usa-spacing-105);
-        font: 600 var(--usa-font-size-mono-5) / 24px var(--usa-font-family-mono);
+    dt,
+    [data-facts] {
+        display: inline;
+        margin: 0;
     }
 
-    [data-required] {
-        font: 400 var(--usa-font-size-sans-3) / 24px var(--usa-font-family-body);
+    // Lines are as tall as the entry's own 24px. The smaller type on them takes less, so it never adds a fraction.
+    dt code,
+    [data-facts] :is(span, code, button) {
+        line-height: 1;
+    }
+
+    dt code {
+        font-size: var(--usa-font-size-mono-5);
+        font-weight: 700;
+    }
+
+    // The dot is held to the first word after it, so it never ends a line.
+    [data-facts]::before {
+        content: '\2022\a0';
+        margin-inline: var(--usa-spacing-05);
+        font-size: var(--usa-font-size-mono-3);
+        line-height: 1;
         color: var(--docs-muted);
     }
 
-    dd {
-        margin: 0;
-        min-width: 0;
+    [data-fact] {
+        margin-right: var(--usa-spacing-1);
+        font-size: var(--usa-font-size-mono-3);
+        color: var(--docs-muted);
+
+        code {
+            font-size: inherit;
+            font-weight: 500;
+            color: var(--theme-body-text-color);
+        }
+    }
+
+    [data-fact='required'] {
+        font-weight: 500;
+        color: var(--theme-body-text-color);
+    }
+
+    [data-more] {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: var(--theme-body-text-color);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        white-space: nowrap;
+        cursor: pointer;
     }
 
     [data-description] {
-        max-width: 68ch;
+        max-width: 72ch;
+        margin: var(--usa-spacing-05) 0 0;
+        font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
 
-        [data-prose] > :is(p, ul, ol) {
-            font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+        :is([data-prose], [data-prose] > :is(p, ul, ol), [data-more-info] a) {
+            font: inherit;
             text-wrap: pretty;
         }
 
@@ -52,57 +89,14 @@
         }
     }
 
-    // A quiet label and its value, one fact to a line. The values line up in a column of their own and are set in full
-    // ink, so a type or a default can be picked out by running an eye down the page.
-    [data-fact] {
-        display: grid;
-        grid-template-columns: 4.5rem minmax(0, 1fr);
-        align-items: baseline;
-        font: 400 var(--usa-font-size-sans-2) / 26px var(--usa-font-family-body);
-
-        > span {
-            color: var(--docs-muted);
-        }
-
-        code {
-            font-size: var(--usa-font-size-mono-4);
-            font-weight: 500;
-        }
-    }
-
-    // The reference link ends the description's last line instead of taking a line of its own.
-    [data-description] :is([data-prose], [data-prose] > p:last-child),
-    [data-description] > div:has(> [data-more-info]) {
+    // The reference sentence follows the description's last line instead of taking a line of its own.
+    [data-description]:has([data-more-info]) :is([data-prose], [data-prose] > p:last-child) {
         display: inline;
-        line-height: 24px;
     }
 
     [data-more-info] svg {
         width: 1rem;
         height: 1rem;
-    }
-
-    [data-description] + [data-fact] {
-        margin-top: var(--usa-spacing-1);
-    }
-
-    summary {
-        cursor: pointer;
-        list-style: none;
-
-        &::-webkit-details-marker {
-            display: none;
-        }
-    }
-
-    [data-more] {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        white-space: nowrap;
-    }
-
-    details[open] [data-more] {
-        display: none;
     }
 }
 
@@ -159,14 +153,78 @@
 
 [data-demo-controls-panel] {
     display: grid;
-    gap: var(--usa-spacing-4);
+    gap: var(--usa-spacing-3);
     padding: var(--usa-spacing-3);
     border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
 
-    > * {
+    > :is([data-fields], [data-choices], [data-switches]) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--usa-spacing-2) var(--usa-spacing-4);
+    }
+
+    [data-controls-nav] {
+        display: grid;
+        gap: var(--usa-spacing-105);
+        min-width: 0;
+    }
+
+    // Six tabs fit the narrowest desktop column with closer padding, and with a group's changes marked by a dot; the
+    // count is still there for a screen reader.
+    [data-controls-nav] [data-ptrn='tab-group'] li {
+        gap: var(--usa-spacing-05);
+        padding-inline: var(--usa-spacing-1);
+
+        &[aria-selected='true']::after {
+            width: calc(100% - var(--usa-spacing-1) * 2);
+        }
+
+        [data-ptrn='badge'] {
+            --size: 6px;
+
+            padding: 0;
+            font-size: 0;
+        }
+    }
+
+    [data-controls-menu] {
+        display: none;
+    }
+
+    // Up to three options read as one line.
+    [data-choices] [data-ptrn='radio-group'] {
+        display: flex;
+        flex-flow: row wrap;
+        gap: var(--usa-spacing-05) var(--usa-spacing-3);
+    }
+
+    [data-control-head] {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--usa-spacing-1);
+        margin-bottom: var(--usa-spacing-05);
+    }
+
+    [data-control-default] {
+        font: 400 var(--usa-font-size-sans-2) / 20px var(--usa-font-family-body);
+        color: var(--docs-muted);
+        overflow-wrap: anywhere;
+    }
+
+    [data-control-undo] {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: 400 var(--usa-font-size-sans-2) / 20px var(--usa-font-family-body);
+        color: var(--theme-body-text-color);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+    }
+
+    [data-changed] [data-control-name] {
+        font-weight: 700;
     }
 
     [data-control] {
@@ -174,8 +232,6 @@
     }
 
     [data-control-name] {
-        display: block;
-        margin-bottom: var(--usa-spacing-05);
         font: 400 var(--usa-font-size-mono-2) / 20px var(--usa-font-family-mono);
         overflow-wrap: anywhere;
     }
@@ -189,13 +245,23 @@
         gap: var(--usa-spacing-105);
     }
 
-    > [data-switches] [data-control-name] {
+    > [data-switches] [data-control-head] {
         margin: 0;
     }
 }
 
+@container demo-controls (width < 34rem) {
+    [data-controls-nav] > [data-ptrn='tab-group'] {
+        display: none;
+    }
+
+    [data-demo-controls-panel] [data-controls-menu] {
+        display: block;
+    }
+}
+
 @container demo-controls (width < 30rem) {
-    [data-demo-controls-panel] > * {
+    [data-demo-controls-panel] > :is([data-fields], [data-choices], [data-switches]) {
         grid-template-columns: minmax(0, 1fr);
     }
 }

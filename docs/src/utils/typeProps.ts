@@ -77,3 +77,30 @@ export const typeMembers = (type: string): string[] => {
     if (members.length < 2) return [type];
     return members.map((member) => (/^'[^']*'$/.test(member) ? member.slice(1, -1) || '""' : member));
 };
+
+export const PROP_GROUPS = ['Content', 'Appearance', 'State', 'Behavior', 'Accessibility'] as const;
+export type PropGroup = (typeof PROP_GROUPS)[number];
+
+const STATE =
+    /^(active|checked|completed.*|completion|current.*|defaultOpen|disabled|indeterminate|invalid|open|progress|readOnly|required|selected|status|value|visible)$/;
+const APPEARANCE =
+    /^(.*(align|color|format|gap|icon(s)?Only|layout|orientation|placement|position|size|style|variant|width)|as|centered|condensed|contained|container|direction|elevated|flat|full|headerFirst|height|hide.*|inset|justify|large|marks|mode|noIcon|outline|overflow|padding|show.*|slim|sticky|surfaceBorder|theme|thickness|truncate|wrap)$/i;
+const BEHAVIOR =
+    /^(auto.*|.*countryCode|contentSelector|headingSelector|lang|name|owner|type|href|(min|max)Date|.*target)$/i;
+
+/**
+ * The part of a component a prop changes, which is how someone editing the demo looks for it: what it says, how it
+ * looks, the state it is in, how it behaves or what assistive technology hears. The value counts as content, since it
+ * is what the demo shows.
+ */
+export const propGroup = (prop: TypePropertyDemo): PropGroup => {
+    const { name } = prop;
+    const type = prop.exampleType || prop.type;
+    if (name === 'role' || name.startsWith('aria-')) return 'Accessibility';
+    if (name === 'value' || name === 'defaultValue') return 'Content';
+    if (STATE.test(name)) return 'State';
+    if (BEHAVIOR.test(name)) return 'Behavior';
+    if (APPEARANCE.test(name)) return 'Appearance';
+    if (type === 'string' || type === 'multiline' || type === 'PtrnIcon' || Array.isArray(type)) return 'Content';
+    return 'Behavior';
+};

@@ -1,5 +1,5 @@
 import { useId } from '@ptrn/react/hooks/useId';
-import { ReactNode } from 'react';
+import { Fragment, useState } from 'react';
 import { Markup } from 'components/Markup';
 import { MoreInfoLink } from 'components/MoreInfoLink';
 
@@ -24,34 +24,70 @@ const SHOWN_MEMBERS = 8;
 const breakable = (name: string) =>
     name.split(/(?<=[a-z])(?=[A-Z])|(?<=-)/).flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
 
+/** The description closed with a period where it has none, so the reference link's sentence can follow it. */
+const sentence = (description?: string) => description?.replace(/([\w)`])\s*$/, '$1.');
+
+/** The type, with the end of a long union behind a button that opens it in place. */
 function Type({ members }: { members: string[] }) {
-    if (members.length <= LONG_UNION) return <code>{members.join(' | ')}</code>;
+    const [open, setOpen] = useState(false);
+    const long = members.length > LONG_UNION;
+    const shown = long && !open ? members.slice(0, SHOWN_MEMBERS) : members;
+
     return (
-        <details>
-            <summary>
-                <code>{members.slice(0, SHOWN_MEMBERS).join(' | ')}</code>{' '}
-                <span data-more>and {members.length - SHOWN_MEMBERS} more</span>
-            </summary>
-            <code>{members.slice(SHOWN_MEMBERS).join(' | ')}</code>
-        </details>
+        <span data-fact="type">
+            <span data-sr-only>Type: </span>
+            <code>{shown.join(' | ')}</code>
+            {long && (
+                <>
+                    {' '}
+                    <button aria-expanded={open} data-more onClick={() => setOpen(!open)} type="button">
+                        {open ? 'Show fewer' : `and ${members.length - SHOWN_MEMBERS} more`}
+                    </button>
+                </>
+            )}
+        </span>
     );
 }
 
-/** An entry's facts as label and value, leaving out the ones it does not have. */
-const facts = (entry: PropsListEntry) => {
-    const values: [string, ReactNode][] = [];
-    if (entry.type?.length) values.push(['Type', <Type key="type" members={entry.type} />]);
-    if (entry.default !== undefined) values.push(['Default', <code key="default">{entry.default}</code>]);
-    if (entry.minimum !== undefined) values.push(['Minimum', <code key="minimum">{entry.minimum}</code>]);
-    if (entry.maximum !== undefined) values.push(['Maximum', <code key="maximum">{entry.maximum}</code>]);
-    return values;
-};
+/** What follows the name on an entry's first line: the type, whether it is required, the default and the range. */
+// eslint-disable-next-line react/no-multi-comp
+function Facts({ entry }: { entry: PropsListEntry }) {
+    const values = (
+        [
+            ['Default', entry.default],
+            ['Minimum', entry.minimum],
+            ['Maximum', entry.maximum],
+        ] as const
+    ).filter(([, value]) => value !== undefined);
+
+    if (!entry.type?.length && !entry.required && !values.length) return null;
+
+    return (
+        <dd data-facts>
+            {!!entry.type?.length && <Type members={entry.type} />}
+            {entry.required && (
+                <>
+                    {' '}
+                    <span data-fact="required">Required</span>
+                </>
+            )}
+            {values.map(([label, value]) => (
+                <Fragment key={label}>
+                    {' '}
+                    <span data-fact>
+                        {label}:&nbsp;<code>{value}</code>
+                    </span>
+                </Fragment>
+            ))}
+        </dd>
+    );
+}
 
 /**
- * Props, attributes, events, slots or parts, set as reference entries in one column: the name, the description with its
- * reference link as the last words, then the type, default and range, one to a line. It is a description list rather
- * than a table because an entry is read on its own, and because text wraps where table columns have to scroll. Used by
- * the React props (TypeProps) and the Web Component reference (WebComponentApi).
+ * Props, attributes, events, slots or parts, set as reference entries in one column: the name, type and default run
+ * along the first line as text, and the description sits under them, ending in a sentence that links to the reference.
+ * It is a description list rather than a table because an entry is read on its own, and because text wraps where table
+ * columns have to scroll. Used by the React props (TypeProps) and the Web Component reference (WebComponentApi).
  */
 // eslint-disable-next-line react/no-multi-comp
 export function PropsList({ entries, title, ...props }: { entries: PropsListEntry[]; title?: string }) {
@@ -69,22 +105,14 @@ export function PropsList({ entries, title, ...props }: { entries: PropsListEntr
                     <div data-entry key={entry.name}>
                         <dt>
                             <code>{breakable(entry.name)}</code>
-                            {entry.required && <span data-required>required</span>}
-                        </dt>
-                        <dd>
-                            {(entry.description || entry.moreInfo) && (
-                                <div data-description>
-                                    <Markup>{entry.description}</Markup>{' '}
-                                    <MoreInfoLink href={entry.moreInfo} name={entry.name} />
-                                </div>
-                            )}
-                            {facts(entry).map(([label, value]) => (
-                                <div data-fact key={label}>
-                                    <span>{label}</span>
-                                    {value}
-                                </div>
-                            ))}
-                        </dd>
+                        </dt>{' '}
+                        <Facts entry={entry} />
+                        {(entry.description || entry.moreInfo) && (
+                            <dd data-description>
+                                <Markup>{entry.moreInfo ? sentence(entry.description) : entry.description}</Markup>{' '}
+                                <MoreInfoLink href={entry.moreInfo} />
+                            </dd>
+                        )}
                     </div>
                 ))}
             </dl>

@@ -73,3 +73,54 @@ test('the demo footer changes, copies and resets the demo', async ({ page, conte
     await footer.getByRole('button', { name: 'Hide props' }).click();
     await expect(label).toHaveCount(0);
 });
+
+test('the form shows one group of props at a time, finds a prop by name and undoes one change', async ({ page }) => {
+    await gotoUrl(page, '/components/input-phone');
+    const footer = page.locator('[data-demo-controls]');
+    await footer.getByRole('button', { name: 'Change props' }).click();
+
+    const demo = page.locator('[data-main-example]').getByRole('textbox');
+    const value = footer.getByRole('textbox', { name: 'value', exact: true });
+    const disabled = footer.getByRole('switch', { name: 'disabled' });
+    await expect(value).toBeVisible();
+    await expect(disabled).toHaveCount(0);
+
+    await footer.getByRole('tab', { name: /State/ }).click();
+    await expect(value).toHaveCount(0);
+    await disabled.click();
+    await expect(demo).toBeDisabled();
+    await footer.getByRole('button', { name: 'Undo disabled' }).click();
+    await expect(demo).toBeEnabled();
+
+    await footer.getByLabel('Find a prop').fill('country');
+    await expect(footer.getByRole('combobox', { name: 'initialCountryCode' })).toBeVisible();
+    await expect(footer.locator('[data-control]')).toHaveCount(1);
+});
+
+test("a value field takes only what the component's own input takes", async ({ page }) => {
+    const field = (name: string) => page.locator('[data-demo-controls]').getByRole('textbox', { name, exact: true });
+    const open = async (slug: string) => {
+        await gotoUrl(page, `/components/${slug}`);
+        await page.getByRole('button', { name: 'Change props' }).click();
+    };
+
+    await open('input-phone');
+    await field('value').pressSequentially('abc20255x50142');
+    await expect(field('value')).toHaveValue('(202) 555-0142');
+    await expect(page.locator('[data-main-example]').getByRole('textbox')).toHaveValue('(202) 555-0142');
+
+    await open('input-mask');
+    await field('value').pressSequentially('ab1234567899');
+    await expect(field('value')).toHaveValue('123 45 6789');
+
+    await open('otp-input');
+    await field('defaultValue').pressSequentially('12ab345678');
+    await expect(field('defaultValue')).toHaveValue('123456');
+    await expect(page.locator('[data-main-example] input').last()).toHaveValue('6');
+
+    await open('select');
+    const value = page.locator('[data-demo-controls]').getByRole('combobox', { name: /^value/ });
+    await value.click();
+    await page.getByRole('option', { name: 'Option 2' }).filter({ visible: true }).click();
+    await expect(page.locator('[data-main-example]')).toContainText('Option 2');
+});

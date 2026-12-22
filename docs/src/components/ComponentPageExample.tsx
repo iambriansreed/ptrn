@@ -46,6 +46,9 @@ export function ComponentPageExample() {
             (Array.isArray(component.disableProps) && component.disableProps.includes(p.name)),
     }));
 
+    // Components read these once, when they mount, so a change to one starts the demo again.
+    const mountKey = [propState.initialCountryCode, propState.defaultValue, propState.defaultOpen].join();
+
     return (
         <>
             {component.showExample && (
@@ -58,7 +61,7 @@ export function ComponentPageExample() {
                         data-main-example
                         data-show-touch-targets={showTouchTarget || undefined}
                     >
-                        <ComponentRender />
+                        <ComponentRender key={mountKey} />
                     </CodeExample>
                 </ErrorLogContext>
             )}

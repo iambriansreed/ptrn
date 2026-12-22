@@ -10,21 +10,28 @@ import { Textarea } from '@ptrn/react/Textarea';
 import { useId } from '@ptrn/react/hooks/useId';
 import { TypePropertyDemoWithControls } from '@ptrn/react/utils/demo';
 import { useState } from 'react';
+import { propValueControl } from 'components/PropValueControl';
 import { ICONS } from 'src/utils/icons';
 
 export function TypePropControl({
+    id,
+    component,
+    state,
     prop,
     value,
     onChange,
     readOnly = false,
 }: {
+    /** The id of the control, for the label beside it. */
+    id: string;
+    /** The name of the component in the demo and its props, which decide what some values can be. */
+    component: string;
+    state: Record<string, any>;
     value: any;
     onChange: (nextValue: any) => void;
     prop: TypePropertyDemoWithControls;
     readOnly?: boolean;
 }) {
-    const baseId = useId();
-
     if (!prop) return null;
 
     // id props should not be in state as we need to generate a random id when the component is rendered
@@ -41,14 +48,27 @@ export function TypePropControl({
         readOnly,
     };
 
-    if (prop.multiline) return <Textarea id="" {...controlProps} size="small" />;
+    const valueControl = propValueControl(
+        component,
+        prop,
+        { ...controlProps, id, disabled: prop.disabled, size: 'small' },
+        state,
+    );
+    if (valueControl !== undefined)
+        return (
+            <div data-testid={`${prop.name}-Input`} key={prop.name}>
+                {valueControl}
+            </div>
+        );
+
+    if (prop.multiline) return <Textarea id={id} {...controlProps} size="small" />;
 
     if (type === 'number')
         return (
             <InputNumber
                 data-testid={`${prop.name}-Input`}
                 disabled={prop.disabled}
-                id=""
+                id={id}
                 max={prop.maximum}
                 min={prop.minimum}
                 size="small"
@@ -81,7 +101,7 @@ export function TypePropControl({
                 {...controlProps}
                 data-testid={`${prop.name}-Input`}
                 disabled={prop.disabled}
-                id={`${baseId}-Input-${prop.name}`}
+                id={id}
                 readOnly={readOnly}
                 size="small"
                 type="text"
@@ -121,7 +141,7 @@ export function TypePropControl({
                 <Select
                     data-testid={`${prop.name}-Select`}
                     disabled={prop.disabled}
-                    id={`${baseId}-Select-${prop.name}`}
+                    id={id}
                     options={options}
                     size="small"
                     {...controlProps}
@@ -136,13 +156,8 @@ export function TypePropControl({
 
     if (type === 'boolean')
         return (
-            <label data-testid={`${prop.name}-Switch`} htmlFor={`${prop.name}-Switch`}>
-                <Switch
-                    checked={!!controlProps.value}
-                    id={`${prop.name}-Switch`}
-                    {...controlProps}
-                    disabled={readOnly || prop.disabled}
-                />
+            <label data-testid={`${prop.name}-Switch`} htmlFor={id}>
+                <Switch checked={!!controlProps.value} id={id} {...controlProps} disabled={readOnly || prop.disabled} />
             </label>
         );
 

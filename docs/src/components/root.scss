@@ -1419,7 +1419,8 @@ body[data-ptrn-code-demo] {
     margin-top: var(--docs-space-subsection);
 }
 
-[data-component-page] article[data-flow] > :is(h3, [data-heading-row]) {
+// Not the props heading: its first entry opens on a hairline of its own, right under it.
+[data-component-page] article[data-flow] > :is(h3, [data-heading-row]:not(:has(> h2[title='Props']))) {
     padding-top: var(--usa-spacing-3);
     border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
 }

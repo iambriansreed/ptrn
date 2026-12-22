@@ -46,7 +46,7 @@ export type InputProps = CommonProps<'owner' | 'size'> &
          * The autocomplete attribute of the input: `off`, `on`, or the tokens naming what the field holds, such as
          * `name`, `email`, `tel` or `shipping postal-code`. Name the purpose of a field that asks for the user's own
          * details, so the browser can fill it in and assistive technology can tell what it is for. The type lists the
-         * common values; More info has every token.
+         * common values; the reference has every token.
          *
          * https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
          *
