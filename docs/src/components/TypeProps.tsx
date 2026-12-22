@@ -217,7 +217,7 @@ export function TypeProps({
                             />
                         ),
                     controls: onChange && (
-                        <div style={{ width: '180px' }}>
+                        <div style={{ width: '180px', maxWidth: '100%' }}>
                             <TypePropControl
                                 onChange={(nextValue) => onChange({ [prop.name]: nextValue })}
                                 prop={prop}
