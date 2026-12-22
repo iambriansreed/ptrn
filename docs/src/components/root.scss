@@ -1315,6 +1315,13 @@ body[data-ptrn-code-demo] {
     font-size: inherit;
 }
 
+// These headings sit above the demo, whose visual baselines depend on the fraction of a pixel it starts at. A 20.8px line
+// has the fraction of the table captions the baselines were taken under; another needs new baselines.
+[data-wc-api] h5 {
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
 // Typography examples read like a page: full width and left aligned, not centered like a component demo.
 [data-typography-example] {
     align-self: stretch;
