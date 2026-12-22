@@ -1,31 +1,40 @@
 import { test, expect } from '@playwright/test';
 
+import { webComponents } from '../src/wc/names';
 import { components, gotoUrl } from './utils';
 
 /**
- * The React props table and the Web Component attribute tables never scroll sideways, at a desktop width (the docs
- * column is 624px beside the page's contents list) or a small laptop's. They lay themselves out by their own width, so
- * a long prop name, type tag or default has to fit by moving cells, not by hiding the controls off the edge.
+ * The React props and the Web Component attributes, events, slots and parts never run past their column, at a desktop
+ * width (the docs column is 624px beside the page's contents list), a small laptop's or a phone's. A long prop name,
+ * type, default or control has to wrap or move, not hide off the edge.
  */
-for (const width of [1440, 1024]) {
+for (const width of [1440, 1024, 390]) {
     test.describe(`at ${width}px`, () => {
         test.use({ viewport: { width, height: 900 } });
 
         for (const component of components) {
-            test(`${component.name} props tables fit their column`, async ({ page }) => {
-                await gotoUrl(page, `/components/${component.slug}`);
-                await page.waitForLoadState('networkidle');
+            const frameworks = webComponents.includes(component.name) ? ['react', 'web-component'] : ['react'];
 
-                const overflowing = await page.evaluate(() =>
-                    [...document.querySelectorAll('[data-type-props], [data-wc-api] [data-ptrn="table"]')]
-                        .map((table) => table.querySelector('[data-scroll-container]'))
-                        .filter((scroller): scroller is Element => !!scroller)
-                        .filter((scroller) => scroller.scrollWidth > scroller.clientWidth + 1)
-                        .map((scroller) => `${scroller.scrollWidth}px in ${scroller.clientWidth}px`),
-                );
+            for (const framework of frameworks) {
+                test(`${component.name} (${framework}) props fit their column`, async ({ page }) => {
+                    await gotoUrl(page, `/components/${component.slug}?framework=${framework}`);
 
-                expect(overflowing, 'props tables wider than their column').toEqual([]);
-            });
+                    const lists = page.locator('[data-prop-list]');
+                    if (framework === 'web-component') await expect(lists.first()).toBeVisible();
+
+                    const overflowing = await lists.evaluateAll((elements) =>
+                        elements.flatMap((list) => {
+                            const edge = list.getBoundingClientRect().right;
+                            return [...list.querySelectorAll('*')]
+                                .filter((el) => !el.closest('[data-touch-target]') && el.checkVisibility())
+                                .filter((el) => el.getBoundingClientRect().right > edge + 1)
+                                .map((el) => `${el.closest('[data-prop]')?.getAttribute('data-prop')}: ${el.tagName}`);
+                        }),
+                    );
+
+                    expect(overflowing, 'props wider than their column').toEqual([]);
+                });
+            }
         }
     });
 }

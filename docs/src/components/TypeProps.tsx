@@ -1,10 +1,6 @@
-import { Table } from '@ptrn/react/Table';
-import { Tag } from '@ptrn/react/Tag';
-import { Txt } from '@ptrn/react/Txt';
 import { TypePropertyDemo, TypePropertyDemoWithControls } from '@ptrn/react/utils/demo';
 import { useMemo } from 'react';
-import { Markup } from 'components/Markup';
-import { MoreInfoLink } from 'components/MoreInfoLink';
+import { PropList } from 'components/PropList';
 import { TypePropControl } from 'components/TypePropControl';
 import { PROPERTY_NAME_CUSTOM_SORT } from 'src/config';
 
@@ -39,11 +35,11 @@ const sortName = (name: string): [string, number] => {
 };
 
 /**
- * A type as tags: one per member of a union, at its top level only so a function's or a generic's own unions stay
- * whole, with string literals unquoted the way a literal union's options show. `'tel-national' | 'off' | string` is
- * three tags, where it used to be one tag cut off after a few members.
+ * The members of a type: one per member of a union, at its top level only so a function's or a generic's own unions
+ * stay whole, with string literals unquoted the way a literal union's options show. `'tel-national' | 'off' | string`
+ * has three members.
  */
-const typeTags = (type: string): string[] => {
+const typeMembers = (type: string): string[] => {
     const members: string[] = [];
     let depth = 0;
     let quote = '';
@@ -78,7 +74,7 @@ const propsWithControls = (prop: TypePropertyDemo) => {
 
     nextProp.typeOptions = nextProp.type
         ? typeof nextProp.type === 'string'
-            ? typeTags(nextProp.type)
+            ? typeMembers(nextProp.type)
             : nextProp.type
         : nextProp.options;
 
@@ -118,118 +114,26 @@ export function TypeProps({
     }, [props]);
 
     return (
-        <Table
-            columns={[
-                {
-                    key: 'name',
-                    label: 'Name',
-                    width: 'auto',
-                    valign: 'top',
-                    formatter: (row) => (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--usa-spacing-1)' }}>
-                            {row.name}
-                        </div>
-                    ),
-                },
-                {
-                    key: 'description-type',
-                    label: 'Description / Type',
-                    width: '1fr',
-                    valign: 'top',
-                    formatter: (row) => (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--usa-spacing-1)' }}>
-                            {row['description-type']}
-                        </div>
-                    ),
-                },
-                {
-                    key: 'default',
-                    label: 'Default',
-                    width: 'auto',
-                    valign: 'top',
-                },
-                !!onChange && {
-                    key: 'controls',
-                    label: 'Controls',
-                    width: '200px',
-                    valign: 'top',
-                },
-            ]}
-            data={propsWithControl.map((prop) => {
-                return {
-                    id: prop.name,
-                    name: (
-                        <>
-                            <Txt as="div" variant="labels-small">
-                                {prop.name}
-                            </Txt>
-                            {prop.required && <Tag color="error" label="required" size="x-small" />}
-                        </>
-                    ),
-                    'description-type': (
-                        <>
-                            <Markup data-description>{prop.description}</Markup>
-                            <MoreInfoLink href={prop.moreInfo} name={prop.name} />
-                            <div data-type-options>
-                                {prop.typeOptions?.map((o) => (
-                                    <Tag
-                                        color="info"
-                                        key={`${o}1`}
-                                        label={o.toString()}
-                                        size="x-small"
-                                        variant="flat"
-                                    />
-                                ))}
-                            </div>
-                            {'minimum' in prop && (
-                                <Txt
-                                    as="div"
-                                    style={{
-                                        fontStyle: 'italic',
-                                        color: 'var(--theme-color-base-dark)',
-                                    }}
-                                    variant="labels-small"
-                                >{`Minimum: ${prop.minimum}`}</Txt>
-                            )}
-                            {'maximum' in prop && (
-                                <Txt
-                                    as="div"
-                                    style={{
-                                        fontStyle: 'italic',
-                                        color: 'var(--theme-color-base-dark)',
-                                    }}
-                                    variant="labels-small"
-                                >{`Maximum: ${prop.maximum}`}</Txt>
-                            )}
-                        </>
-                    ),
-                    default:
-                        typeof prop.libraryDefault === 'undefined' ? (
-                            // Base, not warning: a missing default is not a warning, and the warning tag's small text
-                            // is 4.1:1 on its fill, under the 4.5:1 that 12px text needs (1.4.3).
-                            <Tag color="base" label="None" size="x-small" variant="flat" />
-                        ) : (
-                            <Tag
-                                color="success"
-                                label={prop.libraryDefault != null ? prop.libraryDefault.toString() : ''}
-                                size="x-small"
-                                variant="flat"
-                            />
-                        ),
-                    controls: onChange && (
-                        <div style={{ width: '180px', maxWidth: '100%' }}>
-                            <TypePropControl
-                                onChange={(nextValue) => onChange({ [prop.name]: nextValue })}
-                                prop={prop}
-                                value={state?.[prop.name]}
-                            />
-                        </div>
-                    ),
-                };
-            })}
-            data-props
+        <PropList
             data-type-props
-            pageSize={99}
+            items={propsWithControl.map((prop) => ({
+                name: prop.name,
+                required: prop.required,
+                description: prop.description,
+                moreInfo: prop.moreInfo,
+                type: prop.typeOptions?.map(String),
+                defaultValue: prop.libraryDefault == null ? undefined : prop.libraryDefault.toString() || '""',
+                minimum: prop.minimum,
+                maximum: prop.maximum,
+                control: onChange && prop.haveControl && (
+                    <TypePropControl
+                        onChange={(nextValue) => onChange({ [prop.name]: nextValue })}
+                        prop={prop}
+                        value={state?.[prop.name]}
+                    />
+                ),
+                compactControl: (prop.exampleType || prop.type) === 'boolean',
+            }))}
         />
     );
 }
