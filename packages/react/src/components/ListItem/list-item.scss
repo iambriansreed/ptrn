@@ -32,6 +32,11 @@
         [data-inner] {
             border-color: transparent;
         }
+
+        // The row's ring stands for the checkbox, radio or switch in it, so the control does not draw a second one.
+        &:is(label) input {
+            outline: none;
+        }
     }
 
     &:not([data-disabled], [data-readonly]) {

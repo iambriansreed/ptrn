@@ -1559,6 +1559,12 @@ a[data-skip-link] {
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
     outline-offset: var(--usa-spacing-2px);
+}
+
+// Not inside a component: one that rings its whole field or row has the ring next to this one, which painted over it.
+:where(a, button, input, select, textarea, summary, [tabindex]):where(
+        :not([data-ptrn], [data-ptrn] *, [data-ptrn-utility], [data-ptrn-utility] *)
+    ):focus-visible {
     box-shadow: 0 0 0 var(--usa-spacing-05) var(--theme-body-background-color);
 }
 

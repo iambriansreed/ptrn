@@ -10,14 +10,9 @@
         padding-left: 0;
     }
 
-    &:focus-within {
+    // The field draws the focus ring for its input, as every Input does. The country button has a ring of its own.
+    &:has([data-ptrn='button'][role='combobox']:focus) {
         outline: none;
-    }
-
-    input:focus-visible {
-        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
-        isolation: isolate;
-        border-radius: var(--theme-border-radius-md);
     }
 
     [data-ptrn='divider'] {
