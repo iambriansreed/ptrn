@@ -1,6 +1,6 @@
 {
     "name": "@ptrn/mcp",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "MCP server for the ptrn design system: look up components, tokens and icons, and validate generated UI code.",
     "license": "MIT",
     "publishConfig": {
