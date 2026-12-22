@@ -1,0 +1,246 @@
+// The props reference (PropsList) and the demo's controls (DemoControls).
+
+// Reference entries, set the way a dictionary sets them: the name hangs in a left column, the description runs beside it
+// at reading size, and one quieter line under it carries the facts. Type and space tell the parts apart, so there are no
+// cells, tints or tags, and nothing in an entry has a width that could push it sideways.
+[data-props-list] {
+    // Measured by its own width, not the window's: the docs column is 624px beside the page's contents list on a
+    // desktop, and narrower at 1024px than on a tablet.
+    container: props-list / inline-size;
+
+    code {
+        font-family: var(--usa-font-family-mono);
+        font-variant-ligatures: none;
+        overflow-wrap: anywhere;
+    }
+
+    dl {
+        margin: 0;
+    }
+
+    [data-entry] {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        column-gap: var(--usa-spacing-4);
+        padding-block: var(--usa-spacing-3);
+        border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+    }
+
+    dt {
+        font: 600 var(--usa-font-size-mono-4) / 24px var(--usa-font-family-mono);
+
+        // The part of speech after a headword.
+        em {
+            display: block;
+            font: italic 400 var(--usa-font-size-sans-3) / 24px var(--docs-font-display);
+            color: var(--docs-muted);
+        }
+    }
+
+    dd {
+        margin: 0;
+        min-width: 0;
+    }
+
+    [data-description] {
+        max-width: 60ch;
+
+        > :is(p, ul, ol) {
+            font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+            text-wrap: pretty;
+        }
+
+        code {
+            font-size: 0.9em;
+        }
+    }
+
+    [data-facts] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 var(--usa-spacing-3);
+        font: 400 var(--usa-font-size-sans-2) / 24px var(--usa-font-family-body);
+        color: var(--docs-muted);
+
+        > * {
+            min-width: 0;
+        }
+
+        code {
+            font-size: var(--usa-font-size-mono-2);
+        }
+
+        // The default is what a reader scans for, so it alone is in the full text color.
+        span > code {
+            color: var(--theme-body-text-color);
+        }
+    }
+
+    // The same words on most entries, so they stay in the quiet color until pointed at.
+    [data-more-info] {
+        gap: var(--usa-spacing-05);
+        font: inherit;
+
+        &:not(:hover) {
+            color: inherit;
+        }
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    [data-description] + [data-facts] {
+        margin-top: var(--usa-spacing-1);
+    }
+
+    summary {
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    [data-more] {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        white-space: nowrap;
+    }
+
+    details[open] [data-more] {
+        display: none;
+    }
+}
+
+// A list's name sits on the heavy rule that opens it, as a column head does in the docs' printed tables.
+[data-props-title] {
+    margin: 0;
+    padding-bottom: var(--usa-spacing-1);
+    border-bottom: 2px solid var(--theme-body-text-color);
+    font: 600 var(--usa-font-size-sans-3) / 24px var(--usa-font-family-ui);
+
+    + dl > [data-entry]:first-child {
+        border-top: 0;
+    }
+}
+
+[data-props-list] + [data-props-list] {
+    margin-top: var(--usa-spacing-5);
+}
+
+// Too narrow to hang the name: it sits above its description, with "required" on its line.
+@container props-list (width < 30rem) {
+    [data-props-list] [data-entry] {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--usa-spacing-05);
+    }
+
+    [data-props-list] dt em {
+        display: inline;
+        margin-left: var(--usa-spacing-105);
+    }
+}
+
+// The demo's controls, attached to the demo they change.
+[data-component-page] article > [data-demo-controls] {
+    container: demo-controls / inline-size;
+    margin-top: var(--usa-spacing-1);
+}
+
+[data-demo-controls-bar] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--usa-spacing-1) var(--usa-spacing-3);
+
+    > [data-toggle] {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+        min-height: var(--usa-spacing-5);
+        padding: 0;
+        border: 0;
+        background: none;
+        font: 600 var(--usa-font-size-sans-3) / 24px var(--usa-font-family-ui);
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        &::before {
+            content: '';
+            width: 0.45em;
+            height: 0.45em;
+            margin: 0 0.15em;
+            border-right: 2px solid currentcolor;
+            border-bottom: 2px solid currentcolor;
+            transform: rotate(-45deg);
+            transition: transform var(--docs-motion-fast) var(--docs-motion-ease);
+        }
+
+        &[aria-expanded='true']::before {
+            transform: rotate(45deg);
+        }
+    }
+
+    > [data-ptrn='select'] {
+        width: 200px;
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-demo-controls-bar] > [data-toggle]::before {
+        transition: none;
+    }
+}
+
+[data-demo-controls-panel]:not([hidden]) {
+    display: grid;
+    gap: var(--usa-spacing-4);
+    padding-block: var(--usa-spacing-2) var(--usa-spacing-3);
+
+    > * {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--usa-spacing-2) var(--usa-spacing-4);
+    }
+
+    [data-control] {
+        min-width: 0;
+    }
+
+    [data-control-name] {
+        display: block;
+        margin-bottom: var(--usa-spacing-05);
+        font: 400 var(--usa-font-size-mono-2) / 20px var(--usa-font-family-mono);
+        overflow-wrap: anywhere;
+    }
+
+    // A switch and its name share a line.
+    > [data-switches] [data-control] {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--usa-spacing-105);
+    }
+
+    > [data-switches] [data-control-name] {
+        margin: 0;
+    }
+}
+
+@container demo-controls (width < 30rem) {
+    [data-demo-controls-panel]:not([hidden]) > * {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
