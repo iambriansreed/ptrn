@@ -67,7 +67,8 @@ jobs:
                   echo "id=$id" >> "$GITHUB_OUTPUT"
 
     render:
-        name: Render baselines (${{ matrix.theme }})
+        # GitHub adds the theme to the name of each job. Naming it here would show the raw expression when this is skipped.
+        name: Render baselines
         if: inputs.render
         runs-on: ubuntu-latest
         timeout-minutes: 25
