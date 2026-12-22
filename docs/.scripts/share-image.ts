@@ -18,6 +18,21 @@ const output = path.resolve(__dirname, '../assets/share.jpg');
 const viewport = { width: 1200, height: 630 };
 const deviceScaleFactor = 2;
 
+/**
+ * The cards of each column, left to right. The home page repeats its cards to fill any screen; the picture shows each
+ * one once. The middle column's cards sit mostly under the headline.
+ */
+const DEAL = [
+    ['banner', 'team', 'calendar'],
+    ['buttons', 'progress', 'rating', 'field', 'chips'],
+    ['contact', 'search', 'icons'],
+    ['swatches', 'stepper', 'settings'],
+    ['slider', 'type', 'profile', 'tags', 'segmented', 'pagination'],
+];
+
+/** How much lower each column starts than the one to its left, so the tilted sheet still fills the picture. */
+const COLUMN_STEP = 87;
+
 /** Leaves only the paper, the name, the headline and the eyebrow, all larger: a preview is often a few inches wide. */
 const CSS = `
 html, body { overflow: hidden !important; scrollbar-gutter: auto !important; }
@@ -31,15 +46,18 @@ body * { visibility: hidden; }
     min-height: 0; margin: 0; padding: 0;
     background: var(--theme-body-background-color);
 }
-[data-hero-plane] { --plane-scale: 0.8; }
+[data-hero-plane] { --plane-scale: 0.86; align-items: center; gap: 36px; }
+[data-hero-column] { display: flex; flex-direction: column; gap: 40px; margin: 0; }
+/* The button row is the picture's one set of buttons. */
+[data-hero-card='team'] [data-ptrn='button'], [data-hero-card='field'] [data-ptrn='button'] { display: none; }
 [data-hero-veil] { background: color-mix(in srgb, var(--theme-body-background-color) 12%, transparent); }
 [data-hero-veil]::after { background: none; }
 [data-hero-copy] { max-width: none; }
 [data-hero-copy]::before { inset: -26% -13%; }
 [data-hero-copy]::after {
-    content: 'ptrn'; order: -1; margin-bottom: 12px;
+    content: 'ptrn'; order: -1; margin-bottom: -16px;
     color: var(--theme-body-text-color);
-    font: 800 64px / 1 var(--usa-font-family-heading);
+    font: 800 112px / 1 var(--usa-font-family-heading);
     letter-spacing: -0.045em;
 }
 [data-hero-title] { font-size: 112px; }
@@ -56,6 +74,20 @@ async function shareImage() {
         // The backdrop turns inert once React has hydrated the page.
         await page.locator('[data-hero-backdrop][inert]').waitFor({ state: 'attached' });
         await page.addStyleTag({ content: CSS });
+        await page.evaluate(
+            ({ deal, step }) => {
+                const plane = document.querySelector('[data-hero-plane]')!;
+                const columns = deal.map((keys, index) => {
+                    const column = document.createElement('div');
+                    column.dataset.heroColumn = '';
+                    column.style.translate = `0 ${(index - (deal.length - 1) / 2) * step}px`;
+                    column.append(...keys.map((key) => plane.querySelector(`[data-hero-card='${key}']`)!));
+                    return column;
+                });
+                plane.replaceChildren(...columns);
+            },
+            { deal: DEAL, step: COLUMN_STEP },
+        );
         await page.evaluate(() => document.fonts.ready);
         await page
             .locator('[data-hero]')
