@@ -346,7 +346,8 @@ describeBehaviors(spec, {
         await mount(page, phone('helper-text="Include the area code."'));
         await expect(input(page)).toHaveAccessibleDescription('Include the area code.');
     },
-    'render-flag': async ({ page }) => {
+    // The element has no flags of its own: `renderFlag` draws them, where React's `showFlags` shows its Flag.
+    'show-flags': async ({ page }) => {
         await mount(page, phone());
         await expect(page.locator('ptrn-input-phone [data-flag]')).toHaveCount(0);
         await button(page).click();

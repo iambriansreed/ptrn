@@ -606,98 +606,6 @@ pre {
     }
 }
 
-[data-type-props] {
-    [data-cell='controls'] {
-        display: flex;
-        flex-direction: column;
-        gap: var(--usa-spacing-1);
-        padding-bottom: var(--usa-spacing-2);
-        position: relative;
-
-        label:empty {
-            display: none;
-        }
-    }
-}
-
-// A type's value tags, in the React props table and the Web Component attribute tables.
-:is([data-type-props], [data-wc-api]) [data-type-options] {
-    display: flex;
-    flex-flow: row wrap;
-    gap: 0.5rem;
-    max-width: 300px;
-}
-
-// The prop and attribute tables lay themselves out by their own width, not the window's, because the docs column is
-// narrow at every window size: 624px beside the page's contents list on a desktop. The four columns of the React
-// props table need about 725px, so at that width the table scrolled sideways and hid its controls.
-:is([data-type-props], [data-wc-api] [data-ptrn='table']) {
-    container: props-table / inline-size;
-}
-
-// Too narrow for four columns: the controls move under the description, in its column, and the name and default
-// span both lines of the row. The Controls header goes, since its cells now sit under Description / Type.
-@container props-table (36rem <= width < 50rem) {
-    [data-type-props] table:has([data-cell='controls']) {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-
-        thead th:nth-child(4) {
-            display: none;
-        }
-
-        td:is([data-cell='name'], [data-cell='default']) {
-            grid-row: span 2;
-        }
-
-        td[data-cell='controls'] {
-            grid-column: 2;
-            padding-top: 0;
-        }
-
-        // The description and its controls read as one cell.
-        td[data-cell^='description'] {
-            border-bottom: 0;
-        }
-    }
-}
-
-// On a phone, or wherever the column is as narrow, the description gets its own full-width line under the name and
-// default, so it isn't squeezed into a narrow middle column. Every row fills its grid rows, so dense placement pulls
-// each default up beside its name. The description and controls headers go, since their cells now span.
-@container props-table (width < 36rem) {
-    :is([data-type-props], [data-wc-api] [data-ptrn='table']) table {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-auto-flow: row dense;
-
-        &:not(:has([data-cell='default'])) {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        thead th:is(:nth-child(2), :nth-child(4)) {
-            display: none;
-        }
-
-        td:is([data-cell^='description'], [data-cell='controls']) {
-            grid-column: 1 / -1;
-            border-left: var(--border);
-            padding-top: 0;
-        }
-
-        // One row reads as one block: no rule between the name and its description, or the description and its
-        // controls.
-        td:is([data-cell='name'], [data-cell='default']),
-        td[data-cell^='description']:has(~ [data-cell='controls']) {
-            border-bottom: 0;
-        }
-
-        // The name and default share a line, so no rule runs between them either.
-        td[data-cell='name']:has(~ [data-cell='default']),
-        &:has([data-cell='default']) thead th:first-child {
-            border-right: 0;
-        }
-    }
-}
-
 [data-example-presets] {
     width: 80%;
     margin: var(--usa-spacing-05) auto 0 auto;
@@ -1511,7 +1419,8 @@ body[data-ptrn-code-demo] {
     margin-top: var(--docs-space-subsection);
 }
 
-[data-component-page] article[data-flow] > :is(h3, [data-heading-row]) {
+// Not the props heading: its first entry opens on a hairline of its own, right under it.
+[data-component-page] article[data-flow] > :is(h3, [data-heading-row]:not(:has(> h2[title='Props']))) {
     padding-top: var(--usa-spacing-3);
     border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
 }
@@ -1650,6 +1559,12 @@ a[data-skip-link] {
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
     outline-offset: var(--usa-spacing-2px);
+}
+
+// Not inside a component: one that rings its whole field or row has the ring next to this one, which painted over it.
+:where(a, button, input, select, textarea, summary, [tabindex]):where(
+        :not([data-ptrn], [data-ptrn] *, [data-ptrn-utility], [data-ptrn-utility] *)
+    ):focus-visible {
     box-shadow: 0 0 0 var(--usa-spacing-05) var(--theme-body-background-color);
 }
 

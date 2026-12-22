@@ -185,7 +185,8 @@
         }
     }
 
-    &:focus-within,
+    // One ring at a time: the clock button draws its own when it has focus.
+    &:focus-within:not(:has([role='combobox']:focus-visible)),
     &[data-open] {
         --border-color: var(--theme-global-focus-color);
 

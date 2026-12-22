@@ -11,6 +11,7 @@ import { hydration } from 'src/utils/useHydrating';
 
 import 'src/components/root.scss';
 import 'src/components/editorial.scss';
+import 'src/components/propsList.scss';
 import 'src/components/motion.scss';
 
 export function Root() {

@@ -1,7 +1,7 @@
 import './input-phone.scss';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
-import { KeyboardEvent, lazy, ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { KeyboardEvent, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useVirtualRows } from './useVirtualRows';
 import { Button } from '-/components/Button';
 import { useFieldLabelId } from '-/components/Field/context';
@@ -59,23 +59,28 @@ function numberCountry(text: string, fallback: SupportedCountryCode): SupportedC
 const LazyFlag = lazy(() => import('-/components/Flag').then(({ Flag }) => ({ default: Flag })));
 
 /** An empty space the size of a flag. */
-function flagSpace(): ReactNode {
+function flagSpace() {
     return <span style={{ display: 'inline-block', width: FLAG_SIZE, height: FLAG_SIZE, flexShrink: 0 }} />;
 }
 
 /**
- * The flag renderFlag draws when it is `true`: the Flag for the country. The few countries the flag sprite has no flag
- * for (Christmas Island, the Falklands and a handful more) get an empty space of the same size, so the country names in
- * the list stay lined up.
+ * The Flag for the country, hidden from assistive technology. The few countries the flag sprite has no flag for
+ * (Christmas Island, the Falklands and a handful more) get an empty space of the same size, so the country names in the
+ * list stay lined up.
  */
-function renderPtrnFlag(countryCode: SupportedCountryCode): ReactNode {
+function countryFlag(countryCode: SupportedCountryCode) {
     const code = countryCode.toLowerCase();
-    if (!FLAG_CODES.has(code)) return flagSpace();
-    // The space holds the flag's place while the sprite loads, so nothing shifts when it arrives.
     return (
-        <Suspense fallback={flagSpace()}>
-            <LazyFlag code={code as FlagCode} size={FLAG_SIZE} />
-        </Suspense>
+        <span aria-hidden>
+            {FLAG_CODES.has(code) ? (
+                // The space holds the flag's place while the sprite loads, so nothing shifts when it arrives.
+                <Suspense fallback={flagSpace()}>
+                    <LazyFlag code={code as FlagCode} size={FLAG_SIZE} />
+                </Suspense>
+            ) : (
+                flagSpace()
+            )}
+        </span>
     );
 }
 
@@ -97,6 +102,8 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
          * Fires as the number is typed or cleared, with the value to show, formatted for the country unless
          * disableFormatting, and the country code it belongs to.
          *
+         * @param next The number as the input shows it, to pass back as `value`. Undefined once it is cleared.
+         * @param countryCode The two-letter code of the number's country, such as `US`.
          * @required
          */
         onChange: (next: string | undefined, countryCode: SupportedCountryCode) => void;
@@ -117,15 +124,12 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
          */
         disableFormatting?: boolean;
         /**
-         * The decorative flag shown in the country button and beside each country in the menu, which only an
-         * `international` field has. `true`, the default, shows the country's Flag, `false` shows no flags, and a
-         * function renders your own flag (or any icon) for a country. Either way the flag is hidden from assistive
-         * technology.
+         * Shows a country's Flag in the country button and beside each country in the menu, which only an
+         * `international` field has. The flags are decorative, so they are hidden from assistive technology.
          *
          * @default true
-         * @type ((countryCode: SupportedCountryCode) => ReactNode) | boolean
          */
-        renderFlag?: boolean | ((countryCode: SupportedCountryCode) => ReactNode);
+        showFlags?: boolean;
         /**
          * Lets the user choose the country: a country button in front of the input, showing the calling code and the
          * flag, opens a menu of every supported country. The input also takes a whole international number, such as
@@ -175,7 +179,7 @@ export function InputPhone({
     value,
     onChange,
     disableFormatting,
-    renderFlag: renderFlagProp = true,
+    showFlags = true,
     international = false,
     initialCountryCode,
     disabled,
@@ -193,7 +197,6 @@ export function InputPhone({
     'aria-errormessage': ariaErrorMessage,
 }: InputPhoneProps) {
     const id = useId(idProp);
-    const renderFlag = renderFlagProp === true ? renderPtrnFlag : renderFlagProp || undefined;
     const menuId = useMemo(() => `${id}-menu`, [id]);
 
     // aria-label would win over the Field label, so the default is only for an InputPhone without one.
@@ -342,7 +345,7 @@ export function InputPhone({
             role="combobox"
             variant="tertiary"
         >
-            {renderFlag && <span aria-hidden>{renderFlag(countryCode)}</span>}
+            {showFlags && countryFlag(countryCode)}
             <span aria-hidden>{`+${callingCode}`}</span>
             <SvgExpandMore />
         </Button>
@@ -416,9 +419,7 @@ export function InputPhone({
                             aria-selected={item.value === countryCode}
                             aria-setsize={items.length}
                             key={item.id}
-                            leading={
-                                renderFlag && <span aria-hidden>{renderFlag(item.value as SupportedCountryCode)}</span>
-                            }
+                            leading={showFlags && countryFlag(item.value as SupportedCountryCode)}
                             onClick={() => {
                                 setCountryCode(item.value as SupportedCountryCode);
                                 sendAriaLiveMessage(`Selected country code ${item.label}`);

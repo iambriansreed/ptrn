@@ -12,10 +12,12 @@ import fs from 'fs';
 import path, { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
+import ts from 'typescript';
 import * as TJS from 'typescript-json-schema';
 
 import {
     ComponentMeta,
+    FunctionSignature,
     TypeProperty,
     UtilityMeta,
     TypeMeta,
@@ -101,7 +103,8 @@ function jsDocParse(content: string) {
 
             data.description = chunk
                 .replace(/\n[ ]+\*([ ]*)/g, '\n')
-                .replace(/(\S)\n(\S)/g, (_, a, b) => `${a} ${b}`)
+                // A wrapped line joins the one before it; a list item starts its own.
+                .replace(/(\S)\n(?!- )(\S)/g, (_, a, b) => `${a} ${b}`)
                 .trim();
         });
 
@@ -393,6 +396,89 @@ async function generateUtilityMeta(utilityFile: string): Promise<UtilityMeta | n
     };
 }
 
+/**
+ * Reads the signature of every prop that takes a function. The JSON schema the other prop details come from has no
+ * functions in it, so these are read from the types themselves.
+ *
+ * @returns The signatures by type name, then by prop name.
+ */
+function functionSignatures(program: ts.Program): Map<string, Map<string, FunctionSignature>> {
+    const checker = program.getTypeChecker();
+    /**
+     * The type as its author wrote it, which keeps names such as `SupportedCountryCode` that the checker expands to
+     * every member. A generic one (`next?: T`) is printed as what it stands for in this prop.
+     */
+    const print = (type: ts.Type, written: ts.TypeNode | undefined, node: ts.Node) =>
+        (written && checker.getTypeFromTypeNode(written) === type
+            ? written.getText().replace(/\s+/g, ' ')
+            : checker.typeToString(
+                  type,
+                  node,
+                  ts.TypeFormatFlags.NoTruncation |
+                      ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope |
+                      ts.TypeFormatFlags.UseSingleQuotesForStringLiteralType,
+              )
+        )
+            .replace(/\bReact\./g, '')
+            // An event's second type argument is React's own default.
+            .replace(/(Event<\w+), [\w.]+>/g, '$1>');
+    const text = (parts: ts.JSDocTagInfo | undefined) => ts.displayPartsToString(parts?.text).trim();
+
+    const signatureOf = (prop: ts.Symbol, node: ts.Node): FunctionSignature | undefined => {
+        const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(prop, node));
+        const members = type.isUnion() ? type.types : [type];
+        const callable = members.filter((member) => member.getCallSignatures().length);
+        // A component type (`as`) is callable too, but it is not a function someone writes for the prop.
+        if (!callable.length || members.some((member) => member.getConstructSignatures().length)) return undefined;
+
+        const [signature] = callable[0].getCallSignatures();
+        const tags = prop.getJsDocTags(checker);
+        const params = signature.parameters.map((param) => {
+            const declaration = param.valueDeclaration as ts.ParameterDeclaration | undefined;
+            const optional = !!declaration && ts.isParameter(declaration) && !!declaration.questionToken;
+            const paramType = checker.getTypeOfSymbolAtLocation(param, node);
+            const tag = tags.find(
+                ({ name, text: parts }) => name === 'param' && parts?.some((p) => p.text === param.name),
+            );
+            return {
+                name: param.name,
+                type: print(
+                    optional ? checker.getNonNullableType(paramType) : paramType,
+                    declaration && ts.isParameter(declaration) ? declaration.type : undefined,
+                    node,
+                ),
+                optional: optional || undefined,
+                description:
+                    text(tag)
+                        .slice(param.name.length)
+                        .replace(/^\s*-?\s*/, '')
+                        .replace(/\s*\n\s*/g, ' ') || undefined,
+            };
+        });
+        return {
+            params,
+            returns: print(signature.getReturnType(), signature.declaration?.type as ts.TypeNode | undefined, node),
+            returnsDescription:
+                text(tags.find(({ name }) => name === 'returns')).replace(/\s*\n\s*/g, ' ') || undefined,
+        };
+    };
+
+    const signatures = new Map<string, Map<string, FunctionSignature>>();
+    for (const file of program.getSourceFiles()) {
+        if (file.isDeclarationFile || !file.fileName.startsWith(srcDir)) continue;
+        file.forEachChild((node) => {
+            if (!ts.isTypeAliasDeclaration(node) && !ts.isInterfaceDeclaration(node)) return;
+            const props = new Map<string, FunctionSignature>();
+            for (const prop of checker.getPropertiesOfType(checker.getTypeAtLocation(node))) {
+                const signature = signatureOf(prop, node);
+                if (signature) props.set(prop.name, signature);
+            }
+            if (props.size) signatures.set(node.name.text, props);
+        });
+    }
+    return signatures;
+}
+
 function generateTypes() {
     const files = fs.readdirSync(srcDir, { recursive: true, withFileTypes: true }).flatMap((f) => {
         if (!f.isFile()) return [];
@@ -451,6 +537,8 @@ function generateTypes() {
         defaultProps: true,
         noExtraProps: false,
     })!;
+
+    const signatures = functionSignatures(program);
 
     const { definitions } = generator.getSchemaForSymbols(generator.getMainFileSymbols(program), true);
 
@@ -617,6 +705,10 @@ function generateTypes() {
             next.type = union.type;
             if (union.options) next.options = union.options;
         }
+
+        next.signature = signatures.get(context.parent)?.get(name);
+        // The schema calls a function an object.
+        if (next.signature && (next.type === undefined || next.type === 'object')) next.type = 'function';
 
         return next;
     };

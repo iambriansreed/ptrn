@@ -1,23 +1,30 @@
 import { Link } from '@ptrn/react/Link';
 import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
+import { referenceName } from 'utils/moreInfo';
 
 /**
- * A prop's or attribute's reference page, such as its MDN entry, as "More info" with the external-link icon, opening in
- * a new tab. Every row of a table has one, so its accessible name says whose it is (2.4.4).
+ * The sentence that ends a prop's or attribute's description with its reference page, such as its MDN entry: "Learn
+ * more about the disabled attribute." The link names what it opens, so it makes sense in a list of links too (2.4.4).
  */
-export function MoreInfoLink({ href, name }: { href?: string; name: string }) {
+export function MoreInfoLink({ href }: { href?: string }) {
     if (!href) return null;
+    const { name, kind } = referenceName(href);
+    const label = [name, kind].filter(Boolean).join(' ');
     return (
-        <div>
-            <Link
-                aria-label={`More info about ${name} (opens in a new tab)`}
-                data-more-info
-                href={href}
-                label="More info"
-                rel={EXTERNAL_LINK_PROPS.rel}
-                size="small"
-                trailingIcon="external"
-            />
-        </div>
+        <span data-more-info>
+            Learn more about {kind ? 'the ' : ''}
+            {/* Kept on one line, so the period never wraps to a line of its own after the icon. */}
+            <span data-more-info-link>
+                <Link
+                    aria-label={`${label} (opens in a new tab)`}
+                    href={href}
+                    label={label}
+                    rel={EXTERNAL_LINK_PROPS.rel}
+                    size="small"
+                    trailingIcon="external"
+                />
+                .
+            </span>
+        </span>
     );
 }

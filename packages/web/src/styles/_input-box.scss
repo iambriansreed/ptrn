@@ -72,10 +72,17 @@
         }
     }
 
-    &:focus-within {
+    // One ring at a time: a button in the field (clear, calendar, show password) draws its own when it has focus.
+    &:focus-within:not(:has(:focus-visible:not(input))) {
         --border-color: var(--theme-global-focus-color);
 
         outline: var(--usa-spacing-1px) solid var(--theme-global-focus-color);
+    }
+
+    // Set in from the field's edge, as the time picker's clock is, so the ring stays inside the field.
+    button:focus-visible {
+        outline-offset: calc(-1 * var(--usa-spacing-05));
+        border-radius: var(--theme-border-radius-lg);
     }
 
     &[data-size='small'] {

@@ -18,7 +18,10 @@ const PtrnInputPhone = 'ptrn-input-phone' as unknown as ComponentType<any>;
 
 type ChangeDetail = { value: string; countryCode: Parameters<InputPhoneProps['onChange']>[1] };
 
-/** The React props as attributes; `initialCountryCode` is `country-code`. `renderFlag` is a JavaScript property. */
+/**
+ * The React props as attributes; `initialCountryCode` is `country-code`. The element has no flags of its own, so
+ * `showFlags` has no attribute: its `renderFlag` JavaScript property draws them.
+ */
 const inputPhoneAttributes = (props: Partial<InputPhoneProps>): Attributes => ({
     ...fieldAttributes(props),
     value: props.value || undefined,

@@ -1,0 +1,372 @@
+// The props reference (PropsList) and the demo's controls (DemoControls).
+
+// Reference entries in one column. The first line runs as text (the name, the type, the default) and wraps like
+// it, so nothing in an entry has a width that could push it sideways. The description sits under it at reading size.
+[data-props-list] {
+    code {
+        font-family: var(--usa-font-family-mono);
+        font-variant-ligatures: none;
+        overflow-wrap: anywhere;
+    }
+
+    dl {
+        margin: 0;
+    }
+
+    [data-entry] {
+        // The end padding is for the pills: a line of a wrapped one is broken before its own end padding is counted.
+        padding: var(--usa-spacing-205) var(--usa-spacing-1) var(--usa-spacing-205) 0;
+        border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+        font: 400 var(--usa-font-size-mono-5) / 28px var(--usa-font-family-mono);
+
+        // Opening an entry's permalink moves focus to it (Nav.tsx), which shows its link icon. It is not a control, so a
+        // ring around the whole entry would only box in the text.
+        &:focus-visible {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    dt,
+    [data-facts] {
+        display: inline;
+        margin: 0;
+    }
+
+    // Lines are as tall as the entry's own 28px. The smaller type on them takes less, so it never adds a fraction.
+    dt code,
+    [data-facts] :is(span, code, button) {
+        line-height: 1;
+    }
+
+    dt code {
+        font-size: var(--usa-font-size-mono-5);
+        font-weight: 700;
+        color: var(--theme-color-primary-dark);
+
+        // On the name rather than the type, so a type that wraps to the next line starts at its edge.
+        margin-right: var(--usa-spacing-05);
+    }
+
+    // The permalink sits beside the name, on the entry's first line. A heading's (root.scss) is placed from its last.
+    dt > [data-nav-link] {
+        top: calc(var(--usa-spacing-205) + (28px - var(--usa-spacing-3)) / 2);
+        bottom: auto;
+        transform: none;
+    }
+
+    [data-fact] {
+        margin-right: var(--usa-spacing-1);
+        font-size: var(--usa-font-size-mono-3);
+        color: var(--docs-muted);
+
+        // Each value is a neutral pill, the Tag the Variants section names its values with. A long one wraps, and each
+        // of its lines keeps the pill's ends.
+        code {
+            padding: 4px var(--usa-spacing-1);
+            border-radius: var(--theme-border-radius-md);
+            background: var(--theme-color-base-lighter);
+            box-decoration-break: clone;
+            font-size: inherit;
+            font-weight: 500;
+            color: var(--theme-color-base-darker);
+        }
+
+        // A plain value, such as `x-small`, moves to the next line whole, rather than breaking at its hyphens.
+        [data-word] {
+            white-space: nowrap;
+        }
+    }
+
+    // The theme's second color, so it stands apart from the names, which take its first.
+    [data-fact='required'] {
+        font-weight: 500;
+        color: var(--theme-color-secondary-dark);
+    }
+
+    [data-more] {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: var(--theme-body-text-color);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    [data-description] {
+        max-width: 72ch;
+        margin: var(--usa-spacing-05) 0 0;
+        font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+
+        :is([data-prose], [data-prose] > :is(p, ul, ol), [data-more-info] a) {
+            font: inherit;
+            text-wrap: pretty;
+        }
+
+        code {
+            font-size: 0.9em;
+        }
+    }
+
+    // The "function" pill opens the signature. The dotted line says there is more behind it.
+    [data-fact] [data-function] {
+        padding: 0;
+        border: 0;
+        border-radius: var(--theme-border-radius-md);
+        background: none;
+        font: inherit;
+        cursor: pointer;
+
+        // The button takes the pill's own shape, so its focus ring goes around the pill.
+        &,
+        code {
+            display: inline-block;
+        }
+
+        code {
+            text-decoration: underline dotted;
+            text-underline-offset: 0.3em;
+        }
+
+        &:is(:hover, [aria-expanded='true']) code {
+            color: var(--theme-body-text-color);
+            text-decoration-style: solid;
+        }
+    }
+
+    // Placed by FunctionType, within the entry.
+    [data-fact] [data-signature] {
+        position: absolute;
+        z-index: 1;
+        width: max-content;
+        max-width: 100%;
+        padding: var(--usa-spacing-1) var(--usa-spacing-105);
+        border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+        border-radius: var(--theme-border-radius-md);
+        background: var(--theme-body-background-color);
+        box-shadow: var(--card-shadow);
+
+        code {
+            display: block;
+            padding: 0;
+            background: none;
+            font-weight: 400;
+            line-height: 22px;
+            color: var(--theme-body-text-color);
+            white-space: pre-wrap;
+        }
+    }
+
+    [data-signature-notes] {
+        margin: var(--usa-spacing-1) 0 0;
+        font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
+
+        ul {
+            max-width: 72ch;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        // A name and its note share a line, and the note wraps under itself.
+        li {
+            padding-left: var(--usa-spacing-2);
+            text-indent: calc(-1 * var(--usa-spacing-2));
+        }
+
+        li > code {
+            margin-right: var(--usa-spacing-05);
+            font-size: var(--usa-font-size-mono-3);
+            font-weight: 500;
+        }
+
+        // Each note is one paragraph of Markdown, set as part of its line.
+        :is([data-prose], [data-prose] > p) {
+            display: inline;
+            font: inherit;
+        }
+    }
+
+    // The reference sentence follows the description's last line instead of taking a line of its own.
+    [data-description]:has([data-more-info]) :is([data-prose], [data-prose] > p:last-child) {
+        display: inline;
+    }
+
+    [data-more-info-link] {
+        white-space: nowrap;
+    }
+
+    [data-more-info] svg {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+
+// A list's name sits on the heavy rule that opens it, as a column head does in the docs' printed tables.
+[data-props-title] {
+    margin: 0;
+    padding-bottom: var(--usa-spacing-1);
+    border-bottom: 2px solid var(--theme-body-text-color);
+
+    // These titles sit above the Web Component demo, whose visual baselines depend on the fraction of a pixel it starts
+    // at. A 20.8px line has the fraction of the table captions they were taken under; another needs new baselines.
+    font: 600 1rem / 1.3 var(--usa-font-family-ui);
+
+    + dl > [data-entry]:first-child {
+        border-top: 0;
+    }
+}
+
+[data-props-list] + [data-props-list] {
+    margin-top: var(--usa-spacing-5);
+}
+
+// The demo's footer, joined to the bottom of the demo box: the box's bottom border is the rule between them.
+[data-component-page] article > [data-demo-controls] {
+    container: demo-controls / inline-size;
+    margin-top: 0;
+    border: solid var(--docs-hairline);
+    border-width: 0 var(--usa-spacing-1px) var(--usa-spacing-1px);
+    border-radius: 0 0 var(--theme-border-radius-md) var(--theme-border-radius-md);
+}
+
+[data-demo-controls-bar] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    padding: var(--usa-spacing-05);
+
+    > [data-ptrn='select'] {
+        width: 200px;
+        max-width: 100%;
+    }
+}
+
+[data-demo-actions] {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+
+    [data-variant='secondary'] {
+        margin-right: var(--usa-spacing-1);
+    }
+}
+
+[data-demo-controls-panel] {
+    display: grid;
+    gap: var(--usa-spacing-3);
+    padding: var(--usa-spacing-3);
+    border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
+
+    > :is([data-fields], [data-choices], [data-switches]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--usa-spacing-2) var(--usa-spacing-4);
+    }
+
+    [data-controls-nav] {
+        display: grid;
+        gap: var(--usa-spacing-105);
+        min-width: 0;
+    }
+
+    // Six tabs fit the narrowest desktop column with closer padding, and with a group's changes marked by a dot; the
+    // count is still there for a screen reader.
+    [data-controls-nav] [data-ptrn='tab-group'] li {
+        gap: var(--usa-spacing-05);
+        padding-inline: var(--usa-spacing-1);
+
+        &[aria-selected='true']::after {
+            width: calc(100% - var(--usa-spacing-1) * 2);
+        }
+
+        [data-ptrn='badge'] {
+            --size: 6px;
+
+            padding: 0;
+            font-size: 0;
+        }
+    }
+
+    [data-controls-menu] {
+        display: none;
+    }
+
+    // Up to three options read as one line.
+    [data-choices] [data-ptrn='radio-group'] {
+        display: flex;
+        flex-flow: row wrap;
+        gap: var(--usa-spacing-05) var(--usa-spacing-3);
+    }
+
+    [data-control-head] {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--usa-spacing-1);
+        margin-bottom: var(--usa-spacing-05);
+    }
+
+    [data-control-default] {
+        font: 400 var(--usa-font-size-sans-2) / 20px var(--usa-font-family-body);
+        color: var(--docs-muted);
+        overflow-wrap: anywhere;
+    }
+
+    [data-control-undo] {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: 400 var(--usa-font-size-sans-2) / 20px var(--usa-font-family-body);
+        color: var(--theme-body-text-color);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+    }
+
+    [data-changed] [data-control-name] {
+        font-weight: 700;
+    }
+
+    [data-control] {
+        min-width: 0;
+    }
+
+    [data-control-name] {
+        font: 400 var(--usa-font-size-mono-2) / 20px var(--usa-font-family-mono);
+        overflow-wrap: anywhere;
+    }
+
+    // A switch and its name share a line.
+    > [data-switches] [data-control] {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--usa-spacing-105);
+    }
+
+    > [data-switches] [data-control-head] {
+        margin: 0;
+    }
+}
+
+@container demo-controls (width < 34rem) {
+    [data-controls-nav] > [data-ptrn='tab-group'] {
+        display: none;
+    }
+
+    [data-demo-controls-panel] [data-controls-menu] {
+        display: block;
+    }
+}
+
+@container demo-controls (width < 30rem) {
+    [data-demo-controls-panel] > :is([data-fields], [data-choices], [data-switches]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

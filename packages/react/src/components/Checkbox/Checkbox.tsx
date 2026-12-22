@@ -21,6 +21,8 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
     /**
      * The function to call when the checkbox is checked or unchecked.
      *
+     * @param checked Whether it is now checked.
+     * @param event The input's change event.
      * @required
      */
     onChange: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void;

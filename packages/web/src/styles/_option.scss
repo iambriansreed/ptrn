@@ -32,6 +32,11 @@
     &:has(*:focus-visible) {
         outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
         isolation: isolate;
+
+        // The row's ring stands for the checkbox, radio or switch in it, so the control does not draw a second one.
+        input {
+            outline: none;
+        }
     }
 
     &:not([data-disabled]) {

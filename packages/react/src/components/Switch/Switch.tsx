@@ -14,7 +14,8 @@ export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'>
     /**
      * The function to call when the control is checked or unchecked.
      *
-     * @type (checked, Event) => void
+     * @param checked Whether it is now checked.
+     * @param event The input's change event.
      * @required
      */
     onChange: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void;
