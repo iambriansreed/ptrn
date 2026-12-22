@@ -115,7 +115,7 @@ export const spec: ComponentSpec = {
         {
             id: 'show-flags',
             description:
-                "A decorative flag, hidden from assistive technology, shows in the country button and beside each option, unless showFlags is false.",
+                'A decorative flag, hidden from assistive technology, shows in the country button and beside each option, unless showFlags is false.',
         },
         {
             id: 'international',
