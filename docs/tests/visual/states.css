@@ -1,0 +1,12 @@
+/*
+ * Applied while states.spec.ts takes each screenshot. Only the marked elements are under test: an open panel covers
+ * parts of the page around the demo, which must not end up in its baseline. Playwright applies this inside shadow roots
+ * too, so it also reaches a Web Component's panel.
+ */
+body > * {
+    visibility: hidden !important;
+}
+
+[data-visual-target] {
+    visibility: visible !important;
+}
