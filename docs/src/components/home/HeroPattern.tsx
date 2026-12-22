@@ -364,7 +364,11 @@ export const HeroPattern = memo(function HeroPattern() {
                         {[0, 1].map((copy) => (
                             <div data-hero-track-copy key={copy}>
                                 {cards.map((card, row) => (
-                                    <div data-hero-card data-wide={card.wide || undefined} key={`${card.key}-${row}`}>
+                                    <div
+                                        data-hero-card={card.key}
+                                        data-wide={card.wide || undefined}
+                                        key={`${card.key}-${row}`}
+                                    >
                                         {card.node}
                                     </div>
                                 ))}

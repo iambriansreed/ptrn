@@ -24,3 +24,21 @@ export function markdownText(markdown: string): string {
 export function headingId(markdown: string, prefix?: string): string {
     return kebabCase([prefix, markdownText(markdown)].filter(Boolean).join(' '));
 }
+
+/** Markdown body text as one line of plain text: no list markers, quote marks, table pipes or inline markup. */
+export function plainText(markdown: string): string {
+    return markdown
+        .split('\n')
+        .map((line) =>
+            markdownText(
+                line
+                    .replace(/^\s*>\s?/, '')
+                    .replace(/^\s*([-*+]|\d+\.)\s+/, '')
+                    .replace(/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/, '')
+                    .replace(/\s*\|\s*/g, ' '),
+            ),
+        )
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}

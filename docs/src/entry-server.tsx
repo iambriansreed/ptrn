@@ -10,9 +10,10 @@ import { BUILD, components, VERSION } from 'src/meta';
 import { routeTree } from 'src/routeTree';
 import { routes } from 'src/routes';
 import { ICON_NAMES, loadIcon } from 'src/utils/icons';
+import { canonicalPath, headTitle } from 'src/utils/pageHead';
 import { preloadLazy } from 'src/utils/preloadLazy';
 
-export { routes };
+export { canonicalPath, headTitle, routes };
 
 /** Where GlobalStateProvider keeps the saved theme, for the inline script that applies it before the page paints. */
 export const globalStateKey = `ptrn-global-${VERSION}.${BUILD}`;
