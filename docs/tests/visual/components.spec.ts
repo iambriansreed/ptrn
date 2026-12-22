@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 import { webComponents } from '../../src/wc/names';
 import { componentsWithDemo, gotoUrl } from '../utils';
-import { themes } from './themes';
+import { shotName, themes } from './shots';
 
 /**
  * Visual regression: a screenshot of every component's main example in every theme, and of the Web Component tab where
@@ -12,7 +12,7 @@ import { themes } from './themes';
  *
  * The baselines are rendered on Linux (CI's platform). Update them with the "Update visual baselines" workflow, which
  * opens a pull request with the screenshots CI took, or with `npm run test:visual:update` on Linux. The themes are in
- * themes.ts. What a main example does not show, such as an open list, is in states.spec.ts.
+ * shots.ts. What a main example does not show, such as an open list, is in states.spec.ts.
  */
 const RENDER = '[data-main-example] [data-example-render]';
 // Hides what surrounds the demo while the screenshot is taken; see the file.
@@ -40,7 +40,7 @@ for (const theme of themes) {
                     await page.evaluate(() => document.fonts.ready);
                     await page.waitForTimeout(250);
 
-                    await expect(render).toHaveScreenshot(`${component.slug}-${framework}-${theme}.png`, {
+                    await expect(render).toHaveScreenshot(shotName(component.slug, framework, theme), {
                         stylePath: SCREENSHOT_CSS,
                     });
                 });

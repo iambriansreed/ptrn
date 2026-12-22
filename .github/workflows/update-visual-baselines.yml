@@ -9,7 +9,8 @@
 #   - with "Render every screenshot again", a full render on the same platform, about ten minutes. For when CI has no
 #     run to use, or for a Playwright upgrade, where shots that still pass may have drifted within the tolerance.
 #
-# The same shots are also uploaded as the visual-baselines artifact.
+# The same shots are also uploaded as the visual-baselines artifact. When the branch's pull request has CI's "Visual
+# regression failed" comment, this workflow keeps it current: running, ready to review, or didn't finish.
 #
 # Needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General), which the release
 # workflow already uses. A pull request the workflow opens doesn't start CI by itself; merging it into the branch does.
@@ -32,6 +33,39 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    comment-running:
+        name: Say it is running
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        # The comment is a courtesy; the baselines don't depend on it.
+        continue-on-error: true
+        permissions:
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            BRANCH: ${{ github.ref_name }}
+            TAKES: ${{ inputs.render && 'rendering every screenshot again, which takes about 10 minutes' || 'collecting the screenshots CI took, which takes about a minute' }}
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        outputs:
+            comment: ${{ steps.comment.outputs.id }}
+        steps:
+            - name: Update the comment on the pull request
+              id: comment
+              run: |
+                  pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
+                  [ -n "$pr" ] || exit 0
+                  id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments?per_page=100" \
+                    --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-failure-help -->")))][0].id // empty')
+                  [ -n "$id" ] || exit 0
+                  {
+                      echo '<!-- visual-failure-help -->'
+                      echo "### ⏳ Updating the visual baselines"
+                      echo
+                      echo "[This run]($RUN_URL) is $TAKES. This comment changes when it finishes."
+                  } > body.md
+                  gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@body.md > /dev/null
+                  echo "id=$id" >> "$GITHUB_OUTPUT"
+
     render:
         name: Render baselines (${{ matrix.theme }})
         if: inputs.render
@@ -73,6 +107,10 @@ jobs:
             actions: read
             contents: write
             pull-requests: write
+        outputs:
+            changed: ${{ steps.commit.outputs.changed }}
+            url: ${{ steps.open.outputs.url }}
+            counts: ${{ steps.open.outputs.counts }}
         env:
             GH_TOKEN: ${{ github.token }}
             BASE: ${{ github.ref_name }}
@@ -122,6 +160,7 @@ jobs:
                       echo "head_sha=$(git rev-parse HEAD)"
                   } >> "$GITHUB_OUTPUT"
             - name: Open or update the pull request
+              id: open
               if: steps.commit.outputs.changed == 'true'
               env:
                   HEAD_BRANCH: ${{ steps.commit.outputs.head }}
@@ -162,10 +201,62 @@ jobs:
                   # A body past GitHub's limit is cut, with the full list in the run summary.
                   cat "$body" >> "$GITHUB_STEP_SUMMARY"
                   head -c 60000 "$body" > "$body.cut"
-                  title="test(docs): visual baselines for $BASE ($modified changed, $added new)"
+                  counts="$modified changed, $added new"
+                  title="test(docs): visual baselines for $BASE ($counts)"
                   existing=$(gh pr list --head "$HEAD_BRANCH" --base "$BASE" --state open --json number --jq '.[0].number')
                   if [ -n "$existing" ]; then
                       gh pr edit "$existing" --title "$title" --body-file "$body.cut"
                   else
                       gh pr create --base "$BASE" --head "$HEAD_BRANCH" --title "$title" --body-file "$body.cut"
                   fi
+                  {
+                      echo "counts=$counts"
+                      echo "url=$(gh pr list --head "$HEAD_BRANCH" --base "$BASE" --state open --json url --jq '.[0].url')"
+                  } >> "$GITHUB_OUTPUT"
+
+    comment-result:
+        name: Say how it went
+        needs: [comment-running, render, pull-request]
+        # Also after a failure or a cancel, or the comment would say it is running for good.
+        if: ${{ always() && needs.comment-running.outputs.comment }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        continue-on-error: true
+        permissions:
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            BRANCH: ${{ github.ref_name }}
+            COMMENT: ${{ needs.comment-running.outputs.comment }}
+            RESULT: ${{ needs.pull-request.result }}
+            CHANGED: ${{ needs.pull-request.outputs.changed }}
+            COUNTS: ${{ needs.pull-request.outputs.counts }}
+            BASELINES_URL: ${{ needs.pull-request.outputs.url }}
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/update-visual-baselines.yml
+        steps:
+            - name: Update the comment on the pull request
+              run: |
+                  # CI may have replaced the comment since, for a newer commit. Then it isn't this run's to change.
+                  current=$(gh api "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT" --jq .body)
+                  case "$current" in *"($RUN_URL)"*) ;; *) exit 0 ;; esac
+                  {
+                      echo '<!-- visual-failure-help -->'
+                      if [ "$RESULT" = success ] && [ "$CHANGED" = true ]; then
+                          echo "### 👀 New visual baselines are ready to review"
+                          echo
+                          echo "$BASELINES_URL has the new shots ($COUNTS)."
+                          echo
+                          echo "- **If every change is one you meant,** merge it. CI runs again here and the visual jobs pass."
+                          echo "- **If one isn't,** close it and fix the cause here. Don't loosen the comparison."
+                      elif [ "$RESULT" = success ]; then
+                          echo "### Visual baselines already match"
+                          echo
+                          echo "[The update]($RUN_URL) found nothing to change on \`$BRANCH\`. If a visual job is still red, its report says why."
+                      else
+                          echo "### ⚠️ The visual baselines weren't updated"
+                          echo
+                          echo "[The run]($RUN_URL) didn't finish; its summary says why. Then open [Update visual baselines]($WORKFLOW_URL), choose **Run workflow** and pick \`$BRANCH\` to try again."
+                      fi
+                  } > body.md
+                  gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT" -F body=@body.md > /dev/null

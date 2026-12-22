@@ -67,6 +67,10 @@ test('screenshots get their baseline names, and anything unexpected is refused',
     assert.throws(() => baselineNames([], 'default'), /no screenshots/);
     assert.throws(() => baselineNames(['a/select-react-plum-actual.png'], 'default'), /Unexpected file/);
     assert.throws(
+        () => baselineNames(['a/input-phone-international--34503-nent-default-actual.png'], 'default'),
+        /shortened the name/,
+    );
+    assert.throws(
         () => baselineNames(['a/x-default-actual.png', 'b/x-default-actual.png'], 'default'),
         /Two screenshots/,
     );

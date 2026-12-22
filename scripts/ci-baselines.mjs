@@ -82,6 +82,10 @@ export function baselineNames(files, theme) {
         if (!/^[a-z0-9-]+\.png$/.test(name) || !name.endsWith(`-${theme}.png`)) {
             throw new Error(`Unexpected file in visual-actual-${theme}: ${file}`);
         }
+        // Playwright cuts the middle out of a long name and puts five characters of a hash there.
+        if (/--[0-9a-f]{5}-/.test(name)) {
+            throw new Error(`Playwright shortened the name of ${name}. Give that screenshot a shorter one.`);
+        }
         if ([...names.values()].includes(name)) throw new Error(`Two screenshots are named ${name}.`);
         names.set(file, name);
     }

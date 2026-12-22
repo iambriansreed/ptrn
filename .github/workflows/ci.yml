@@ -220,7 +220,7 @@ jobs:
               timeout-minutes: 10
             # Every component's main example, the overlays open and a few layout variants, in React and as Web
             # Components, against the baselines in docs/tests/visual/__screenshots__. Only these four themes have
-            # baselines (see themes.ts). A change is reviewed and the baselines updated with the "Update visual
+            # baselines (see shots.ts). A change is reviewed and the baselines updated with the "Update visual
             # baselines" workflow, never by loosening the comparison.
             - run: npm run test:visual --workspace ptrn-docs
               env:
@@ -244,11 +244,12 @@ jobs:
                   retention-days: 7
 
     # When a visual job fails on a pull request, comments with how to review the change and update the baselines.
-    # One comment per pull request, edited in place on later failures. Skipped for forks, whose token can't comment.
+    # One comment per pull request, edited in place: by later failures, by the "Update visual baselines" workflow while
+    # it works, and here once the visual jobs pass. Skipped for forks, whose token can't comment.
     visual-help:
-        name: Visual failure help
+        name: Visual regression comment
         needs: visual
-        if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: ${{ !cancelled() && (needs.visual.result == 'failure' || needs.visual.result == 'success') && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         permissions:
@@ -258,12 +259,26 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ github.event.pull_request.number }}
             HEAD_BRANCH: ${{ github.head_ref }}
+            RESULT: ${{ needs.visual.result }}
             RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         steps:
             - name: Comment on the pull request
               run: |
                   marker='<!-- visual-failure-help -->'
                   workflow_url="https://github.com/$REPO/actions/workflows/update-visual-baselines.yml"
+                  existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+                    --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-failure-help -->")))][0].id // empty')
+                  if [ "$RESULT" = success ]; then
+                    [ -n "$existing" ] || exit 0
+                    {
+                      echo "$marker"
+                      echo "### ✅ Visual regression passes"
+                      echo
+                      echo "Every component screenshot matches its baseline ([CI run]($RUN_URL))."
+                    } > body.md
+                    gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md > /dev/null
+                    exit 0
+                  fi
                   {
                     echo "$marker"
                     echo "### Visual regression failed"
@@ -279,8 +294,6 @@ jobs:
                     echo
                     echo "**If it isn't:** open the report, find the component whose shot changed, and fix the cause. Don't loosen the comparison."
                   } > body.md
-                  existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
-                    --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-failure-help -->")))][0].id // empty')
                   if [ -n "$existing" ]; then
                     gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md > /dev/null
                   else

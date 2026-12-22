@@ -20,3 +20,13 @@ if (unknown.length) {
 }
 
 export const themes = requested ? SCREENSHOT_THEMES.filter((theme) => requested.includes(theme)) : SCREENSHOT_THEMES;
+
+/**
+ * The file name of a shot's baseline. Playwright shortens the name of the screenshot it saves for a failed comparison
+ * when it is over 60 characters, and the "Update visual baselines" workflow turns those files into baselines by name.
+ */
+export function shotName(...parts: string[]) {
+    const name = `${parts.join('-')}.png`;
+    if (name.length > 60) throw new Error(`"${name}" is over 60 characters. Give the state a shorter name.`);
+    return name;
+}

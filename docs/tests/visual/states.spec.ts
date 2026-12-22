@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, Locator, Page, test } from '@playwright/test';
 
 import { gotoUrl } from '../utils';
-import { themes } from './themes';
+import { shotName, themes } from './shots';
 
 /**
  * Visual regression for what a main example does not show: every overlay component open, and a few props that change a
@@ -76,7 +76,7 @@ const STATES: State[] = [
 
     { slug: 'input', state: 'disabled', props: { disabled: true } },
     { slug: 'input', state: 'invalid', props: { invalid: true } },
-    { slug: 'input-phone', state: 'international', props: { international: true } },
+    { slug: 'input-phone', state: 'country', props: { international: true } },
     {
         // Too much for one row, so the navigation moves to a row of its own.
         slug: 'navigation-top',
@@ -147,6 +147,8 @@ for (const theme of themes) {
     test.describe(`theme: ${theme}`, () => {
         for (const { slug, state, props, open, panel, trigger, shown } of STATES) {
             for (const framework of FRAMEWORKS) {
+                // Worked out here so a name that is too long stops the run before it starts.
+                const name = shotName(slug, state, framework, theme);
                 test(`${slug} ${state} (${framework}) looks the same`, async ({ page }) => {
                     // The calendar marks today; a fixed date keeps it from moving.
                     await page.clock.setFixedTime(new Date('2026-01-15T12:00:00'));
@@ -188,7 +190,7 @@ for (const theme of themes) {
                     }
                     await settle(targets);
 
-                    await expect(page).toHaveScreenshot(`${slug}-${state}-${framework}-${theme}.png`, {
+                    await expect(page).toHaveScreenshot(name, {
                         clip: await clipAround(page, targets),
                         stylePath: SCREENSHOT_CSS,
                     });
