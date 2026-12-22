@@ -138,6 +138,9 @@ describeBehaviors(spec, {
         await expect(textbox(page)).toHaveValue('text value');
         await expect(textbox(page)).toHaveAttribute('name', 'input-name');
         await expect(textbox(page)).toHaveAttribute('placeholder', 'Type here');
+
+        await mount(page, input('type="email"'));
+        await expect(textbox(page)).toHaveAttribute('type', 'email');
     },
     typing: async ({ page }) => {
         await mount(page, input('value=""'));
@@ -150,6 +153,8 @@ describeBehaviors(spec, {
         await mount(page, input());
         const log = await recordChanges(page);
         await textbox(page).focus();
+        // It was a second Tab stop after every filled field.
+        await expect(clearButton(page)).toHaveAttribute('tabindex', '-1');
         await page.getByRole('button', { name: 'Clear' }).click();
         await expect(textbox(page)).toHaveValue('');
         await expect(textbox(page)).toBeFocused();

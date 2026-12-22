@@ -42,3 +42,27 @@ export function partsToStringValue(hours: string | undefined, minutes: string | 
     // Format the date object back to a 24-hour time string
     return `${hours24.toString().padStart(2, '0')}:${minutesNumber.toString().padStart(2, '0')}`;
 }
+
+/**
+ * A whole time read from text that arrived at once, as paste and dictation send it: "22:30", "10:30 PM", "1030pm", "3
+ * p.m.". Returns the HH:mm value, or undefined when the text is not a whole time (a lone "3" or "30" is a digit to type
+ * into the segment).
+ */
+export function parseTimeText(text: string): string | undefined {
+    const match = /^\s*(\d{1,2})(?:[:.\s]?(\d{2}))?\s*(?:([ap])\.?\s*m?\.?)?\s*$/i.exec(text);
+    if (!match) return undefined;
+
+    const [, hoursText, minutesText, meridiem] = match;
+    if (minutesText === undefined && !meridiem) return undefined;
+
+    let hours = Number(hoursText);
+    const minutes = Number(minutesText ?? 0);
+    if (minutes > 59) return undefined;
+
+    if (meridiem) {
+        if (hours < 1 || hours > 12) return undefined;
+        hours = (hours % 12) + (meridiem.toLowerCase() === 'p' ? 12 : 0);
+    } else if (hours > 23) return undefined;
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+}

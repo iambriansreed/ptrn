@@ -66,6 +66,8 @@ describeBehaviors(spec, {
         await expect(field(page)).toHaveValue('text value');
         await expect(field(page)).toHaveAttribute('name', 'example-name');
         await expect(field(page)).toHaveAttribute('placeholder', 'Notes');
+        // wrap="hard" made a form post break the text into lines of about 20 characters.
+        await expect(field(page)).not.toHaveAttribute('wrap');
     },
     typing: async ({ page }) => {
         await mount(page, textarea('value=""'));

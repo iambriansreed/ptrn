@@ -27,6 +27,30 @@ const Subject = (props: Partial<NavigationTopProps>) => (
 const header = () => document.getElementById('top') as HTMLElement;
 
 describeBehaviors(spec, {
+    crowded: () => {
+        // jsdom has no layout, so the widths are given: one row holds 1000px, and the bar needs more.
+        const widths: Record<string, number> = { HEADER: 1000, A: 300, LI: 180, DIV: 360 };
+        const rect = jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+            this: Element,
+        ) {
+            return { width: widths[this.tagName] ?? 0 } as DOMRect;
+        });
+        const style = jest
+            .spyOn(window, 'getComputedStyle')
+            .mockImplementation(() => ({ display: 'flex' }) as CSSStyleDeclaration);
+
+        const { rerender } = render(
+            <Subject onSearch={() => {}} secondaryItems={[{ label: 'Sign in', href: '#in' }]} />,
+        );
+        expect(header()).toHaveAttribute('data-crowded');
+
+        widths.LI = 40;
+        rerender(<Subject onSearch={() => {}} secondaryItems={[{ label: 'Sign in', href: '#in' }]} />);
+        expect(header()).not.toHaveAttribute('data-crowded');
+
+        rect.mockRestore();
+        style.mockRestore();
+    },
     renders: () => {
         render(<Subject />);
 
@@ -118,6 +142,7 @@ describeBehaviors(spec, {
         await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'forms');
         await user.click(screen.getByRole('button', { name: 'Search' }));
         expect(onSearch).toHaveBeenCalledWith('forms');
+        expect(screen.getByRole('searchbox', { name: 'Search' })).toHaveValue('');
 
         rerender(<Subject />);
         expect(screen.queryByRole('search')).not.toBeInTheDocument();

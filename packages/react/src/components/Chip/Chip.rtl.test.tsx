@@ -24,6 +24,11 @@ describeBehaviors(spec, {
 
         expect(screen.getByRole('button', { name: 'Suggestion' })).toHaveAttribute('type', 'button');
     },
+    'aria-label': () => {
+        render(<Chip aria-label="Remove filter: Harbor" label="Harbor" />);
+
+        expect(screen.getByRole('button', { name: 'Remove filter: Harbor' })).toHaveTextContent('Harbor');
+    },
     click: async () => {
         const user = userEvent.setup();
         const onClick = jest.fn();

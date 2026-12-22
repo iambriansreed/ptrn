@@ -12,7 +12,8 @@ $height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
     width: 100%;
 }
 
-[role='tablist'] {
+[role='tablist'],
+[role='list'] {
     @include tab-list.tab-list;
 
     width: 100%;
@@ -28,7 +29,8 @@ $height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
     }
 }
 
-[data-variant='elevated'] [role='tablist'] {
+[data-variant='elevated'] [role='tablist'],
+[data-variant='elevated'] [role='list'] {
     box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
 }
 
@@ -41,7 +43,8 @@ $height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
     // App navigation, so it stays under menus, the scrim and dialogs.
     z-index: var(--z-index-navbar);
 
-    [role='tablist'] {
+    [role='tablist'],
+    [role='list'] {
         background: var(--theme-body-background-color);
         box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
     }

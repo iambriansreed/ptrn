@@ -3,9 +3,24 @@ import { SvgClose } from '@ptrn/icons/Close';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { SvgMenu } from '@ptrn/icons/Menu';
 import { SvgSearch } from '@ptrn/icons/Search';
-import { FormEvent, KeyboardEvent, ReactNode, useEffect, useRef, useState } from 'react';
+import { FormEvent, KeyboardEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useId } from '-/hooks/useId';
 import { ElementProps } from '-/types/common';
+
+/**
+ * Whether the wide, one-row bar cannot fit its site name, items and secondary links and search. It measures content
+ * widths, which are the same in either layout, so switching to the crowded layout does not switch it back. In the
+ * narrow layout (behind the menu button) it is never crowded.
+ */
+function isCrowded(root: Element) {
+    const primary = root.querySelector<HTMLElement>('[data-primary]');
+    if (!primary || getComputedStyle(primary).display !== 'flex') return false;
+    const width = (element: Element | null | undefined) => element?.getBoundingClientRect().width ?? 0;
+    const items = [...primary.children].reduce((total, item) => total + width(item), 0);
+    const needed =
+        width(root.querySelector('[data-identity] a')) + items + width(root.querySelector('[data-secondary]'));
+    return needed > root.getBoundingClientRect().width + 1;
+}
 
 export type NavigationTopLink = {
     /**
@@ -212,16 +227,34 @@ export function NavigationTop({
         }
     };
 
+    // The basic bar moves its navigation to a row of its own when one row cannot hold everything.
+    const [crowded, setCrowded] = useState(false);
+    // Measured when the content changes, and whenever the header changes size.
+    useLayoutEffect(() => {
+        const root = rootRef.current;
+        if (root) setCrowded(variant !== 'extended' && isCrowded(root));
+    }, [variant, items, secondaryItems, onSearch, title]);
+    useLayoutEffect(() => {
+        const root = rootRef.current;
+        if (!root || variant === 'extended' || typeof ResizeObserver === 'undefined') return;
+        const observer = new ResizeObserver(() => setCrowded(isCrowded(root)));
+        observer.observe(root);
+        return () => observer.disconnect();
+    }, [variant]);
+
     const onSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const query = new FormData(event.currentTarget).get('query');
+        const form = event.currentTarget;
+        const query = new FormData(form).get('query');
         onSearch?.(typeof query === 'string' ? query : '');
+        form.reset();
     };
 
     return (
         // The header only listens: Escape and focus leaving bubble up from its own buttons and links.
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <header
+            data-crowded={crowded || undefined}
             data-megamenu={megamenu || undefined}
             data-menu-open={menuOpen || undefined}
             data-ptrn="navigation-top"

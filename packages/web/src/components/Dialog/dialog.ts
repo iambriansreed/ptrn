@@ -177,7 +177,9 @@ export class PtrnDialog extends LitElement {
         );
         if (!this.open) return;
         const box = this._box;
-        if (box) (tabbables(box, '[data-dialog-close]')[0] ?? box).focus();
+        // A control marked data-dialog-no-initial-focus (a destructive action) is passed over too, so Enter on open
+        // cannot delete anything.
+        if (box) (tabbables(box, '[data-dialog-close], [data-dialog-no-initial-focus]')[0] ?? box).focus();
     }
 
     private _hide(dialog: HTMLDialogElement) {

@@ -24,6 +24,7 @@
         "test": "playwright test",
         "test:a11y": "PTRN_A11Y=1 playwright test",
         "accessibility:report": "vite-node ./.scripts/accessibility-report.ts",
+        "share-image": "vite-node ./.scripts/share-image.ts",
         "catalog:versions": "vite-node ./.scripts/catalog-versions.ts",
         "preview": "vite preview --host 127.0.0.1 --port 8055 --strictPort",
         "test:visual": "PTRN_VISUAL=1 playwright test",

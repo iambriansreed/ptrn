@@ -1,6 +1,7 @@
 import './textarea.scss';
 import { ChangeEvent, useRef } from 'react';
 import { CharacterCount, characterCountHintId, isOverCharacterCount } from '-/components/CharacterCount';
+import { useFieldAria } from '-/components/Field/context';
 import { useId } from '-/hooks/useId';
 import { CommonProps, FieldControlProps, SetRef } from '-/types/common';
 import { cssWithVars } from '-/utils/cwv';
@@ -77,7 +78,7 @@ export type TextareaProps = CommonProps<'size'> &
  * @phase Stable
  */
 export function Textarea({
-    invalid = false,
+    invalid: invalidProp = false,
     onChange,
     size = 'medium',
     value = '',
@@ -91,12 +92,22 @@ export function Textarea({
     readOnly,
     disabled,
     'aria-label': ariaLabel,
-    'aria-describedby': ariaDescribedBy,
-    'aria-errormessage': ariaErrorMessage,
+    'aria-describedby': ariaDescribedByProp,
+    'aria-errormessage': ariaErrorMessageProp,
     maxLength,
     showCharacterCount = false,
     ...otherProps
 }: TextareaProps) {
+    // In a bare Field, the Field's helper text and error describe the control too.
+    const {
+        describedBy: ariaDescribedBy,
+        errorMessage: ariaErrorMessage,
+        invalid,
+    } = useFieldAria(id, {
+        describedBy: ariaDescribedByProp,
+        errorMessage: ariaErrorMessageProp,
+        invalid: invalidProp,
+    });
     const helperId = useId(id);
     const counting = showCharacterCount && !!maxLength;
     const isInvalid = invalid || (counting && isOverCharacterCount(value, maxLength));
@@ -150,7 +161,6 @@ export function Textarea({
                 }}
                 required={required || undefined}
                 value={value}
-                wrap="hard"
             />
             <div aria-hidden data-replicated-value />
         </div>

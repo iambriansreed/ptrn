@@ -113,6 +113,9 @@ export function Modal({
         if (callToAction) {
             nextButtons.push({
                 ...callToAction,
+                // A destructive action is not focused on open, so Enter cannot confirm it by accident: focus starts
+                // on Cancel, or on the modal itself when there is no Cancel.
+                ...(callToAction.destructive && { 'data-dialog-no-initial-focus': true }),
                 variant: 'primary',
                 size: isMobile ? 'medium' : 'small',
             });

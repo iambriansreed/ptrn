@@ -37,6 +37,12 @@ describeBehaviors(spec, {
         await expect(nav(p)).toBeVisible();
         await expect(p.getByRole('heading', { name: 'On this page', level: 2 })).toBeVisible();
     },
+    'heading-level': async ({ page: p }) => {
+        await mount(p, page('<ptrn-navigation-in-page heading-level="3"></ptrn-navigation-in-page>'));
+        await expect(p.getByRole('heading', { name: 'On this page', level: 3 })).toBeVisible();
+        await mount(p, page('<ptrn-navigation-in-page heading-level="h4"></ptrn-navigation-in-page>'));
+        await expect(p.getByRole('heading', { name: 'On this page', level: 4 })).toBeVisible();
+    },
     'reads-headings': async ({ page: p }) => {
         await mount(p, PRESETS['Read from the page']);
         await expect(nav(p).getByRole('link')).toHaveText([
@@ -81,6 +87,22 @@ describeBehaviors(spec, {
             'location',
         );
         expect(await p.evaluate(() => location.hash)).toBe('#track-your-application');
+    },
+    'keeps-route': async ({ page: p }) => {
+        // In a hash-routed app, writing the section's id replaced the route, so a reload opened the wrong page.
+        await mount(p, PRESETS['Read from the page']);
+        await p.evaluate(() => history.replaceState(null, '', '#/help'));
+        await nav(p).getByRole('link', { name: 'Track your application' }).click();
+        expect(await p.evaluate(() => location.hash)).toBe('#/help');
+
+        await mount(p, page('<ptrn-navigation-in-page keep-url></ptrn-navigation-in-page>'));
+        await p.evaluate(() => history.replaceState(null, '', '#start'));
+        await nav(p).getByRole('link', { name: 'Track your application' }).click();
+        expect(await p.evaluate(() => location.hash)).toBe('#start');
+
+        // A sticky navigation sticks below the header that scroll-offset measures, not under it.
+        await mount(p, page('<ptrn-navigation-in-page scroll-offset="64"></ptrn-navigation-in-page>'));
+        expect(await p.locator('ptrn-navigation-in-page').evaluate((el) => getComputedStyle(el).top)).toBe('80px');
     },
     'keyboard-focus': async ({ page: p }) => {
         await mount(p, PRESETS['Read from the page']);

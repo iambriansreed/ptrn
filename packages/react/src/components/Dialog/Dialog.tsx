@@ -67,12 +67,15 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
 
 /**
  * Where focus goes when the dialog opens: the first control in it that is not a close button (one marked
- * `data-dialog-close`), or the box itself when there is no other. A close button focused on open is read out before
- * anything the dialog says, and shows its tooltip without anyone asking; it stays one Tab away. The box is named by the
- * heading, so a screen reader announces the dialog. `tabbable` is what focus-trap finds controls with.
+ * `data-dialog-close`) or marked `data-dialog-no-initial-focus` (a destructive action, so Enter on open cannot delete
+ * anything), or the box itself when there is no other. A close button focused on open is read out before anything the
+ * dialog says, and shows its tooltip without anyone asking; it stays one Tab away. The box is named by the heading, so
+ * a screen reader announces the dialog. `tabbable` is what focus-trap finds controls with.
  */
 function initialFocus(box: HTMLElement) {
-    return tabbable(box).find((element) => !element.closest('[data-dialog-close]')) ?? box;
+    return (
+        tabbable(box).find((element) => !element.closest('[data-dialog-close], [data-dialog-no-initial-focus]')) ?? box
+    );
 }
 
 const resolveReturnFocus = (returnFocus: DialogReturnFocus | undefined) =>

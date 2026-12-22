@@ -42,6 +42,11 @@ export const spec: ComponentSpec = {
             id: 'end-before-start',
             description: 'An end date before the start marks the end invalid with an error message under it.',
         },
+        {
+            id: 'label-and-error',
+            description:
+                'label draws a legend that names the group; errorMessage shows once under both dates and marks both invalid, linked to the message.',
+        },
         { id: 'axe-clean', description: 'Passes axe-core.' },
     ],
 };

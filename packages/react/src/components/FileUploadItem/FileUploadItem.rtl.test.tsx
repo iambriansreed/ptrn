@@ -119,7 +119,7 @@ describeBehaviors(spec, {
 
         await user.click(button);
         expect(onCancel).toHaveBeenCalledTimes(1);
-        expect(onCancel).toHaveBeenCalledWith({ fileName: 'holiday-photo.png' });
+        expect(onCancel).toHaveBeenCalledWith({ fileName: 'holiday-photo.png', id: 'photo' });
         await tooltipShown(button);
     },
     'cancel-label': () => {
@@ -146,7 +146,7 @@ describeBehaviors(spec, {
         expect(onCancel).toHaveBeenCalledTimes(1);
         await user.keyboard(' ');
         expect(onCancel).toHaveBeenCalledTimes(2);
-        expect(onCancel).toHaveBeenLastCalledWith({ fileName: 'holiday-photo.png' });
+        expect(onCancel).toHaveBeenLastCalledWith({ fileName: 'holiday-photo.png', id: 'photo' });
 
         // The button is the only stop.
         await user.tab();

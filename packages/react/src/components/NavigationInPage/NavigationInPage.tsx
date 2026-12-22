@@ -1,7 +1,8 @@
 import './navigation-in-page.scss';
 import { MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useId } from '-/hooks/useId';
-import { CommonProps } from '-/types/common';
+import { CommonProps, HeadingLevel } from '-/types/common';
+import { cssWithVars } from '-/utils/cwv';
 
 /** One section in a NavigationInPage. */
 export type NavigationInPageItem = {
@@ -44,14 +45,22 @@ export type NavigationInPageProps = CommonProps<'id' | 'owner'> & {
      */
     title?: string;
     /**
-     * The level of the title heading. Pick the one that fits the page's outline.
+     * The level of the title heading, as a number like every other component's headingLevel. Pick the one that fits the
+     * page's outline.
      *
-     * @default h2
+     * @default 2
+     */
+    headingLevel?: HeadingLevel;
+    /**
+     * The level of the title heading as a tag name.
+     *
+     * @deprecated Use headingLevel, which takes a number as the other components do (`titleLevel="h3"` is
+     *   `headingLevel={3}`).
      */
     titleLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
     /**
      * The height in pixels of anything fixed above the content, such as a sticky header. Sections scroll to sit below
-     * it and become current when they pass it.
+     * it and become current when they pass it, and a sticky navigation sticks below it.
      *
      * @default 0
      */
@@ -62,6 +71,12 @@ export type NavigationInPageProps = CommonProps<'id' | 'owner'> & {
      * @default true
      */
     sticky?: boolean;
+    /**
+     * Whether choosing a section writes its `#id` into the address, so the link can be shared and Back works as on any
+     * page. Left unset, the address is updated unless its hash is a route (it starts with `#/`, as in a hash-routed
+     * app), where writing the section's id would throw the route away.
+     */
+    updateHash?: boolean;
 };
 
 type Section = Required<NavigationInPageItem>;
@@ -162,9 +177,11 @@ export function NavigationInPage({
     contentSelector = 'main',
     headingSelector = 'h2, h3',
     title = 'On this page',
+    headingLevel,
     titleLevel = 'h2',
     scrollOffset = 0,
     sticky = true,
+    updateHash,
     id: idProp,
     owner,
 }: NavigationInPageProps) {
@@ -230,7 +247,9 @@ export function NavigationInPage({
         const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         if (scrollOffset) target.style.scrollMarginTop = `${scrollOffset}px`;
         target.scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        window.history.replaceState(window.history.state, '', section.href);
+        if (updateHash ?? !window.location.hash.startsWith('#/')) {
+            window.history.replaceState(window.history.state, '', section.href);
+        }
         // Mark the chosen section now, and hold it there while the smooth scroll passes the ones before it.
         setActiveHref(section.href);
         lockUntil.current = Date.now() + (reduce ? 0 : 800);
@@ -243,7 +262,7 @@ export function NavigationInPage({
 
     if (!sections.length) return null;
 
-    const Title = titleLevel;
+    const Title = headingLevel ? (`h${headingLevel}` as const) : titleLevel;
     const titleId = `${id}-title`;
 
     const link = (section: Section) => (
@@ -265,6 +284,7 @@ export function NavigationInPage({
             data-ptrn-owner={owner || undefined}
             data-sticky={sticky || undefined}
             id={id}
+            style={scrollOffset ? cssWithVars({ '--navigation-in-page-offset': `${scrollOffset}px` }) : undefined}
         >
             <Title data-title id={titleId}>
                 {title}

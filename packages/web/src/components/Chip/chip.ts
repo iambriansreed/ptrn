@@ -26,6 +26,7 @@ export class PtrnChip extends LitElement {
 
     static properties = {
         label: { type: String },
+        accessibleLabel: { type: String, attribute: 'aria-label' },
         disabled: { type: Boolean, reflect: true },
         flat: { type: Boolean, reflect: true },
         selected: { type: Boolean, reflect: true },
@@ -39,8 +40,10 @@ export class PtrnChip extends LitElement {
 
     static styles = styles;
 
-    /** The label of the chip, and its accessible name. */
+    /** The label of the chip, and its accessible name unless aria-label gives one. */
     declare label: string;
+    /** Names the button in place of the label, e.g. "Remove filter: Harbor". */
+    declare accessibleLabel: string | undefined;
     /** Disables the chip. It leaves the tab order and does not fire `click`. */
     declare disabled: boolean;
     /** Removes the drop shadow. */
@@ -61,6 +64,7 @@ export class PtrnChip extends LitElement {
     constructor() {
         super();
         this.label = '';
+        this.accessibleLabel = undefined;
         this.disabled = false;
         this.flat = false;
         this.selected = false;
@@ -97,6 +101,7 @@ export class PtrnChip extends LitElement {
     render() {
         const pressed = this.toggle || this.selected ? String(this.selected) : undefined;
         return html`<button
+            aria-label=${ifDefined(this.accessibleLabel || undefined)}
             aria-pressed=${ifDefined(pressed)}
             data-disabled=${ifDefined(this.disabled ? '' : undefined)}
             data-flat=${ifDefined(this.flat ? '' : undefined)}

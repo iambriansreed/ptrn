@@ -9,6 +9,7 @@ import { TooltipController, tooltipTemplate } from '../../utils/tooltip-controll
 import type { CalendarChangeDetail } from '../Calendar/calendar';
 import '../Calendar/calendar';
 import { formatIsoDate, formatUsDate } from '../Calendar/dates';
+import { keyName } from '../../utils/keys';
 import styles from './date-picker.scss';
 
 /** The gap between the field and the calendar, as React's `useFloating` offset. */
@@ -195,7 +196,7 @@ export class PtrnDatePicker extends InputBase {
             popover="manual"
             role="dialog"
             @keydown=${(event: KeyboardEvent) => {
-                if (event.code !== 'Escape') return;
+                if (keyName(event) !== 'Escape') return;
                 event.stopPropagation();
                 this._setOpen(false, true);
             }}

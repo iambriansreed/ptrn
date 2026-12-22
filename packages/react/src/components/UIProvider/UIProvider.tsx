@@ -42,6 +42,16 @@ export type UIProviderProps = {
  * StylesProvider, so the tokens, the themes and the base styles load with it (see `styles`). It does not load the
  * fonts: import `@ptrn/styles/fonts.css` (or `fonts.latin.css`) once in the app's entry.
  *
+ * @example
+ *     import { UIProvider } from '@ptrn/react/UIProvider';
+ *     import '@ptrn/styles/fonts.css';
+ *
+ *     createRoot(document.getElementById('root')!).render(
+ *         <UIProvider defaultTheme="default">
+ *             <App />
+ *         </UIProvider>,
+ *     );
+ *
  * @name UIProvider
  * @phase Utility
  */

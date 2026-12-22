@@ -50,6 +50,9 @@ export function ComponentVariants() {
                 )
                     options = variantStateOverrides.propOptions;
 
+                // 'info' is an alias of 'informational' on the alerts; show the variant once.
+                if (options.includes('informational')) options = options.filter((option) => option !== 'info');
+
                 return (
                     <section data-flow data-variants key={prop.name}>
                         <h3 id={kebabCase(`Variant-${prop.name}`)}>{prop.name}</h3>

@@ -36,7 +36,7 @@ export class PtrnBadgeDot extends LitElement {
     static styles = styles;
 
     /** The color of the dot. */
-    declare color: 'primary' | 'secondary';
+    declare color: 'error' | 'primary' | 'secondary' | 'success';
     /** The diameter of the dot in pixels: 6, 8, 10 or 12. Any other value falls back to 6. */
     declare size: 6 | 8 | 10 | 12;
     /** Adds an outline in the surface color, which separates the dot from what it sits on. */

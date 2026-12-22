@@ -305,7 +305,7 @@ export class FieldControl extends LitElement {
                 </fieldset>
             </div>`;
         }
-        return html`<div data-field role="group">
+        return html`<div data-field>
             ${
                 this.label
                     ? html`<label data-field-label for=${FIELD_IDS.control} id=${FIELD_IDS.label}

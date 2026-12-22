@@ -23,7 +23,10 @@ describeBehaviors(spec, {
         render(<Subject description="Easier on the eyes at night." />);
 
         expect(screen.getByText('Easier on the eyes at night.')).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Dark mode - Easier on the eyes at night.' })).toBeChecked();
+        // The description was folded into the name, so it was read as part of the name every time.
+        const control = screen.getByRole('switch', { name: 'Dark mode' });
+        expect(control).toBeChecked();
+        expect(control).toHaveAccessibleDescription('Easier on the eyes at night.');
     },
     toggle: async () => {
         const user = userEvent.setup();

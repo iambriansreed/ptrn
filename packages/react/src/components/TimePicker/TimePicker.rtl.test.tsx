@@ -4,6 +4,7 @@ import { axe } from 'jest-axe';
 import { useState } from 'react';
 import { Usage } from './TimePickerExample';
 import { spec } from './spec';
+import { parseTimeText } from './utils';
 import { TimePicker, TimePickerProps } from '.';
 import { Field } from '-/components/Field';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
@@ -67,6 +68,36 @@ describe('TimePicker (RTL)', () => {
         } finally {
             jest.useRealTimers();
         }
+    });
+
+    // The hidden input took value={undefined}, so a field that started empty and then got a time made React warn
+    // about an uncontrolled input becoming controlled.
+    it('keeps its hidden input controlled when it starts with no value', () => {
+        const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+        try {
+            const { rerender } = render(<Subject value={undefined} />);
+            rerender(<Subject value="22:30" />);
+
+            expect(error).not.toHaveBeenCalled();
+            expect(hidden()).toHaveValue('22:30');
+        } finally {
+            error.mockRestore();
+        }
+    });
+
+    it('reads a whole time from pasted or dictated text', () => {
+        expect(parseTimeText('22:30')).toBe('22:30');
+        expect(parseTimeText('10:30 PM')).toBe('22:30');
+        expect(parseTimeText('10:30 p.m.')).toBe('22:30');
+        expect(parseTimeText('1030pm')).toBe('22:30');
+        expect(parseTimeText('3 pm')).toBe('15:00');
+        expect(parseTimeText('12:05 am')).toBe('00:05');
+        expect(parseTimeText('930')).toBe('09:30');
+        expect(parseTimeText('3')).toBeUndefined();
+        expect(parseTimeText('30')).toBeUndefined();
+        expect(parseTimeText('24:00')).toBeUndefined();
+        expect(parseTimeText('13:00 pm')).toBeUndefined();
+        expect(parseTimeText('soon')).toBeUndefined();
     });
 });
 
@@ -162,6 +193,30 @@ describeBehaviors(spec, {
         );
         expect(picker()).toHaveAttribute('aria-describedby', 'depart-field-error');
         expect(picker()).toHaveAccessibleDescription('Choose a time.');
+    },
+    'inserted-text': async () => {
+        const onChange = jest.fn();
+        render(<Stateful onChange={onChange} value="" />);
+        const insert = (element: HTMLElement, data: string, inputType = 'insertText') =>
+            fireEvent(element, new InputEvent('beforeinput', { bubbles: true, cancelable: true, data, inputType }));
+
+        // Dictation sends the whole phrase as one insertion, with no key presses.
+        segment('hours').focus();
+        expect(insert(segment('hours'), '10:30 PM')).toBe(false);
+        expect(onChange).toHaveBeenLastCalledWith('22:30');
+        expect(segment('meridiem')).toHaveTextContent('PM');
+
+        // A lone digit is typed into the segment, as a key press would be.
+        insert(segment('minutes'), '7');
+        expect(onChange).toHaveBeenLastCalledWith('22:07');
+        insert(segment('meridiem'), 'a');
+        expect(onChange).toHaveBeenLastCalledWith('10:07');
+
+        fireEvent.paste(segment('hours'), { clipboardData: { getData: () => '9:15' } });
+        expect(onChange).toHaveBeenLastCalledWith('09:15');
+
+        insert(segment('hours'), '', 'deleteContentBackward');
+        expect(onChange).toHaveBeenLastCalledWith('');
     },
     typing: async () => {
         const user = userEvent.setup();

@@ -18,7 +18,11 @@ export const spec: ComponentSpec = {
         focus: 'Native focus; leaving the field scrolls it back to the top.',
     },
     behaviors: [
-        { id: 'renders-value', description: 'The value, placeholder and name reach the textarea.' },
+        {
+            id: 'renders-value',
+            description:
+                'The value, placeholder and name reach the textarea, which wraps softly, so a form posts the text as typed.',
+        },
         { id: 'typing', description: 'Typing calls onChange with the new value and the event.' },
         {
             id: 'auto-grow',

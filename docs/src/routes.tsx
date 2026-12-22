@@ -23,6 +23,7 @@ import { Welcome } from 'src/docs/welcome';
 import { componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
 import { RouteLink } from 'src/types';
 import { componentPath } from 'src/utils/links';
+import { componentDescription } from 'src/utils/pageHead';
 import { isReleased } from 'src/utils/phases';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
 
@@ -38,6 +39,8 @@ const componentRoutes = componentsMeta.reduce(
             path: componentPath(component.slug),
             id: component.slug,
             title: pascalCaseToTitleCase(component.name),
+            headTitle: `${pascalCaseToTitleCase(component.name)} component`,
+            description: componentDescription(component),
             Component: () => <ComponentPage componentName={component.name as MetaComponentName} />,
             hide: !!component.generated || !isReleased(component),
         });
@@ -50,6 +53,9 @@ export const routes: RouteLink[] = [
     {
         title: '',
         path: '/',
+        headTitle: 'ptrn: a USWDS design system for React and Web Components',
+        description:
+            'Accessible React and Web Components, design tokens and icons built on the U.S. Web Design System, with an MCP server so AI coding tools build with it correctly.',
         Component: Welcome,
         hide: true,
         hideSideNav: true,
@@ -59,6 +65,8 @@ export const routes: RouteLink[] = [
         children: [
             {
                 path: '/get-started',
+                description:
+                    'Install ptrn in a React app or use its Web Components in any framework: packages, setup, themes and a first component.',
                 Component: () => (
                     <Page>
                         <Markdown md={Intro} />
@@ -70,6 +78,8 @@ export const routes: RouteLink[] = [
             },
             {
                 path: '/figma-plugin',
+                description:
+                    'A Figma plugin that exports variables and styles as standard design token files and a stylesheet of CSS custom properties.',
                 Component: () => (
                     <Page>
                         <Markdown md={FigmaPlugin} />
@@ -80,6 +90,8 @@ export const routes: RouteLink[] = [
             },
             {
                 path: '/ai-readiness',
+                description:
+                    'Connect the ptrn MCP server to Claude, Cursor or any assistant so it builds with real components, props and tokens, then checks its own code.',
                 Component: () => (
                     <Page>
                         <Markdown md={AiReadiness} />
@@ -95,6 +107,8 @@ export const routes: RouteLink[] = [
         children: [
             {
                 path: '/tokens',
+                description:
+                    'Every ptrn design token: color, size, radius, shadow and type, exported from the U.S. Web Design System kit in Figma to CSS custom properties.',
                 Component: () => (
                     <Page>
                         <Markdown md={Tokens} />
@@ -104,16 +118,48 @@ export const routes: RouteLink[] = [
                 title: 'Design tokens',
                 markdown: Tokens,
             },
-            { path: '/colors', Component: Colors, title: 'Colors', hideSideNav: true },
-            { path: '/typography', Component: Typography, title: 'Typography' },
-            { path: '/icons', Component: Icons, title: 'Icons', noIndex: true },
-            { path: '/styles', Component: Stylesheets, title: 'Styles' },
+            {
+                path: '/colors',
+                description:
+                    'The ptrn color palette: U.S. Web Design System color tokens in seven themes, light and dark.',
+                Component: Colors,
+                title: 'Colors',
+                hideSideNav: true,
+            },
+            {
+                path: '/typography',
+                description:
+                    'The ptrn type scale: U.S. Web Design System type tokens and font families, with the text styles for headings, body and labels.',
+                Component: Typography,
+                title: 'Typography',
+            },
+            {
+                path: '/icons',
+                description:
+                    'Search the U.S. Web Design System icon set as React components, one import per icon, so a bundle carries only the icons it uses.',
+                Component: Icons,
+                title: 'Icons',
+            },
+            {
+                path: '/styles',
+                description:
+                    'Load the ptrn stylesheets, pick one of seven themes in light or dark, and use U.S. Web Design System prose styles.',
+                Component: Stylesheets,
+                title: 'Styles',
+            },
         ],
     },
     {
         title: 'Components',
         children: [
-            { path: '/components', Component: Components, title: 'Components', navTitle: 'Overview' },
+            {
+                path: '/components',
+                description:
+                    'Accessible React and Web Components built on the U.S. Web Design System, A to Z, with live examples, props and accessibility results.',
+                Component: Components,
+                title: 'Components',
+                navTitle: 'Overview',
+            },
             ...componentRoutes.standard,
         ],
     },
@@ -122,9 +168,9 @@ export const routes: RouteLink[] = [
         children: [
             {
                 path: '/hooks',
+                description: 'React hooks from @ptrn/react for building your own components in step with the system.',
                 Component: Hooks,
                 title: 'Hooks',
-                noIndex: true,
             },
             ...componentRoutes.utility,
         ],
@@ -135,6 +181,8 @@ export const routes: RouteLink[] = [
         children: [
             {
                 path: '/about',
+                description:
+                    'Why ptrn exists, how it is built, and what is in it: a design system on U.S. Web Design System foundations, made to work with AI coding tools.',
                 Component: About,
                 title: 'About',
                 markdown: aboutMarkdown,
@@ -142,6 +190,7 @@ export const routes: RouteLink[] = [
             },
             {
                 path: '/contributing',
+                description: 'Set up the ptrn monorepo, build or change a component, and open a pull request.',
                 Component: () => (
                     <Page>
                         <Markdown md={Contributing} />
@@ -153,6 +202,8 @@ export const routes: RouteLink[] = [
             },
             {
                 path: '/governance',
+                description:
+                    'How ptrn is run: who owns what, how a change gets in, how components reach stable, and how releases are numbered.',
                 Component: () => (
                     <Page>
                         <Markdown md={Governance} />
@@ -162,7 +213,13 @@ export const routes: RouteLink[] = [
                 markdown: Governance,
                 footerOnly: true,
             },
-            { path: '/changelog', Component: Changelog, title: 'Changelog', footerOnly: true },
+            {
+                path: '/changelog',
+                description: 'What changed in each release of the ptrn packages.',
+                Component: Changelog,
+                title: 'Changelog',
+                footerOnly: true,
+            },
             // The guidelines are a section of the contributing page now; the old address still lands there.
             {
                 path: '/guidelines',

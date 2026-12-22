@@ -52,7 +52,9 @@ describeBehaviors(spec, {
     renders: async ({ page }) => {
         await mount(page, subject('checked description="Weekly, no spam."'));
         await expect(page.getByText('Weekly, no spam.')).toBeVisible();
-        await expect(page.getByRole('checkbox', { name: 'Subscribe - Weekly, no spam.' })).toBeChecked();
+        const control = page.getByRole('checkbox', { name: 'Subscribe', exact: true });
+        await expect(control).toBeChecked();
+        await expect(control).toHaveAccessibleDescription('Weekly, no spam.');
     },
     toggle: async ({ page }) => {
         await mount(page, subject());

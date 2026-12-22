@@ -49,6 +49,8 @@ describeBehaviors(spec, {
         render(<Menu width="240px">Content</Menu>);
 
         expect(menu()).toHaveStyle({ width: '240px' });
+        // It sizes the menu and is not passed on as an attribute.
+        expect(menu()).not.toHaveAttribute('width');
     },
     'axe-clean': hasNoBasicA11yIssues(
         <Menu label="Account" role="menu">

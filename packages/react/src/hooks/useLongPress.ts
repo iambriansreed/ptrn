@@ -60,6 +60,11 @@ export function useLongPress({
     };
 
     return {
+        // A click with no pointer press before it (assistive technology, voice control, element.click()) runs the
+        // callback once. A real press already ran it on pointerdown, and its click has a detail of 1 or more.
+        onClick: (event: { detail: number }) => {
+            if (event.detail === 0) callback();
+        },
         onPointerDown: () => setPressing(true),
         onPointerLeave: () => setPressing(false),
         onPointerUp: () => setPressing(false),

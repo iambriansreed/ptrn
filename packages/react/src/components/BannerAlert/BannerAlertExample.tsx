@@ -2,7 +2,7 @@ import { BannerAlertProps, BannerAlertVariant } from '.';
 import { ComponentExampleFn } from '-/utils/demo';
 
 /** What each alert in the variants section says, so the message fits its color. */
-const VARIANT_CONTENT: Record<BannerAlertVariant, Pick<BannerAlertProps, 'body' | 'header'>> = {
+const VARIANT_CONTENT: Record<Exclude<BannerAlertVariant, 'info'>, Pick<BannerAlertProps, 'body' | 'header'>> = {
     informational: { header: 'New features are available', body: 'See what changed in the latest update.' },
     success: { header: 'Your changes were saved', body: 'Everyone on the project can see them now.' },
     warning: { header: 'Your session ends soon', body: 'Save your work so you do not lose any changes.' },
@@ -13,7 +13,9 @@ const VARIANT_CONTENT: Record<BannerAlertVariant, Pick<BannerAlertProps, 'body' 
 export const BannerAlertExample: ComponentExampleFn<BannerAlertProps> = ({ action }) => ({
     render: ({ props, variant, Component }) => {
         const content =
-            variant && variant.name === 'variant' ? VARIANT_CONTENT[variant.value as BannerAlertVariant] : undefined;
+            variant && variant.name === 'variant'
+                ? VARIANT_CONTENT[variant.value as keyof typeof VARIANT_CONTENT]
+                : undefined;
         // An empty header shows the body-only alert, as USWDS's slim and no-icon demos do.
         return <Component {...props} {...content} />;
     },

@@ -1,6 +1,7 @@
 import './field.scss';
 
 import { FieldProps } from './Field';
+import { FieldControlIdContext } from './context';
 import { labelledById, errorMessageId, describedById } from './utils';
 import { InlineAlert } from '-/components/InlineAlert';
 
@@ -64,7 +65,8 @@ export function Fieldset({
                         )}
                     </span>
                 </legend>
-                {children}
+                {/* A control whose id is controlId (DateMemorable, say) is named by the legend, as one in a Field is. */}
+                <FieldControlIdContext.Provider value={id}>{children}</FieldControlIdContext.Provider>
                 {errorMessage ? (
                     <InlineAlert id={errorMessageId(id)} label={errorMessage} owner="field-error" variant="error" />
                 ) : (

@@ -3,6 +3,7 @@ import { SvgCancel } from '@ptrn/icons/Cancel';
 import { HTMLInputAutoCompleteAttribute, HTMLInputTypeAttribute, ReactNode, useMemo, useRef } from 'react';
 import { Button } from '-/components/Button';
 import { CharacterCount, characterCountHintId, isOverCharacterCount } from '-/components/CharacterCount';
+import { useFieldAria } from '-/components/Field/context';
 import { filterMaskKey, InputMask, InputMaskValue, nextMaskedValue, resolveInputMask } from '-/components/InputMask';
 import { ValidationChecklist, ValidationRequirement, validationChecklistId } from '-/components/ValidationChecklist';
 import { useId } from '-/hooks/useId';
@@ -37,11 +38,11 @@ export type InputProps = CommonProps<'owner' | 'size'> &
         /** The placeholder of the field. */
         placeholder?: string;
         /**
-         * The type of the input.
+         * The type of the input. email, tel, url and search bring up the matching keyboard on phones.
          *
          * @default text
          */
-        type?: Extract<HTMLInputTypeAttribute, 'number' | 'password' | 'text'>;
+        type?: Extract<HTMLInputTypeAttribute, 'email' | 'number' | 'password' | 'search' | 'tel' | 'text' | 'url'>;
         /**
          * The autocomplete attribute of the input: `off`, `on`, or the tokens naming what the field holds, such as
          * `name`, `email`, `tel` or `shipping postal-code`. Name the purpose of a field that asks for the user's own
@@ -140,7 +141,7 @@ export type InputProps = CommonProps<'owner' | 'size'> &
  * @phase Stable
  */
 export function Input({
-    invalid,
+    invalid: invalidProp,
     onChange,
     size = DEFAULT.size,
     value = DEFAULT.value,
@@ -161,14 +162,24 @@ export function Input({
     owner,
     inputProps,
     mask: maskProp,
-    'aria-describedby': ariaDescribedBy,
-    'aria-errormessage': ariaErrorMessage,
+    'aria-describedby': ariaDescribedByProp,
+    'aria-errormessage': ariaErrorMessageProp,
     maxLength,
     showCharacterCount = false,
     requirements,
     requirementsHeading,
     ...props
 }: ElementProps<InputProps, 'div'>) {
+    // In a bare Field, the Field's helper text and error describe the control too.
+    const {
+        describedBy: ariaDescribedBy,
+        errorMessage: ariaErrorMessage,
+        invalid,
+    } = useFieldAria(id, {
+        describedBy: ariaDescribedByProp,
+        errorMessage: ariaErrorMessageProp,
+        invalid: invalidProp,
+    });
     const helperId = useId(id);
     const counting = showCharacterCount && !!maxLength;
     const checking = !!requirements?.length;
@@ -203,7 +214,7 @@ export function Input({
             id={id}
             inputMode={mask?.inputMode ?? inputProps?.inputMode}
             maxLength={mask?.maxLength ?? (counting ? undefined : maxLength)}
-            name={name}
+            name={name || undefined}
             onChange={(event) => {
                 const next = mask
                     ? nextMaskedValue(mask, value?.toString() ?? '', event.target.value)
@@ -269,6 +280,9 @@ export function Input({
                         focusTimeout.clear();
                     }}
                     size={size}
+                    // A pointer shortcut only, as USWDS keeps it: in the Tab order it put a second stop after every
+                    // filled field. From the keyboard, select the text and delete it.
+                    tabIndex={-1}
                     variant="tertiary"
                 />
             )}

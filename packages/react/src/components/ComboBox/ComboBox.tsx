@@ -3,6 +3,7 @@ import { SvgCancel } from '@ptrn/icons/Cancel';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '-/components/Button';
+import { useFieldAria } from '-/components/Field/context';
 import { Input, InputProps } from '-/components/Input';
 import { ListItem } from '-/components/ListItem';
 import { Menu } from '-/components/Menu';
@@ -125,14 +126,24 @@ export function ComboBox({
     disabled = false,
     readOnly = false,
     required = false,
-    invalid = false,
+    invalid: invalidProp = false,
     inputRef,
     scrollLimit = 6,
     'aria-label': ariaLabel,
-    'aria-describedby': ariaDescribedBy,
-    'aria-errormessage': ariaErrorMessage,
+    'aria-describedby': ariaDescribedByProp,
+    'aria-errormessage': ariaErrorMessageProp,
 }: ComboBoxProps) {
     const id = useId(idProp);
+    // In a bare Field, the Field's helper text and error describe the control too.
+    const {
+        describedBy: ariaDescribedBy,
+        errorMessage: ariaErrorMessage,
+        invalid,
+    } = useFieldAria(id, {
+        describedBy: ariaDescribedByProp,
+        errorMessage: ariaErrorMessageProp,
+        invalid: invalidProp,
+    });
     const listId = `${id}-list`;
     const inputInternalRef = useRef<HTMLInputElement | null>(null);
 

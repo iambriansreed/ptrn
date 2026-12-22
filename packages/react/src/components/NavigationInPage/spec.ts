@@ -6,7 +6,11 @@ export const spec: ComponentSpec = {
         'An "On this page" list of a long page\'s sections that stays in view while scrolling and marks the section being read.',
     anatomy: [
         { part: 'nav', role: 'navigation', description: 'A nav landmark named by its title.' },
-        { part: 'title', role: 'heading', description: '"On this page" by default, at the level titleLevel sets.' },
+        {
+            part: 'title',
+            role: 'heading',
+            description: '"On this page" by default, at the level headingLevel sets (titleLevel still works).',
+        },
         { part: 'list', role: 'list', description: 'A link per h2 section; h3 sections nest in a list under theirs.' },
         { part: 'current', role: 'link', description: 'The section in view, marked aria-current="location".' },
     ],
@@ -34,6 +38,11 @@ export const spec: ComponentSpec = {
             description:
                 'Without items, lists the h2 and h3 headings under contentSelector, skipping its own, and gives headings without an id one made from their text.',
         },
+        {
+            id: 'heading-level',
+            description:
+                'headingLevel sets the title\'s level as a number (3); the older titleLevel ("h4") still works.',
+        },
         { id: 'nests-subsections', description: 'An h3 section is listed in a nested list under the h2 before it.' },
         { id: 'empty', description: 'With no sections it renders nothing.' },
         {
@@ -45,6 +54,11 @@ export const spec: ComponentSpec = {
             id: 'click-scrolls',
             description:
                 'Following a link scrolls its heading into view, marks it current and puts its fragment in the address.',
+        },
+        {
+            id: 'keeps-route',
+            description:
+                'A hash route (an address whose hash starts with #/) is left alone when a link is followed, and updateHash false leaves any address alone.',
         },
         { id: 'keyboard-focus', description: 'Following a link with the keyboard moves focus to the heading.' },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },

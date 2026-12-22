@@ -8,8 +8,8 @@ import { defineConfig, devices } from '@playwright/test';
  *   every theme, or only the theme named by PTRN_THEME. CI runs one job per theme. Each passing component leaves a
  *   record in `accessibility-results/`, which `npm run accessibility:report` turns into the evidence on its page.
  * - `npm run test:visual` (PTRN_VISUAL=1) runs the visual regression suite instead: a screenshot of every component's
- *   main example in every theme against the baselines in `tests/visual/__screenshots__`. `npm run test:visual:update`
- *   rewrites the baselines (on Linux, the platform CI renders on).
+ *   main example, the overlays open and a few layout variants, against the baselines in `tests/visual/__screenshots__`.
+ *   `npm run test:visual:update` rewrites the baselines (on Linux, the platform CI renders on).
  * - The site under test is `dist`, served by `vite preview`. Build it first (`npm run build:docs` at the root). Set
  *   TEST_URL to test an already running server instead (`npm run test:dev` targets the dev server).
  * - PTRN_DOCS_PORT serves the site on another port (default 8055), so several checkouts can run the suite at once without

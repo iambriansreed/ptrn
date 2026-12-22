@@ -77,6 +77,19 @@ describeBehaviors(spec, {
         await last.click();
         expect(await clicks.evaluate((seen) => seen.count)).toBe(1);
     },
+    'named-group': async ({ page }) => {
+        await mount(page, `<ptrn-chip-group>${CHIPS}</ptrn-chip-group>`);
+        await expect(page.getByRole('group')).toHaveCount(0);
+
+        await mount(page, `<ptrn-chip-group aria-label="Active filters">${CHIPS}</ptrn-chip-group>`);
+        await expect(page.getByRole('group', { name: 'Active filters' })).toHaveCount(1);
+        expect(
+            await new AxeBuilder({ page })
+                .include('ptrn-chip-group')
+                .analyze()
+                .then((r) => r.violations),
+        ).toEqual([]);
+    },
     overflow: async ({ page }) => {
         await mount(page, PRESETS.Default);
         await expect(page.locator('ptrn-chip-group')).toHaveAttribute('overflow', 'wrap');

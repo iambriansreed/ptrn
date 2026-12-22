@@ -101,6 +101,13 @@ describeBehaviors(spec, {
         await mount(page, '<ptrn-list-item label="File"></ptrn-list-item>');
         await expect(page.locator('ptrn-list-item [data-leading]')).toBeHidden();
     },
+    'tab-index': async ({ page }) => {
+        // An element with a role is the item, so its own tabindex wins over the default, 0 and -1 alike.
+        await mount(page, '<ptrn-list-item clickable label="Open" role="option" tabindex="-1"></ptrn-list-item>');
+        await expect(page.locator('ptrn-list-item')).toHaveAttribute('tabindex', '-1');
+        await mount(page, '<ptrn-list-item label="Static" role="option" tabindex="0"></ptrn-list-item>');
+        await expect(page.locator('ptrn-list-item')).toHaveAttribute('tabindex', '0');
+    },
     clickable: async ({ page }) => {
         await mount(page, '<ptrn-list-item label="Open" clickable></ptrn-list-item>');
         await countClicks(page);

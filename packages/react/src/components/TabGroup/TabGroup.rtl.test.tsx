@@ -98,9 +98,40 @@ describeBehaviors(spec, {
         expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     },
     badge: () => {
-        render(<Subject options={[{ ...OPTIONS[0], badge: 4 }, OPTIONS[2]]} />);
+        const { rerender } = render(<Subject options={[{ ...OPTIONS[0], badge: 4 }, OPTIONS[2]]} />);
 
-        expect(tab('First 4')).toContainElement(screen.getByText('4'));
+        expect(screen.getByRole('tab', { name: /^First ?, 4$/ })).toContainElement(screen.getByText('4'));
+        rerender(<Subject options={[{ ...OPTIONS[0], badge: 4, badgeLabel: 'unread' }, OPTIONS[2]]} />);
+        expect(screen.getByRole('tab', { name: /^First ?, 4 unread$/ })).toBeInTheDocument();
+    },
+    panels: () => {
+        render(
+            <>
+                <Subject
+                    options={[
+                        { ...OPTIONS[0], id: 'tab-first', panelId: 'panel-first' },
+                        { ...OPTIONS[2], id: 'tab-third', panelId: 'panel-third' },
+                    ]}
+                />
+                <div aria-labelledby="tab-first" id="panel-first" role="tabpanel">
+                    First content
+                </div>
+            </>,
+        );
+
+        expect(tab('First')).toHaveAttribute('id', 'tab-first');
+        expect(tab('First')).toHaveAttribute('aria-controls', 'panel-first');
+        expect(screen.getByRole('tabpanel', { name: 'First' })).toHaveTextContent('First content');
+    },
+    'keeps-icon': () => {
+        render(
+            <Subject
+                options={[{ ...OPTIONS[0], icon: <svg data-testid="icon" /> }, OPTIONS[2]]}
+                value={OPTIONS[0].value}
+            />,
+        );
+
+        expect(tab('First')).toContainElement(screen.getByTestId('icon'));
     },
     'axe-clean': async () => {
         for (const preset of presets) {

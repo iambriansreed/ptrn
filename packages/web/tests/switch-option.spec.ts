@@ -43,7 +43,10 @@ describeBehaviors(spec, {
     renders: async ({ page }) => {
         await mount(page, subject('checked description="Easier on the eyes at night."'));
         await expect(page.getByText('Easier on the eyes at night.')).toBeVisible();
-        await expect(page.getByRole('switch', { name: 'Dark mode - Easier on the eyes at night.' })).toBeChecked();
+        // The description was folded into the name, so it was read as part of the name every time.
+        const control = page.getByRole('switch', { name: 'Dark mode', exact: true });
+        await expect(control).toBeChecked();
+        await expect(control).toHaveAccessibleDescription('Easier on the eyes at night.');
     },
     toggle: async ({ page }) => {
         await mount(page, subject());

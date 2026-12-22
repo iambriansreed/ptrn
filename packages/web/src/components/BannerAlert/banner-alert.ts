@@ -12,10 +12,11 @@ import { define } from '../../utils/define';
 import { emit } from '../../utils/emit';
 import styles from './banner-alert.scss';
 
-export type BannerAlertVariant = 'emergency' | 'error' | 'informational' | 'success' | 'warning';
+/** 'info' is the same as 'informational'. */
+export type BannerAlertVariant = 'emergency' | 'error' | 'info' | 'informational' | 'success' | 'warning';
 export type BannerAlertRole = 'alert' | 'region' | 'status';
 
-const VARIANT_ICON: Record<BannerAlertVariant, string> = {
+const VARIANT_ICON: Record<Exclude<BannerAlertVariant, 'info'>, string> = {
     emergency: errorFill,
     error: errorFill,
     informational: infoFill,
@@ -24,7 +25,7 @@ const VARIANT_ICON: Record<BannerAlertVariant, string> = {
 };
 
 /** The role USWDS recommends for each type, as in `@ptrn/react`'s BannerAlert. */
-const VARIANT_ROLE: Record<BannerAlertVariant, BannerAlertRole> = {
+const VARIANT_ROLE: Record<Exclude<BannerAlertVariant, 'info'>, BannerAlertRole> = {
     emergency: 'alert',
     error: 'alert',
     informational: 'region',
@@ -33,7 +34,7 @@ const VARIANT_ROLE: Record<BannerAlertVariant, BannerAlertRole> = {
 };
 
 /** The word that names each type. It labels a region alert that has no header. */
-const VARIANT_NAME: Record<BannerAlertVariant, string> = {
+const VARIANT_NAME: Record<Exclude<BannerAlertVariant, 'info'>, string> = {
     emergency: 'Emergency',
     error: 'Error',
     informational: 'Information',
@@ -140,7 +141,10 @@ export class PtrnBannerAlert extends LitElement {
     }
 
     render() {
-        const variant = VARIANT_ICON[this.variant] ? this.variant : 'informational';
+        const named = this.variant === 'info' ? 'informational' : this.variant;
+        const variant = VARIANT_ICON[named as keyof typeof VARIANT_ICON]
+            ? (named as keyof typeof VARIANT_ICON)
+            : 'informational';
         const role =
             this.alertRole && this.alertRole in { alert: 1, region: 1, status: 1 }
                 ? this.alertRole
@@ -151,7 +155,7 @@ export class PtrnBannerAlert extends LitElement {
             data-no-icon=${ifDefined(this.noIcon ? '' : undefined)}
             data-ptrn="banner-alert"
             data-slim=${ifDefined(this.slim ? '' : undefined)}
-            data-variant=${this.variant}
+            data-variant=${variant}
             role=${role}
         >
             ${this.noIcon ? nothing : html`<div aria-hidden="true" data-icon-bar>${unsafeSVG(VARIANT_ICON[variant])}</div>`}

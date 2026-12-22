@@ -3,6 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { PtrnCheckbox } from '../Checkbox/checkbox';
 import { checkboxBox } from '../../utils/checkbox-box';
 import { define } from '../../utils/define';
+import { OPTION_DESCRIPTION_ID } from '../../utils/id';
 import styles from './checkbox-option.scss';
 
 /**
@@ -44,7 +45,9 @@ export class PtrnCheckboxOption extends PtrnCheckbox {
     }
 
     render() {
-        const name = this.description ? `${this.label} - ${this.description}` : this.label;
+        // The label names the checkbox and the description describes it, so a screen reader reads the name alone and
+        // the description after it.
+        const describedBy = this.description ? OPTION_DESCRIPTION_ID : undefined;
         return html`<label
             data-disabled=${ifDefined(this._isDisabled ? '' : undefined)}
             data-ptrn="list-item"
@@ -53,12 +56,13 @@ export class PtrnCheckboxOption extends PtrnCheckbox {
         >
             <span data-leading>
                 <span data-ptrn="checkbox">
-                    ${this._renderInput(this.accessibleLabel || name)} ${checkboxBox(this.checked, this.indeterminate)}
+                    ${this._renderInput(this.accessibleLabel || this.label, describedBy)}
+                    ${checkboxBox(this.checked, this.indeterminate)}
                 </span>
             </span>
             <span data-item-label>
                 <span data-text>${this.label}</span>
-                ${this.description ? html`<span data-sub-text>${this.description}</span>` : nothing}
+                ${this.description ? html`<span data-sub-text id=${OPTION_DESCRIPTION_ID}>${this.description}</span>` : nothing}
             </span>
         </label>`;
     }

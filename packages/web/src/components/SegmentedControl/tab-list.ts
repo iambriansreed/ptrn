@@ -64,7 +64,11 @@ export class PtrnTabListItemBase extends LitElement {
         const onSlotChange = (event: Event, key: '_hasIcon' | '_hasIconSelected') => {
             this[key] = (event.target as HTMLSlotElement).assignedNodes().length > 0;
         };
-        return html`<span aria-hidden="true" data-icon ?hidden=${this.selected || !this._hasIcon}
+        // An item without a selected icon keeps its icon when selected.
+        return html`<span
+                aria-hidden="true"
+                data-icon
+                ?hidden=${!this._hasIcon || (this.selected && this._hasIconSelected)}
                 ><slot name="icon" @slotchange=${(e: Event) => onSlotChange(e, '_hasIcon')}></slot></span
             ><span aria-hidden="true" data-icon ?hidden=${!this.selected || !this._hasIconSelected}
                 ><slot name="icon-selected" @slotchange=${(e: Event) => onSlotChange(e, '_hasIconSelected')}></slot
@@ -118,6 +122,14 @@ export class PtrnTabListBase extends LitElement {
         this.addEventListener('focusout', (event) => this._onFocusOut(event));
     }
 
+    /**
+     * Whether the items are tabs with roving focus. A list of links (ptrn-bottom-navigation with hrefs) turns it off:
+     * every link is a Tab stop and Enter follows it.
+     */
+    protected get roving() {
+        return true;
+    }
+
     /** The tag of the items this list holds. */
     protected get itemTag() {
         return '';
@@ -165,7 +177,8 @@ export class PtrnTabListBase extends LitElement {
         const focusable = this._active ?? selected;
         for (const item of items) {
             item.selected = item === selected;
-            item.tabIndex = item === focusable ? 0 : -1;
+            if (this.roving) item.tabIndex = item === focusable ? 0 : -1;
+            else item.removeAttribute('tabindex');
             item.dataset.size = this.size;
             item.dataset.width = this.width;
             item.toggleAttribute('data-active', this._focusWithin && item === this._active);
@@ -195,6 +208,7 @@ export class PtrnTabListBase extends LitElement {
     }
 
     private _onKeyDown(event: KeyboardEvent) {
+        if (!this.roving) return;
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
         if (step) {
             const enabled = this.items.filter((item) => !item.disabled);

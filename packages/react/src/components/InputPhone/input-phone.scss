@@ -30,6 +30,11 @@
             position: relative;
             z-index: 2;
 
+            // The flag's wrapper is a box of the flag's size, not a line of text that sat it above the calling code.
+            > span:first-child {
+                display: flex;
+            }
+
             &::after {
                 content: '';
                 position: absolute;
@@ -49,5 +54,17 @@
                 padding-left: var(--usa-spacing-1);
             }
         }
+    }
+}
+
+// macOS draws its scrollbar over the list rather than beside it, so the rows are inset enough on both sides for the
+// calling codes to keep clear of it.
+[data-ptrn-owner='input-phone'][role='listbox'] [role='option'] {
+    padding-inline: var(--usa-spacing-3);
+
+    // The flag's wrapper is a box of the flag's own size rather than a line of text, which sat the flag on the
+    // baseline, a few pixels above the name.
+    [data-leading] > span {
+        display: flex;
     }
 }

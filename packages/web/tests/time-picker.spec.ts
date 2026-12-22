@@ -194,6 +194,33 @@ describeBehaviors(spec, {
         );
         expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', description: 'Choose a time.' });
     },
+    'inserted-text': async ({ page }) => {
+        await mount(page, `<form>${picker('value=""')}</form>`);
+        await record(page);
+
+        // insertText sends text with no key presses, as dictation and some on-screen keyboards do.
+        await segment(page, 'hours').focus();
+        await page.keyboard.insertText('10:30 PM');
+        expect(await lastChange(page)).toBe('22:30');
+        await expect(segment(page, 'meridiem')).toHaveText('PM');
+        expect(await submitted(page)).toBe('22:30');
+
+        // A lone digit is typed into the segment, as a key press would be.
+        await segment(page, 'minutes').focus();
+        await page.keyboard.insertText('7');
+        expect(await lastChange(page)).toBe('22:07');
+        await segment(page, 'meridiem').focus();
+        await page.keyboard.insertText('a');
+        expect(await lastChange(page)).toBe('10:07');
+
+        await segment(page, 'hours').evaluate((element) => {
+            const clipboardData = new DataTransfer();
+            clipboardData.setData('text/plain', '9:15');
+            element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+        });
+        expect(await lastChange(page)).toBe('09:15');
+        await expect(segment(page, 'hours')).toHaveText('09');
+    },
     typing: async ({ page }) => {
         await mount(page, `<form>${picker('value=""')}</form>`);
         await record(page);

@@ -3,6 +3,7 @@ import { live } from 'lit/directives/live.js';
 import { checkboxBox } from '../../utils/checkbox-box';
 import { define } from '../../utils/define';
 import { FieldControl } from '../../utils/field-control';
+import { OPTION_DESCRIPTION_ID } from '../../utils/id';
 import { PtrnCheckboxGroupItem } from './checkbox-group-item';
 import styles from './checkbox-group.scss';
 
@@ -140,6 +141,7 @@ export class PtrnCheckboxGroup extends FieldControl {
         description,
         value,
         option,
+        descriptionId,
         onChange,
     }: {
         checked: boolean;
@@ -149,6 +151,8 @@ export class PtrnCheckboxGroup extends FieldControl {
         description: string;
         value: string;
         option: boolean;
+        /** The id of the description, unique in the group. */
+        descriptionId: string;
         onChange: (checked: boolean) => void;
     }) {
         const aria = this._controlAria;
@@ -161,9 +165,10 @@ export class PtrnCheckboxGroup extends FieldControl {
             <span data-leading>
                 <span data-ptrn="checkbox">
                     <input
+                        aria-describedby=${description ? descriptionId : nothing}
                         aria-errormessage=${aria.errorMessage}
                         aria-invalid=${aria.invalid}
-                        aria-label=${description ? `${label} - ${description}` : label}
+                        aria-label=${label}
                         name=${this.name || nothing}
                         type="checkbox"
                         .checked=${live(checked)}
@@ -181,7 +186,7 @@ export class PtrnCheckboxGroup extends FieldControl {
             </span>
             <span data-item-label>
                 <span data-text>${label}</span>
-                ${description ? html`<span data-sub-text>${description}</span>` : nothing}
+                ${description ? html`<span data-sub-text id=${descriptionId}>${description}</span>` : nothing}
             </span>
         </label>`;
     }
@@ -208,13 +213,15 @@ export class PtrnCheckboxGroup extends FieldControl {
                           description: this.selectAllDescription,
                           value: 'all',
                           option: false,
+                          descriptionId: `${OPTION_DESCRIPTION_ID}-all`,
                           onChange: (checked) => this._toggleAll(checked),
                       })
                     : nothing
             }
-            ${options.map((option) =>
+            ${options.map((option, index) =>
                 this._renderCheckbox({
                     ...option,
+                    descriptionId: `${OPTION_DESCRIPTION_ID}-${index}`,
                     disabled: this._isDisabled || option.disabled,
                     option: true,
                     onChange: (checked) => this._toggle(option, checked),

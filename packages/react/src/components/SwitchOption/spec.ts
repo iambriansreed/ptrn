@@ -19,7 +19,11 @@ export const spec: ComponentSpec = {
         targetSize: 44,
     },
     behaviors: [
-        { id: 'renders', description: 'The label and description are visible and name the switch.' },
+        {
+            id: 'renders',
+            description:
+                'The label and description are visible; the label alone names the switch and the description describes it.',
+        },
         { id: 'toggle', description: 'Clicking the row or pressing Space calls onChange with the next state.' },
         { id: 'disabled', description: 'Disabled, the switch is disabled and the row is marked.' },
         { id: 'axe-clean', description: 'A checked option passes axe-core.' },

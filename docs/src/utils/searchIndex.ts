@@ -3,7 +3,7 @@ import { routes } from 'src/routes';
 import { IconName, ICONS } from 'src/utils/icons';
 import { kebabCase } from 'src/utils/kebabCase';
 import { componentPath } from 'src/utils/links';
-import { headingId, markdownText } from 'src/utils/markdownText';
+import { headingId, markdownText, plainText } from 'src/utils/markdownText';
 import { isReleased, phaseLabel } from 'src/utils/phases';
 import { loadTokens, tokenTier, tokenUrl } from 'src/utils/tokens';
 
@@ -62,24 +62,6 @@ function markdownSections(markdown: string): MarkdownSection[] {
         }
     }
     return sections;
-}
-
-/** Markdown body text as one line of plain text: no list markers, quote marks, table pipes or inline markup. */
-function plainText(markdown: string): string {
-    return markdown
-        .split('\n')
-        .map((line) =>
-            markdownText(
-                line
-                    .replace(/^\s*>\s?/, '')
-                    .replace(/^\s*([-*+]|\d+\.)\s+/, '')
-                    .replace(/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/, '')
-                    .replace(/\s*\|\s*/g, ' '),
-            ),
-        )
-        .join(' ')
-        .replace(/\s+/g, ' ')
-        .trim();
 }
 
 function pageEntries(): SearchEntry[] {

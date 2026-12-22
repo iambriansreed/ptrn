@@ -36,7 +36,8 @@ export const spec: ComponentSpec = {
         { id: 'click', description: 'Clicking calls onClick.' },
         {
             id: 'placement',
-            description: 'placement and container are attributes; a page container pins the Fab with fixed position.',
+            description:
+                'placement and container are attributes; a page container pins the Fab with fixed position, above a fixed BottomNavigation when it sits at the bottom.',
         },
         { id: 'as-element', description: 'as renders another element, such as a link.' },
         { id: 'variants', description: 'size and variant are attributes; medium and primary are the defaults.' },

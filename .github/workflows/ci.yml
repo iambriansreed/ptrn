@@ -81,6 +81,8 @@ jobs:
             - run: npm test --workspace @ptrn/styles
             # Runs the compiled Figma plugin against a fake file and builds its token files with @ptrn/styles.
             - run: npm test --workspace ptrn-figma-plugin
+            # Which of a CI run's screenshots the "Update visual baselines" workflow accepts.
+            - run: node --test scripts/ci-baselines.test.mjs
 
     consumer:
         name: Consumer smoke test (React ${{ matrix.react }})
@@ -216,9 +218,10 @@ jobs:
             # apt mirrors and the browser download can stall; fail fast instead of holding a runner for hours.
             - run: npx playwright install --with-deps chromium
               timeout-minutes: 10
-            # Every component's main example, and the Web Component tab where one exists, against the baselines in
-            # docs/tests/visual/__screenshots__. Only these four themes have baselines (see components.spec.ts). A change is reviewed and the baselines updated with the
-            # "Update visual baselines" workflow, never by loosening the comparison.
+            # Every component's main example, the overlays open and a few layout variants, in React and as Web
+            # Components, against the baselines in docs/tests/visual/__screenshots__. Only these four themes have
+            # baselines (see shots.ts). A change is reviewed and the baselines updated with the "Update visual
+            # baselines" workflow, never by loosening the comparison.
             - run: npm run test:visual --workspace ptrn-docs
               env:
                   PTRN_THEME: ${{ matrix.theme }}
@@ -228,14 +231,74 @@ jobs:
                   name: visual-${{ matrix.theme }}
                   path: docs/playwright-report
                   retention-days: 7
-            # The screenshots this run took, named like the baselines (*-actual.png): after an intended change, these
-            # are the new baselines, rendered on the platform the comparison runs on.
+            # The screenshots that didn't match, named like the baselines (*-actual.png). After an intended change these
+            # are the new baselines, and the "Update visual baselines" workflow takes them from here
+            # (scripts/ci-baselines.mjs). *-previous.png marks a shot that never held still, which it refuses.
             - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: visual-actual-${{ matrix.theme }}
-                  path: docs/test-results/**/*-actual.png
+                  path: |
+                      docs/test-results/**/*-actual.png
+                      docs/test-results/**/*-previous.png
                   retention-days: 7
+
+    # When a visual job fails on a pull request, comments with how to review the change and update the baselines.
+    # One comment per pull request, edited in place: by later failures, by the "Update visual baselines" workflow while
+    # it works, and here once the visual jobs pass. Skipped for forks, whose token can't comment.
+    visual-help:
+        name: Visual regression comment
+        needs: visual
+        if: ${{ !cancelled() && (needs.visual.result == 'failure' || needs.visual.result == 'success') && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            REPO: ${{ github.repository }}
+            PR: ${{ github.event.pull_request.number }}
+            HEAD_BRANCH: ${{ github.head_ref }}
+            RESULT: ${{ needs.visual.result }}
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        steps:
+            - name: Comment on the pull request
+              run: |
+                  marker='<!-- visual-failure-help -->'
+                  workflow_url="https://github.com/$REPO/actions/workflows/update-visual-baselines.yml"
+                  existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+                    --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-failure-help -->")))][0].id // empty')
+                  if [ "$RESULT" = success ]; then
+                    [ -n "$existing" ] || exit 0
+                    {
+                      echo "$marker"
+                      echo "### ✅ Visual regression passes"
+                      echo
+                      echo "Every component screenshot matches its baseline ([CI run]($RUN_URL))."
+                    } > body.md
+                    gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md > /dev/null
+                    exit 0
+                  fi
+                  {
+                    echo "$marker"
+                    echo "### Visual regression failed"
+                    echo
+                    echo "Some component screenshots no longer match their baselines ([CI run]($RUN_URL)). Each failed job"
+                    echo 'uploads a `visual-<theme>` report with the diffs and a `visual-actual-<theme>` artifact with the new shots.'
+                    echo
+                    echo "**If the change is intended:**"
+                    echo
+                    echo "1. Open [Update visual baselines]($workflow_url), choose **Run workflow**, pick this branch (\`$HEAD_BRANCH\`) and leave the box unticked."
+                    echo "2. In about a minute it opens a pull request into this branch with this run's shots next to the old ones. Review them and merge it."
+                    echo "3. CI runs again here and the visual jobs pass."
+                    echo
+                    echo "**If it isn't:** open the report, find the component whose shot changed, and fix the cause. Don't loosen the comparison."
+                  } > body.md
+                  if [ -n "$existing" ]; then
+                    gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@body.md > /dev/null
+                  else
+                    gh api "repos/$REPO/issues/$PR/comments" -F body=@body.md > /dev/null
+                  fi
 
     pack:
         name: Package contents

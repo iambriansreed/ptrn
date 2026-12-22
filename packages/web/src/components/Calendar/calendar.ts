@@ -8,6 +8,7 @@ import { define } from '../../utils/define';
 import { emit } from '../../utils/emit';
 import { uniqueId } from '../../utils/id';
 import { hideTooltip, showTooltip, tooltip } from '../../utils/private-tooltip';
+import { keyName } from '../../utils/keys';
 import styles from './calendar.scss';
 import {
     addDays,
@@ -77,6 +78,7 @@ const sameDate = (a: Date | undefined, b: Date | undefined) => (a && b ? isSameD
 export class PtrnCalendar extends LitElement {
     static properties = {
         value: { type: String, reflect: true },
+        label: { type: String },
         focusTrap: { type: Boolean, attribute: 'focus-trap' },
         min: { type: String },
         max: { type: String },
@@ -89,6 +91,8 @@ export class PtrnCalendar extends LitElement {
 
     /** The selected date as `yyyy-mm-dd`. The calendar opens on its month and moves there when it changes. */
     declare value: string;
+    /** What the calendar is for, read before the month: "Pick-up date, December 2026". */
+    declare label: string;
     /** Focuses the active day when the calendar loads and keeps Tab inside it, for use in a popup. */
     declare focusTrap: boolean;
     /** The earliest day that can be chosen, `yyyy-mm-dd`. Earlier days show as unavailable and do nothing. */
@@ -108,6 +112,7 @@ export class PtrnCalendar extends LitElement {
     constructor() {
         super();
         this.value = '';
+        this.label = '';
         this.focusTrap = false;
         this.min = '';
         this.max = '';
@@ -184,7 +189,7 @@ export class PtrnCalendar extends LitElement {
 
     private _onGridKeyDown = {
         handleEvent: (event: KeyboardEvent) => {
-            if (this.focusTrap && event.code === 'Tab' && !event.shiftKey) {
+            if (this.focusTrap && keyName(event) === 'Tab' && !event.shiftKey) {
                 event.preventDefault();
                 event.stopPropagation();
                 this.renderRoot.querySelector<HTMLElement>('[data-header] button')?.focus();
@@ -194,7 +199,7 @@ export class PtrnCalendar extends LitElement {
             const active = this._active;
             const week = monthWeeks(active).find((days) => days.some((day) => isSameDay(day, active)));
             let next: Date | undefined;
-            switch (event.code) {
+            switch (keyName(event)) {
                 case 'ArrowDown':
                     next = addDays(active, 7);
                     break;
@@ -250,7 +255,7 @@ export class PtrnCalendar extends LitElement {
         const hide = () => hideTooltip(this._tip(tipId));
         const onKeyDown = (event: KeyboardEvent) => {
             // In a trap, Shift+Tab from the first button returns to the active day.
-            if (key === 'previousYear' && this.focusTrap && event.code === 'Tab' && event.shiftKey) {
+            if (key === 'previousYear' && this.focusTrap && keyName(event) === 'Tab' && event.shiftKey) {
                 event.preventDefault();
                 event.stopPropagation();
                 this._focusActive = true;
@@ -312,7 +317,8 @@ export class PtrnCalendar extends LitElement {
                     <span data-title id=${titleId}>${formatMonthYear(this._active)}</span>
                     ${this._navButton('nextMonth')} ${this._navButton('nextYear')}
                 </div>
-                <table aria-labelledby=${titleId} role="grid">
+                ${this.label ? html`<span data-sr-only id=${`${baseId}-label`}>${this.label}</span>` : nothing}
+                <table aria-labelledby=${this.label ? `${baseId}-label ${titleId}` : titleId} role="grid">
                     <thead>
                         <tr>
                             ${WEEKDAYS.map(([short, long]) => html`<th abbr=${long} scope="col">${short}</th>`)}

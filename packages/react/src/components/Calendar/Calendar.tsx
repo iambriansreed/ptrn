@@ -46,6 +46,11 @@ export type CalendarProps = {
     /** The id of the calendar component. */
     id?: string;
     /**
+     * What the calendar is for, read before the month: "Pick-up date, December 2026". Without it the grid is named by
+     * the month alone, which is enough only when the purpose is plain from the page.
+     */
+    label?: string;
+    /**
      * The earliest day that can be chosen. Earlier days stay in the grid but are marked unavailable and do nothing.
      *
      * @type Date
@@ -71,6 +76,15 @@ const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay
 /**
  * Allows customers to select the date, month, and year.
  *
+ * @example
+ *     import { Calendar } from '@ptrn/react/Calendar';
+ *
+ *     () => {
+ *         const [date, setDate] = useState<Date>();
+ *
+ *         return <Calendar label="Pick-up date" onChange={setDate} value={date} />;
+ *     };
+ *
  * @name Calendar
  * @phase Stable
  * @ptrnOnly
@@ -78,6 +92,7 @@ const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay
  */
 export function Calendar({
     id,
+    label: gridLabel,
     value: valueProp,
     onChange,
     focusTrap = false,
@@ -197,7 +212,12 @@ export function Calendar({
                 />
             </div>
             {/* The month title names the grid, so assistive technology reads the month before the days. */}
-            <table aria-labelledby={titleId} role="grid">
+            {gridLabel && (
+                <span data-sr-only id={`${baseId}-label`}>
+                    {gridLabel}
+                </span>
+            )}
+            <table aria-labelledby={gridLabel ? `${baseId}-label ${titleId}` : titleId} role="grid">
                 <thead>
                     <tr>
                         <th abbr="Sunday" scope="col">

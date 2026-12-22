@@ -13,11 +13,11 @@ const OUTLINE_WIDTHS: Record<BadgeDotSize, number> = {
 
 export type BadgeDotProps = {
     /**
-     * The color variant of the badge-dot.
+     * The color variant of the badge-dot. success and error are the status colors, for "online" or "unread".
      *
      * @default primary
      */
-    color?: 'primary' | 'secondary';
+    color?: 'error' | 'primary' | 'secondary' | 'success';
     /**
      * The element the badge-dot is attached to.
      *

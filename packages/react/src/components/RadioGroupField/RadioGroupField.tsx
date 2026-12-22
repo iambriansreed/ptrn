@@ -9,6 +9,27 @@ export type RadioGroupFieldProps = ComposedFieldProps<RadioGroupProps>;
  *
  * This component takes properties from the FormField and RadioGroup components.
  *
+ * @example
+ *     import { RadioGroupField } from '@ptrn/react/RadioGroupField';
+ *
+ *     () => {
+ *         const [contact, setContact] = useState<string>();
+ *
+ *         return (
+ *             <RadioGroupField
+ *                 label="How should we contact you?"
+ *                 name="contact"
+ *                 onChange={setContact}
+ *                 options={[
+ *                     { label: 'Email', value: 'email' },
+ *                     { label: 'Text message', value: 'text', description: 'Message and data rates may apply.' },
+ *                     { label: 'Phone call', value: 'phone' },
+ *                 ]}
+ *                 value={contact}
+ *             />
+ *         );
+ *     };
+ *
  * @name RadioGroupField
  * @phase Stable
  *

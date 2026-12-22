@@ -18,6 +18,15 @@ const catalog: Catalog = {
             dependencies: [],
             props: [{ name: 'href', required: true, description: 'Where to.', type: 'string' }],
         },
+        {
+            name: 'Prose',
+            slug: 'prose',
+            phase: 'Stable',
+            description: 'Styles plain HTML content.',
+            import: '@ptrn/react/Prose',
+            dependencies: [],
+            props: [],
+        },
     ],
 };
 
@@ -290,6 +299,14 @@ describe('validateCode: raw HTML', () => {
     test('flags a raw anchor and points at Link', () => {
         const [issue] = validateCode(catalog, `const a = <a href="/x">x</a>;`).issues;
         assert.match(issue.fix ?? '', /Link/);
+    });
+
+    test('does not flag raw elements inside Prose, which styles plain HTML', () => {
+        const code = `import { Prose } from '@ptrn/react/Prose';\nconst a = <Prose><table><tbody><tr><td><a href="/fees">Fees</a></td></tr></tbody></table></Prose>;\nconst b = <a href="/x">x</a>;`;
+        assert.deepEqual(
+            validateCode(catalog, code).issues.map((i) => `${i.rule} ${i.line}`),
+            ['raw-html 3'],
+        );
     });
 
     test('does not flag an element with no ptrn equivalent in the catalog', () => {

@@ -38,7 +38,17 @@ export const spec: ComponentSpec = {
         { id: 'arrow-keys', description: 'ArrowRight and ArrowLeft move the active tab, skipping disabled tabs.' },
         { id: 'enter-space-select', description: 'Enter or Space selects the active tab.' },
         { id: 'needs-two', description: 'With fewer than two options nothing renders.' },
-        { id: 'badge', description: 'A badge count renders on its tab.' },
+        {
+            id: 'badge',
+            description:
+                'A badge count renders on its tab and is read after a pause, with badgeLabel after it ("First, 4 unread").',
+        },
+        {
+            id: 'panels',
+            description:
+                'A tab with panelId points at its panel with aria-controls, and an id given on the option is the tab id the panel can be labelled by.',
+        },
+        { id: 'keeps-icon', description: 'A selected tab with no iconSelected keeps its icon.' },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },
     ],
 };

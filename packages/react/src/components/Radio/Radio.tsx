@@ -23,6 +23,23 @@ export type RadioProps = Omit<FieldControlProps<string, ChangeEvent<HTMLInputEle
  * A round control that allows users to choose one option from a set. This is the base element: if you use it directly,
  * wrap it in a label. It is more often used inside the RadioOption or RadioGroup component.
  *
+ * @example
+ *     import { Radio } from '@ptrn/react/Radio';
+ *
+ *     () => {
+ *         const [checked, setChecked] = useState(false);
+ *
+ *         return (
+ *             <Radio
+ *                 aria-label="Standard shipping"
+ *                 checked={checked}
+ *                 name="shipping"
+ *                 onChange={setChecked}
+ *                 value="standard"
+ *             />
+ *         );
+ *     };
+ *
  * @element
  *
  * @uswds Radio buttons

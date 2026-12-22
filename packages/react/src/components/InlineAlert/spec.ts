@@ -18,7 +18,8 @@ export const spec: ComponentSpec = {
         { id: 'renders-label', description: 'The label renders inside an alert.' },
         {
             id: 'variant',
-            description: 'variant is reflected as an attribute and picks the icon; informational is the default.',
+            description:
+                'variant is reflected as an attribute and picks the icon; informational is the default, and info means the same.',
         },
         {
             id: 'identifiable',

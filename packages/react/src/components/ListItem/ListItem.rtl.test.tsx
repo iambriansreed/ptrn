@@ -56,6 +56,14 @@ describeBehaviors(spec, {
         await user.keyboard(' ');
         expect(onClick).toHaveBeenCalledTimes(3);
     },
+    'tab-index': () => {
+        const { rerender } = render(<ListItem label="Open" onClick={() => {}} tabIndex={-1} />);
+        expect(screen.getByRole('button', { name: 'Open' })).toHaveAttribute('tabindex', '-1');
+
+        // 0 is kept as given, not read as "no tabIndex".
+        rerender(<ListItem label="Static" tabIndex={0} />);
+        expect(screen.getByText('Static').closest('[data-ptrn="list-item"]')).toHaveAttribute('tabindex', '0');
+    },
     link: () => {
         render(<ListItem href="/files/project-report" label="Project report" />);
 

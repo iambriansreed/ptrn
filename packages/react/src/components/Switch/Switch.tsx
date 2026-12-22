@@ -3,6 +3,8 @@ import { ChangeEvent } from 'react';
 import { CommonProps } from '-/types/common';
 
 export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'> & {
+    /** The ids of the elements that describe the switch. */
+    'aria-describedby'?: string;
     /**
      * Marks the control as checked.
      *

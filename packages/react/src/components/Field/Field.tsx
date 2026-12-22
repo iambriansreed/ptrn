@@ -1,7 +1,6 @@
 import './field.scss';
-import { ReactNode } from 'react';
-
-import { FieldControlIdContext } from './context';
+import { ReactNode, useMemo } from 'react';
+import { FieldAriaContext, FieldControlIdContext } from './context';
 import { labelledById, errorMessageId, describedById } from './utils';
 import { InlineAlert } from '-/components/InlineAlert';
 import { CommonProps } from '-/types/common';
@@ -98,8 +97,17 @@ export function Field({
     controlId: id,
     ...props
 }: FieldProps) {
+    // The error shows in place of the helper text, so an error leaves no description to point at.
+    const aria = useMemo(
+        () => ({
+            describedBy: helperText && !errorMessage ? describedById(id) : undefined,
+            errorMessage: errorMessage ? errorMessageId(id) : undefined,
+        }),
+        [errorMessage, helperText, id],
+    );
+
     return (
-        <div {...props} data-ptrn-utility="field" role="group">
+        <div {...props} data-ptrn-utility="field">
             <label data-field-label htmlFor={id} id={labelledById(id)}>
                 <span>{label}</span>
                 {required && <span data-required>{' (Required)'}</span>}
@@ -109,7 +117,9 @@ export function Field({
                     </span>
                 )}
             </label>
-            <FieldControlIdContext.Provider value={id}>{children}</FieldControlIdContext.Provider>
+            <FieldControlIdContext.Provider value={id}>
+                <FieldAriaContext.Provider value={aria}>{children}</FieldAriaContext.Provider>
+            </FieldControlIdContext.Provider>
             {errorMessage ? (
                 <InlineAlert id={errorMessageId(id)} label={errorMessage} owner="field-error" variant="error" />
             ) : (
