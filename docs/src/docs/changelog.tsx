@@ -31,16 +31,41 @@ ${
 /** A changelog's headings one level down, so each package's title sits under the page's. */
 const demoteHeadings = (markdown: string) => markdown.replace(/^(#{1,5}) /gm, '#$1 ');
 
+/**
+ * A changelog's title, then each release as a document of its own: every release repeats the same headings ("Patch
+ * Changes"), so their ids need the version as well as the package to be unique.
+ */
+const splitReleases = (changelog: string) => {
+    const [title, ...releases] = changelog.split(/^(?=## )/m);
+    return { title, releases: releases.map((md) => ({ md, version: md.match(/^## (.*)/)![1].trim() })) };
+};
+
 /** The package versions the site documents, and each package's changelog once a release has written one. */
 export function Changelog() {
     return (
         <Page>
             <Markdown md={intro} />
-            {PACKAGES.filter((pkg) => pkg.changelog).map((pkg) => (
-                <section id={pkg.folder} key={pkg.folder} style={{ marginTop: 'var(--usa-spacing-5)' }}>
-                    <Markdown idPrefix={pkg.folder} md={demoteHeadings(pkg.changelog!)} />
-                </section>
-            ))}
+            {PACKAGES.filter((pkg) => pkg.changelog).map((pkg) => {
+                const { title, releases } = splitReleases(pkg.changelog!);
+                return (
+                    <section id={pkg.folder} key={pkg.folder} style={{ marginTop: 'var(--usa-spacing-5)' }}>
+                        <Markdown idPrefix={pkg.folder} md={demoteHeadings(title)} />
+                        {releases.map(({ md, version }, index) => (
+                            // The space prose puts between headings and above a later one, which it leaves out where a
+                            // document starts.
+                            <div key={version} style={{ marginTop: `var(--usa-spacing-${index ? 5 : 2})` }}>
+                                <Markdown
+                                    // A version's own heading is `react-0-1-1`, and the ones under it start with that.
+                                    idPrefix={(heading) =>
+                                        heading === version ? pkg.folder : `${pkg.folder} ${version}`
+                                    }
+                                    md={demoteHeadings(md)}
+                                />
+                            </div>
+                        ))}
+                    </section>
+                );
+            })}
         </Page>
     );
 }

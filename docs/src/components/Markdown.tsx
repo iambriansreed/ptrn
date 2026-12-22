@@ -10,16 +10,18 @@ import { headingId } from 'src/utils/markdownText';
  * `data-prose` element, which is what the prose styles select.
  *
  * Headings get ids from `headingId`, the same ids the search links to. `idPrefix` keeps them unique when one page
- * renders several documents with the same headings, such as two changelogs that both have a `0.1.0`.
+ * renders several documents with the same headings, such as two changelogs that both have a `0.1.0`. A function picks
+ * the prefix for each heading's text.
  */
-export function Markdown({ md, idPrefix }: { md: string; idPrefix?: string }) {
+export function Markdown({ md, idPrefix }: { md: string; idPrefix?: string | ((heading: string) => string) }) {
     return (
         <div data-prose>
             <MarkdownBase
                 options={{
                     wrapper: Fragment,
                     forceWrapper: true,
-                    slugify: (heading) => headingId(heading, idPrefix),
+                    slugify: (heading) =>
+                        headingId(heading, typeof idPrefix === 'function' ? idPrefix(heading) : idPrefix),
                     overrides: { a: ProseLink },
                     renderRule(next, node, _, state) {
                         if (node.type === RuleType.codeBlock) {
