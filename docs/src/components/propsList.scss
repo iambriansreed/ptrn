@@ -1,7 +1,7 @@
 // The props reference (PropsList) and the demo's controls (DemoControls).
 
 // Reference entries, set the way a dictionary sets them: the name hangs in a left column, the description runs beside it
-// at reading size, and one quieter line under it carries the facts. Type and space tell the parts apart, so there are no
+// at reading size, and its type and default sit under it, one to a line. Type and space tell the parts apart, so there are no
 // cells, tints or tags, and nothing in an entry has a width that could push it sideways.
 [data-props-list] {
     // Measured by its own width, not the window's: the docs column is 624px beside the page's contents list on a
@@ -55,44 +55,34 @@
         }
     }
 
-    [data-facts] {
-        display: flex;
-        flex-wrap: wrap;
+    // A quiet label and its value, one fact to a line. The values line up in a column of their own and are set in full
+    // ink, so a type or a default can be picked out by running an eye down the page.
+    [data-fact] {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
         align-items: baseline;
-        gap: 0 var(--usa-spacing-3);
-        font: 400 var(--usa-font-size-sans-2) / 24px var(--usa-font-family-body);
-        color: var(--docs-muted);
+        font: 400 var(--usa-font-size-sans-2) / 26px var(--usa-font-family-body);
 
-        > * {
-            min-width: 0;
+        > span {
+            color: var(--docs-muted);
         }
 
         code {
-            font-size: var(--usa-font-size-mono-2);
-        }
-
-        // The default is what a reader scans for, so it alone is in the full text color.
-        span > code {
-            color: var(--theme-body-text-color);
+            font-size: var(--usa-font-size-mono-4);
+            font-weight: 500;
         }
     }
 
-    // The same words on most entries, so they stay in the quiet color until pointed at.
+    // The same words end most descriptions, so they keep the quiet color until pointed at.
     [data-more-info] {
-        gap: var(--usa-spacing-05);
-        font: inherit;
+        white-space: nowrap;
 
         &:not(:hover) {
-            color: inherit;
-        }
-
-        svg {
-            width: 14px;
-            height: 14px;
+            color: var(--docs-muted);
         }
     }
 
-    [data-description] + [data-facts] {
+    [data-description] + [data-fact] {
         margin-top: var(--usa-spacing-1);
     }
 
