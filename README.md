@@ -1,6 +1,6 @@
 ![ptrn](docs/assets/ptrn-banner.svg)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/iambriansreed/ptrn/main.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![License: MIT](https://img.shields.io/npm/l/@ptrn/react?style=for-the-badge)](LICENSE) [![Types: TypeScript](https://img.shields.io/npm/types/@ptrn/react?style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react)
+[![CI](https://img.shields.io/github/actions/workflow/status/iambriansreed/ptrn/main.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![@ptrn/react](https://img.shields.io/npm/v/@ptrn/react?label=%40ptrn%2Freact&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react) [![@ptrn/web](https://img.shields.io/npm/v/@ptrn/web?label=%40ptrn%2Fweb&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/web) [![License: MIT](https://img.shields.io/npm/l/@ptrn/react?style=for-the-badge)](LICENSE)
 
 **ptrn is a design system built on the U.S. Web Design System, made so the AI coding tools your team already uses build with it correctly.** It ships React components, framework-free Web Components, icons, design tokens with seven themes in light and dark, and an MCP server that hands your assistant the real component API and checks the code it writes.
 
@@ -28,8 +28,6 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 No language model runs inside the server. Your assistant writes the code; ptrn gives it the source of truth and checks the result. See the [`@ptrn/mcp` README](packages/mcp) for every tool.
 
 ## Install
-
-[![@ptrn/react](https://img.shields.io/npm/v/@ptrn/react?label=%40ptrn%2Freact&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react) [![@ptrn/web](https://img.shields.io/npm/v/@ptrn/web?label=%40ptrn%2Fweb&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/web)
 
 ```bash
 npm install @ptrn/react @ptrn/icons @ptrn/styles   # React 18.3 or 19
