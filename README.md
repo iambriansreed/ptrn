@@ -1,16 +1,14 @@
 ![ptrn](docs/assets/ptrn-banner.svg)
 
-[![@ptrn/react](https://img.shields.io/npm/v/@ptrn/react?label=%40ptrn%2Freact&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react) [![@ptrn/web](https://img.shields.io/npm/v/@ptrn/web?label=%40ptrn%2Fweb&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/web) [![@ptrn/mcp](https://img.shields.io/npm/v/@ptrn/mcp?label=%40ptrn%2Fmcp&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/mcp) [![License: MIT](https://img.shields.io/npm/l/@ptrn/react?style=for-the-badge)](LICENSE) [![Types: TypeScript](https://img.shields.io/npm/types/@ptrn/react?style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/iambriansreed/ptrn/main.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![unit tests](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Unit%20tests&label=unit%20tests&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![lint and types](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Lint%20and%20typecheck&label=lint%20and%20types&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![a11y](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Accessibility%20matrix%20%28default%29&label=a11y&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![web components](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Web%20Components%20%28Playwright%29&label=web%20components&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![docs site](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Docs%20site%20%28Playwright%29&label=docs%20site&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain)
-
-[![Docs](https://img.shields.io/website?url=https%3A%2F%2Fptrn.iambrian.com&label=docs&style=for-the-badge)](https://ptrn.iambrian.com) [![Hosted MCP](https://img.shields.io/website?url=https%3A%2F%2Fmcp.ptrn.iambrian.com%2Fhealth&label=hosted%20MCP&style=for-the-badge)](https://ptrn.iambrian.com/ai-readiness)
+[![CI](https://img.shields.io/github/actions/workflow/status/iambriansreed/ptrn/main.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![License: MIT](https://img.shields.io/npm/l/@ptrn/react?style=for-the-badge)](LICENSE) [![Types: TypeScript](https://img.shields.io/npm/types/@ptrn/react?style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react)
 
 **ptrn is a design system built on the U.S. Web Design System, made so the AI coding tools your team already uses build with it correctly.** It ships React components, framework-free Web Components, icons, design tokens with seven themes in light and dark, and an MCP server that hands your assistant the real component API and checks the code it writes.
 
 [Docs](https://ptrn.iambrian.com) · [Components](https://ptrn.iambrian.com/components) · [AI and the MCP server](https://ptrn.iambrian.com/ai-readiness) · [Contributing](CONTRIBUTING.md)
 
 ## Use it with your AI tools
+
+[![@ptrn/mcp](https://img.shields.io/npm/v/@ptrn/mcp?label=%40ptrn%2Fmcp&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/mcp) [![Hosted MCP](https://img.shields.io/website?url=https%3A%2F%2Fmcp.ptrn.iambrian.com%2Fhealth&label=hosted%20MCP&style=for-the-badge)](https://ptrn.iambrian.com/ai-readiness)
 
 Connect the MCP server to Claude Code, Cursor, or any client that speaks the Model Context Protocol:
 
@@ -30,6 +28,8 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 No language model runs inside the server. Your assistant writes the code; ptrn gives it the source of truth and checks the result. See the [`@ptrn/mcp` README](packages/mcp) for every tool.
 
 ## Install
+
+[![@ptrn/react](https://img.shields.io/npm/v/@ptrn/react?label=%40ptrn%2Freact&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/react) [![@ptrn/web](https://img.shields.io/npm/v/@ptrn/web?label=%40ptrn%2Fweb&style=for-the-badge)](https://www.npmjs.com/package/@ptrn/web)
 
 ```bash
 npm install @ptrn/react @ptrn/icons @ptrn/styles   # React 18.3 or 19
@@ -92,7 +92,9 @@ npm run test       # test every workspace that defines a test script
 
 ## Contributing
 
-Contributions are welcome, from a typo fix to a new component. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then pick up a [good first issue](https://github.com/iambriansreed/ptrn/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or open one to talk through an idea. Every pull request runs the same checks as the badges above: unit tests, lint and types, accessibility across every theme, visual regression, and the docs and Web Components suites.
+[![unit tests](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Unit%20tests&label=unit%20tests&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![lint and types](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Lint%20and%20typecheck&label=lint%20and%20types&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![a11y](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Accessibility%20matrix%20%28default%29&label=a11y&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain)
+
+Contributions are welcome, from a typo fix to a new component. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then pick up a [good first issue](https://github.com/iambriansreed/ptrn/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or open one to talk through an idea. Every pull request runs unit tests, lint and type checks, accessibility checks across every theme, visual regression, and the docs and Web Components suites.
 
 ptrn is built and maintained by [Brian Reed](https://ptrn.iambrian.com/about).
 
