@@ -1,0 +1,106 @@
+{
+    "3.14.0/added-a-left-aligned-expand-collapse-icon-option": {
+        "classification": "outstanding",
+        "reason": "Accordion puts its icon on the right and has no option to move it. USWDS now defaults to the left."
+    },
+    "3.14.0/breadcrumbs-now-wrap-by-default": {
+        "classification": "covered",
+        "reason": "Breadcrumb already wraps onto new rows, in React and as a Web Component."
+    },
+    "3.14.0/added-a-visible-hint-to-the-range-slider": {
+        "classification": "outstanding",
+        "reason": "Slider shows no hint on how to use it."
+    },
+    "3.14.0/improved-range-slider-border-visibility": {
+        "classification": "outstanding",
+        "reason": "Slider has a focus ring, but its track is base-lighter with no border and its knob border is 1px base-lighter."
+    },
+    "3.14.0/added-aria-current-date-to-today-s-date-button": {
+        "classification": "outstanding",
+        "reason": "Calendar, which DatePicker opens, does not mark today with aria-current."
+    },
+    "3.14.0/error-border-now-uses-the-error-dark-token": {
+        "classification": "covered",
+        "reason": "FileUpload shows errors through InlineAlert, which uses error-dark. It has no secondary-dark error border."
+    },
+    "3.14.0/closing-a-modal-now-always-restores-screen-reader-access-to-the-page": {
+        "classification": "covered",
+        "reason": "Dialog and Modal never set aria-hidden on the page, so there is nothing to restore when one closes."
+    },
+    "3.14.0/fixed-modal-content-being-read-twice-by-screen-readers": {
+        "classification": "outstanding",
+        "reason": "Focus moves to the first control that is not Close or a destructive action. With no such control it lands on the dialog itself, where USWDS now focuses a button."
+    },
+    "3.14.0/added-per-field-hints-to-the-memorable-date-component": {
+        "classification": "outstanding",
+        "reason": "DateMemorable gives month, day and year the same aria-describedby, so a hint is repeated on each field."
+    },
+    "3.14.0/removed-the-drag-instruction-on-mobile-and-coarse-pointer-devices": {
+        "classification": "outstanding",
+        "reason": "With dragAndDrop on, FileUpload says \"Drag and drop\" on every device."
+    },
+    "3.14.0/deferred-aria-live-to-prevent-ios-voiceover-from-announcing-character-count-on-p": {
+        "classification": "covered",
+        "reason": "The CharacterCount live region starts empty and fills only after typing, so nothing is announced on load."
+    },
+    "3.14.0/fixed-the-label-selector-so-it-correctly-finds-the-associated-label": {
+        "classification": "covered",
+        "reason": "CharacterCount is given its control's id and never looks up a label."
+    },
+    "3.14.0/restricted-data-tag-to-heading-elements": {
+        "classification": "covered",
+        "reason": "Footer takes a headingLevel from 2 to 6 and never builds a tag name from markup."
+    },
+    "3.14.0/fixed-toggle-so-it-resolves-aria-controls-from-the-component-s-root-node": {
+        "classification": "covered",
+        "reason": "BannerOfficial opens from its own state and does not look its panel up by id, so it works in a shadow root."
+    },
+    "3.14.0/fixed-the-language-selector-escape-key-handler": {
+        "classification": "covered",
+        "reason": "Escape closes MenuLanguage and returns focus to its button. Its tests cover this."
+    },
+    "3.14.0/guarded-the-keymap-against-non-keyboard-events-from-datalist-selections": {
+        "classification": "covered",
+        "reason": "React names a missing key Unidentified, and the Web Component input takes no datalist, so neither can fail this way."
+    },
+    "3.14.0/restored-the-row-header-border-in-borderless-tables": {
+        "classification": "covered",
+        "reason": "Table has no borderless style, and every cell draws its own border."
+    },
+    "3.14.0/fixed-usa-sr-only-table-caption-causing-heading-row-border-collapse": {
+        "classification": "covered",
+        "reason": "Table lays out as a grid with borders on each cell, so its caption cannot affect the header row."
+    },
+    "3.14.0/added-missing-combobox-style-dependency-to-the-time-picker-package": {
+        "classification": "covered",
+        "reason": "TimePicker carries its own styles and does not depend on ComboBox's."
+    },
+    "3.14.0/set-box-sizing-border-box-on-the-block-input-styles-mixin-to-prevent-overflow": {
+        "classification": "covered",
+        "reason": "ptrn's reset sets border-box on every element, and each Web Component includes it."
+    },
+    "3.14.0/standardized-the-component-s-enhancement-guard-to-use-data-enhanced": {
+        "classification": "covered",
+        "reason": "NavigationInPage is rendered by its framework, not added to existing markup, so it needs no guard."
+    },
+    "3.14.0/fixed-ink-assignment-referencing-the-wrong-variable": {
+        "classification": "covered",
+        "reason": "ptrn's ink has its own token, --theme-color-ink, which a theme can set on its own. Its default is gray-90, as in USWDS."
+    },
+    "3.14.0/prose-styles-changed-without-a-release-note": {
+        "classification": "covered",
+        "reason": "Only the two table fixes above, repeated for prose tables. Prose has no borderless or hidden-caption table style."
+    },
+    "3.14.0/search-script-changed-without-a-release-note": {
+        "classification": "covered",
+        "reason": "A dependency was replaced by the same code written inline. Behavior is unchanged."
+    },
+    "3.14.0/usa-skipnav-script-changed-without-a-release-note": {
+        "classification": "covered",
+        "reason": "A dependency was replaced by a browser option. Behavior is unchanged."
+    },
+    "3.14.0/tooltip-script-changed-without-a-release-note": {
+        "classification": "covered",
+        "reason": "A dependency was replaced and two counters rewritten. Behavior is unchanged."
+    }
+}

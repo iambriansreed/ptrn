@@ -116,8 +116,8 @@ export type ComponentMeta = BaseMeta & {
     phase: ComponentPhase;
     generated?: boolean;
     /**
-     * Whether the component has no counterpart in the U.S. Web Design System (USWDS 3.14.0), from its `@ptrnOnly` JSDoc
-     * tag. A generated field wrapper (`<Control>Field`) takes its control's value.
+     * Whether the component has no counterpart in the U.S. Web Design System (USWDS), from its `@ptrnOnly` JSDoc tag. A
+     * generated field wrapper (`<Control>Field`) takes its control's value.
      */
     ptrnOnly?: boolean;
     /**

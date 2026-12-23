@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![unit tests](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Unit%20tests&label=unit%20tests)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![lint and types](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Lint%20and%20typecheck&label=lint%20and%20types)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![a11y](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Accessibility%20matrix%20%28default%29&label=a11y)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![web components](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Web%20Components%20%28Playwright%29&label=web%20components)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![docs site](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Docs%20site%20%28Playwright%29&label=docs%20site)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain)
 
-[![Docs](https://img.shields.io/website?url=https%3A%2F%2Fptrn.iambrian.com&label=docs)](https://ptrn.iambrian.com) [![Hosted MCP](https://img.shields.io/website?url=https%3A%2F%2Fmcp.ptrn.iambrian.com%2Fhealth&label=hosted%20MCP)](https://ptrn.iambrian.com/ai-readiness)
+[![Docs](https://img.shields.io/website?url=https%3A%2F%2Fptrn.iambrian.com&label=docs)](https://ptrn.iambrian.com) [![Hosted MCP](https://img.shields.io/website?url=https%3A%2F%2Fmcp.ptrn.iambrian.com%2Fhealth&label=hosted%20MCP)](https://ptrn.iambrian.com/ai-readiness) [![USWDS parity](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fiambriansreed%2Fptrn%2Fmain%2Fuswds-parity%2Freport.json&query=%24.summary&label=USWDS)](uswds-parity)
 
 **ptrn is a design system built on the U.S. Web Design System, made so the AI coding tools your team already uses build with it correctly.** It ships React components, framework-free Web Components, icons, design tokens with seven themes in light and dark, and an MCP server that hands your assistant the real component API and checks the code it writes.
 
@@ -89,6 +89,10 @@ npm run dev        # run the docs site against the local packages
 npm run lint       # lint every workspace that defines a lint script
 npm run test       # test every workspace that defines a test script
 ```
+
+## USWDS parity
+
+The badge above shows the U.S. Web Design System release ptrn is synced to and how many of its changes are still open. The [parity report](uswds-parity) lists every change, what ptrn does about it, and why. A weekly job checks for new releases.
 
 ## Contributing
 

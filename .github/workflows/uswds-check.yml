@@ -1,9 +1,18 @@
-# Compares the USWDS primitives in @ptrn/styles with the token sources of the USWDS Core release recorded in
-# packages/styles/tokens/uswds.json, weekly and on demand. It fails when the comparison no longer matches the record:
-# a new difference between the Figma Design Kit and USWDS Core, or one that went away. A failure is a review, not a
-# fix: run `npm run tokens:check-uswds -- --write` in packages/styles after looking at the differences.
+# Checks ptrn against the U.S. Web Design System (USWDS), weekly and on demand.
 #
-# To check a newer USWDS Core release: `npm run tokens:check-uswds -- --uswds <version> --write`.
+# compare: the USWDS primitives in @ptrn/styles against the token sources of the USWDS Core release recorded in
+# packages/styles/tokens/uswds.json. It fails when the comparison no longer matches the record: a new difference between
+# the Figma Design Kit and USWDS Core, or one that went away. A failure is a review, not a fix: run
+# `npm run tokens:check-uswds -- --write` in packages/styles after looking at the differences.
+#
+# parity: ptrn against every USWDS release since that baseline (uswds-parity/). It fails when npm or GitHub cannot be
+# read, so a failed fetch never looks like parity. Outstanding items are not a failure. It prints the milestones and
+# issues the report calls for and writes none of them.
+#
+# report: opens or updates a pull request when the committed report is out of date.
+#
+# Each job gets only the permissions it needs from the built-in token. None of them can publish to npm: that is main.yml,
+# through trusted publishing.
 
 name: USWDS cross-check
 
@@ -27,3 +36,76 @@ jobs:
                   cache: npm
             - run: npm ci --ignore-scripts
             - run: npm run tokens:check-uswds --workspace @ptrn/styles
+
+    parity:
+        name: Check for newer USWDS releases
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            issues: read
+        outputs:
+            changed: ${{ steps.report.outputs.changed }}
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - name: Update the report and plan the milestones and issues
+              id: report
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+              run: |
+                  set -o pipefail
+                  npm run --silent uswds:parity -- --write --plan | tee "$RUNNER_TEMP/parity.txt"
+                  { echo '```'; cat "$RUNNER_TEMP/parity.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+                  if [ -n "$(git status --porcelain -- uswds-parity)" ]; then
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                  fi
+            - uses: actions/upload-artifact@v7
+              if: steps.report.outputs.changed == 'true'
+              with:
+                  name: uswds-parity
+                  path: |
+                      uswds-parity/report.json
+                      uswds-parity/README.md
+                  retention-days: 7
+
+    report:
+        name: Open a report pull request
+        needs: parity
+        if: needs.parity.outputs.changed == 'true'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            BASE: ${{ github.ref_name }}
+            HEAD_BRANCH: uswds-parity/report
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/download-artifact@v8
+              with:
+                  name: uswds-parity
+                  path: uswds-parity
+            - name: Commit the report and open or update the pull request
+              run: |
+                  title="docs(repo): update the USWDS parity report"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git checkout -b "$HEAD_BRANCH"
+                  git add uswds-parity
+                  git commit -q -m "$title" -m "From the USWDS cross-check workflow, run $GITHUB_RUN_ID."
+                  # The branch belongs to this workflow: each run replaces what the last one pushed.
+                  git push --force origin "$HEAD_BRANCH"
+                  body="$(jq -r '"USWDS parity is now: \(.summary). The latest USWDS release is \(.latest)."' uswds-parity/report.json)
+
+                  From [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID), which lists every change it found."
+                  existing=$(gh pr list --head "$HEAD_BRANCH" --base "$BASE" --state open --json number --jq '.[0].number')
+                  if [ -n "$existing" ]; then
+                      gh pr edit "$existing" --title "$title" --body "$body"
+                  else
+                      gh pr create --base "$BASE" --head "$HEAD_BRANCH" --title "$title" --body "$body"
+                  fi
