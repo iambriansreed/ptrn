@@ -88,6 +88,12 @@ npm run lint       # lint every workspace that defines a lint script
 npm run test       # test every workspace that defines a test script
 ```
 
+## USWDS parity
+
+[![USWDS parity](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fiambriansreed%2Fptrn%2Fmain%2Fuswds-parity%2Freport.json&query=%24.summary&label=USWDS&style=for-the-badge)](uswds-parity)
+
+The badge shows the U.S. Web Design System release ptrn is synced to and how many of its changes are still open. The [parity report](uswds-parity) lists every change, what ptrn does about it, and why. A weekly job checks for new releases.
+
 ## Contributing
 
 [![unit tests](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Unit%20tests&label=unit%20tests&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![lint and types](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Lint%20and%20typecheck&label=lint%20and%20types&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain) [![a11y](https://img.shields.io/github/check-runs/iambriansreed/ptrn/main?nameFilter=CI%20/%20Accessibility%20matrix%20%28default%29&label=a11y&style=for-the-badge)](https://github.com/iambriansreed/ptrn/actions/workflows/main.yml?query=branch%3Amain)

@@ -1,12 +1,14 @@
+import { baseline } from '../../../uswds-parity/report.json';
 import { ComponentMeta, UswdsComponent } from 'src/meta';
+
+/** The USWDS release ptrn is synced to, from the parity report. `npm run uswds:parity -- --write` updates it. */
+export const USWDS_VERSION: string = baseline;
 
 /**
  * Where a ptrn-only component comes from (its `@ptrnOnly` JSDoc): ptrn has it and USWDS does not. Said once here so the
- * component page's description, the index mark and the index key agree.
+ * component page's description, the index mark and the index key agree. This is the mark's short name: the index mark's
+ * tooltip and accessible name.
  */
-export const USWDS_VERSION = '3.14.0';
-
-/** The mark's short name: the index mark's tooltip and accessible name. */
 export const PTRN_ORIGINAL = 'ptrn original';
 
 /** The USWDS names, linked to their pages and joined as a sentence lists them: `A`, `A and B`, `A, B and C`. */

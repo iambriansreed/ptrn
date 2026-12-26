@@ -25,6 +25,7 @@ import {
     ComponentSpec,
     UswdsComponent,
 } from './src/types/meta';
+import { USWDS_PAGES } from './uswdsPages';
 
 const COMPONENT_PHASE_ORDER: ComponentPhase[] = [
     'Utility', // Utility components are not tracked in the progress
@@ -293,64 +294,6 @@ function generateComponentMeta({
 }
 
 /**
- * The USWDS 3.14.0 components and their pages, as https://designsystem.digital.gov/components/overview/ lists them.
- * Most pages live at the name, lowercased and hyphenated, under /components/; Grid and Input prefix/suffix do not, so
- * every page is listed rather than built from its name.
- */
-const USWDS_PAGES: Record<string, string> = Object.fromEntries(
-    Object.entries({
-        Accordion: 'components/accordion',
-        Alert: 'components/alert',
-        Banner: 'components/banner',
-        Breadcrumb: 'components/breadcrumb',
-        Button: 'components/button',
-        'Button group': 'components/button-group',
-        Card: 'components/card',
-        'Character count': 'components/character-count',
-        Checkbox: 'components/checkbox',
-        Collection: 'components/collection',
-        'Combo box': 'components/combo-box',
-        'Data visualizations': 'components/data-visualizations',
-        'Date picker': 'components/date-picker',
-        'Date range picker': 'components/date-range-picker',
-        'File input': 'components/file-input',
-        Footer: 'components/footer',
-        Form: 'components/form',
-        Grid: 'utilities/layout-grid',
-        Header: 'components/header',
-        Icon: 'components/icon',
-        'Icon list': 'components/icon-list',
-        Identifier: 'components/identifier',
-        'In-page navigation': 'components/in-page-navigation',
-        'Input mask': 'components/input-mask',
-        'Input prefix/suffix': 'components/input-prefix-suffix',
-        'Language selector': 'components/language-selector',
-        Link: 'components/link',
-        List: 'components/list',
-        'Memorable date': 'components/memorable-date',
-        Modal: 'components/modal',
-        Pagination: 'components/pagination',
-        'Process list': 'components/process-list',
-        Prose: 'components/prose',
-        'Radio buttons': 'components/radio-buttons',
-        'Range slider': 'components/range-slider',
-        Search: 'components/search',
-        Select: 'components/select',
-        'Side navigation': 'components/side-navigation',
-        'Site alert': 'components/site-alert',
-        'Step indicator': 'components/step-indicator',
-        'Summary box': 'components/summary-box',
-        Table: 'components/table',
-        Tag: 'components/tag',
-        'Text input': 'components/text-input',
-        'Time picker': 'components/time-picker',
-        Tooltip: 'components/tooltip',
-        Typography: 'components/typography',
-        Validation: 'components/validation',
-    }).map(([name, path]) => [name, `https://designsystem.digital.gov/${path}/`]),
-);
-
-/**
  * A `@uswds` or `@uswdsSimilar` tag's USWDS component names (`Date picker, Date range picker`) with their pages. A name
  * USWDS does not have fails the build, so a typo can't ship a dead link.
  */
@@ -361,7 +304,7 @@ function uswdsComponents(names: string | undefined, component: string): UswdsCom
         .filter(Boolean)
         .map((name) => {
             const url = USWDS_PAGES[name];
-            if (!url) throw new Error(`${component}: "${name}" is not a USWDS 3.14.0 component.`);
+            if (!url) throw new Error(`${component}: "${name}" is not a USWDS component in uswdsPages.ts.`);
             return { name, url };
         });
     return list?.length ? list : undefined;

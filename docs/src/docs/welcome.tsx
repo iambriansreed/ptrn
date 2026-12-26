@@ -39,6 +39,7 @@ import { ThemeModeIcon } from 'src/components/ThemeModeIcon';
 import { Hero } from 'src/components/home/Hero';
 import { action } from 'src/utils/actions';
 import { useGlobalState } from 'src/utils/globalState';
+import { USWDS_VERSION } from 'src/utils/ptrnOnly';
 import { THEME_LABELS, loadSwatchStyles } from 'src/utils/themes';
 
 import 'src/components/home/home.scss';
@@ -59,7 +60,7 @@ const USWDS_FACTS = [
     },
     {
         title: 'Icons',
-        text: 'The USWDS 3.14.0 icon set, one import each, so a bundle carries only the icons it uses.',
+        text: `The USWDS ${USWDS_VERSION} icon set, one import each, so a bundle carries only the icons it uses.`,
         to: '/icons',
         link: 'Browse the icons',
     },

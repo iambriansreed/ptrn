@@ -28,6 +28,7 @@ npm run dev     # docs site at http://localhost:8055, after generating the compo
 | `npm run pretty`         | Prettier over the repo.                                                                                    |
 | `npm run check:pack`     | Dry-runs `npm pack` for every package and checks what would ship, after `build:packages`.                  |
 | `npm run smoke:consumer` | Installs the packed tarballs into a throwaway project and renders a component (pass `-- 19` for React 19). |
+| `npm run uswds:parity`   | Compares ptrn with each USWDS release since its baseline (see Tokens).                                     |
 | `npx changeset`          | Records a release note for a package you changed (see Releases).                                           |
 
 ## Workflow
@@ -118,6 +119,13 @@ Component pages are generated from the TypeScript types and JSDoc (`npm run meta
 ## Tokens
 
 Tokens come from the U.S. Web Design System Design Kit in Figma, exported with the plugin in `figma-plugin` into `packages/styles`. See [`packages/styles/README.md`](packages/styles/README.md) for how to refresh them.
+
+`core` in `packages/styles/tokens/uswds.json` is the U.S. Web Design System (USWDS) release ptrn is synced to. The docs site and the README badge read that version from the [parity report](uswds-parity), so set it nowhere else. When USWDS publishes a release:
+
+1. Run `npm run uswds:parity -- --write`. It adds the release's changes to the report. A weekly job does this too and opens a pull request.
+2. Close each outstanding item: make the change, or record a decision with its reason in `uswds-parity/decisions.json`. Putting something out of scope needs the maintainer's name in `approvedBy`.
+3. Update the icons, if they changed, and the version in `NOTICE.md` and `packages/icons/README.md`.
+4. Move the baseline: `npm run tokens:check-uswds --workspace @ptrn/styles -- --uswds <version> --write`. It refuses while anything is outstanding. Then run step 1 again.
 
 ## Releases
 

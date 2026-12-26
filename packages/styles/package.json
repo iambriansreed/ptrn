@@ -38,7 +38,8 @@
         "test": "tsx --test \"scripts/**/*.test.ts\"",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",
-        "tokens:check-uswds": "tsx scripts/uswds-check.ts"
+        "tokens:check-uswds": "tsx scripts/uswds-check.ts",
+        "uswds:parity": "tsx scripts/uswds-parity/index.ts"
     },
     "exports": {
         "./tokens.css": "./tokens.css",
@@ -66,6 +67,8 @@
         "./fonts.google.css": "./fonts.google.css"
     },
     "devDependencies": {
+        "postcss": "^8.5.6",
+        "prettier": "^3.10.3",
         "style-dictionary": "^5.8.1",
         "tsx": "^4.23.16"
     },
