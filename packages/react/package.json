@@ -921,7 +921,7 @@
         }
     },
     "dependencies": {
-        "@floating-ui/dom": "^1.6.13",
+        "@floating-ui/dom": "^1.8.1",
         "@ptrn/icons": "^0.1.0",
         "@ptrn/styles": "^0.1.0",
         "date-fns": "^4.1.0",
