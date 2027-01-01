@@ -5,13 +5,15 @@
  * A partial: this repository declares the one service and leaves the rest of the Railway project alone. Preview with
  * `railway config plan`, apply with `railway config apply`. See https://docs.railway.com/infrastructure-as-code.
  */
-import { defineRailway, project, service } from 'railway/iac';
+import { defineRailway, github, project, service } from 'railway/iac';
 
 /** The service's name in Railway. It must match the existing service, or `railway config plan` proposes a new one. */
 export const partial = 'ptrn-mcp';
 
 export default defineRailway(() => {
     const mcp = service(partial, {
+        // Left out, applying this file disconnects the service from the repository.
+        source: github('iambriansreed/ptrn', { branch: 'main' }),
         // The repository root, since the build needs the whole npm workspace.
         build: {
             builder: 'RAILPACK',
