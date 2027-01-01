@@ -27,6 +27,9 @@ for (const theme of themes) {
                 const label = framework === 'react' ? component.name : `${component.name} (Web Component)`;
 
                 test(`${label} looks the same`, async ({ page }) => {
+                    // The calendar opens on the current month, and months differ in height. A fixed date keeps it on the
+                    // month the baselines show.
+                    await page.clock.setFixedTime(new Date('2026-12-21T12:00:00'));
                     await gotoUrl(page, `/components/${component.slug}?theme=${theme}&framework=${framework}`);
 
                     await expect(page.locator('html'), 'the page applied the requested theme').toHaveAttribute(
